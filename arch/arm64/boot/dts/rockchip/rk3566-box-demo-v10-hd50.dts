@@ -121,7 +121,7 @@
 };
 
 &pinctrl {
-	/delete-node/ /cam;
+	/delete-node/ cam;
 	cam {
 		camera_pwr: camera-pwr {
 			rockchip,pins = <0 21 0 242>;
