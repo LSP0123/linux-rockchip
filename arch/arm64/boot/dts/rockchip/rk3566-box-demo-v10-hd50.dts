@@ -15,6 +15,9 @@
 #include "rk3568-android.dtsi"
 
 / {
+
+	model = "Rockchip RK3566 BOX DEMO V10 ANDROID Board";
+	compatible = "rockchip,rk3566-box-demo-v10-hd50", "rockchip,rk3566";
 	/delete-node/ aliases;
 	/delete-node/ firmware;
 	/delete-node/ hdmi-sound;
@@ -94,8 +97,6 @@
 	};
 	
 
-	model = "Rockchip RK3566 BOX DEMO V10 ANDROID Board";
-	compatible = "rockchip,rk3566-box-demo-v10-hd50", "rockchip,rk3566";
 
 	fd655_dev: fd655_dev {
 	};
