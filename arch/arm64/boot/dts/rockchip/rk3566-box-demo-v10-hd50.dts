@@ -1,0 +1,4762 @@
+// Board-level DTS for Rockchip RK3566 BOX DEMO V10 (hd50) board.
+// Reconstructed from vendor DTB (2.boot.img @ 0x2821e00, 111382 bytes).
+// Label definitions restored via __symbols__ (dtc-style); phandle cells
+// converted to &label refs. Self-contained: no #include needed.
+// Verified round-trip: recompiles to a semantically identical DTB.
+
+/dts-v1/;
+/ {
+	compatible = "rockchip,rk3566-box-demo-v10-hd50", "rockchip,rk3566";
+	interrupt-parent = <&gic>;
+	#address-cells = <0x00000002>;
+	#size-cells = <0x00000002>;
+	model = "Rockchip RK3566 BOX DEMO V10 ANDROID Board";
+	ddr3_params: ddr3-params {
+		version = <&dc_12v>;
+		expanded_version = <0x00000000>;
+		reserved = <0x00000000>;
+		freq_0 = <0x00000420>;
+		freq_1 = <&pwm3>;
+		freq_2 = <0x00000210>;
+		freq_3 = <0x0000030c>;
+		freq_4 = <0x00000000>;
+		freq_5 = <0x00000000>;
+		pd_idle = <&otp_id>;
+		sr_idle = <&iep_mmu>;
+		sr_mc_gate_idle = <0x00000000>;
+		srpd_lite_idle = <0x00000000>;
+		standby_idle = <0x00000000>;
+		pd_dis_freq = <0x0000042a>;
+		sr_dis_freq = <0x00000320>;
+		dram_dll_dis_freq = <&mpll>;
+		phy_dll_dis_freq = <0x00000000>;
+		phy_dq_drv_odten = <&power>;
+		phy_ca_drv_odten = <&power>;
+		phy_clk_drv_odten = <&power>;
+		dram_dq_drv_odten = <&combphy2_psq>;
+		phy_dq_drv_odtoff = <&power>;
+		phy_ca_drv_odtoff = <&power>;
+		phy_clk_drv_odtoff = <&power>;
+		dram_dq_drv_odtoff = <&combphy2_psq>;
+		dram_odt = <&dsi0_in_vp1>;
+		phy_odt = <&i2s3m0_lrck>;
+		phy_odt_puup_en = <&gic>;
+		phy_odt_pudn_en = <&gic>;
+		dram_dq_odt_en_freq = <&vepu>;
+		phy_odt_en_freq = <&vepu>;
+		phy_dq_sr_odten = <&cpu_code>;
+		phy_ca_sr_odten = <&cpu0_opp_table>;
+		phy_clk_sr_odten = <0x00000000>;
+		phy_dq_sr_odtoff = <&cpu_code>;
+		phy_ca_sr_odtoff = <&cpu0_opp_table>;
+		phy_clk_sr_odtoff = <0x00000000>;
+		ssmod_downspread = <0x00000000>;
+		ssmod_div = <0x00000000>;
+		ssmod_spread = <0x00000000>;
+		mode_2t = <0x00000000>;
+		speed_bin = <&vp0_out_dsi1>;
+		dram_ext_temp = <0x00000000>;
+		byte_map = <&tsadc_gpio_func>;
+		dq_map_cs0_dq_l = <0x00000000>;
+		dq_map_cs0_dq_h = <0x00000000>;
+		dq_map_cs1_dq_l = <0x00000000>;
+		dq_map_cs1_dq_h = <0x00000000>;
+		phandle = <0x0000008b>;
+	};
+	ddr4_params: ddr4-params {
+		version = <&dc_12v>;
+		expanded_version = <0x00000000>;
+		reserved = <0x00000000>;
+		freq_0 = <0x00000420>;
+		freq_1 = <&pwm3>;
+		freq_2 = <0x00000210>;
+		freq_3 = <0x0000030c>;
+		freq_4 = <0x00000000>;
+		freq_5 = <0x00000000>;
+		pd_idle = <&otp_id>;
+		sr_idle = <&iep_mmu>;
+		sr_mc_gate_idle = <0x00000000>;
+		srpd_lite_idle = <0x00000000>;
+		standby_idle = <0x00000000>;
+		pd_dis_freq = <0x0000042a>;
+		sr_dis_freq = <0x00000320>;
+		dram_dll_dis_freq = <0x00000271>;
+		phy_dll_dis_freq = <0x00000000>;
+		phy_dq_drv_odten = <&u2phy0_host>;
+		phy_ca_drv_odten = <&u2phy0_host>;
+		phy_clk_drv_odten = <&u2phy0_host>;
+		dram_dq_drv_odten = <&combphy2_psq>;
+		phy_dq_drv_odtoff = <&u2phy0_host>;
+		phy_ca_drv_odtoff = <&u2phy0_host>;
+		phy_clk_drv_odtoff = <&u2phy0_host>;
+		dram_dq_drv_odtoff = <&combphy2_psq>;
+		dram_odt = <&dsi0_in_vp1>;
+		phy_odt = <&ddr3_params>;
+		phy_odt_puup_en = <&gic>;
+		phy_odt_pudn_en = <&gic>;
+		dram_dq_odt_en_freq = <0x000001f4>;
+		phy_odt_en_freq = <0x000001f4>;
+		phy_dq_sr_odten = <&otp_cpu_version>;
+		phy_ca_sr_odten = <&gic>;
+		phy_clk_sr_odten = <&gic>;
+		phy_dq_sr_odtoff = <&otp_cpu_version>;
+		phy_ca_sr_odtoff = <&gic>;
+		phy_clk_sr_odtoff = <&gic>;
+		ssmod_downspread = <0x00000000>;
+		ssmod_div = <0x00000000>;
+		ssmod_spread = <0x00000000>;
+		mode_2t = <0x00000000>;
+		speed_bin = <&cpu3>;
+		dram_ext_temp = <0x00000000>;
+		byte_map = <&tsadc_gpio_func>;
+		dq_map_cs0_dq_l = <0x22777788>;
+		dq_map_cs0_dq_h = <0xd7888877>;
+		dq_map_cs1_dq_l = <0x22777788>;
+		dq_map_cs1_dq_h = <0xd7888877>;
+		phandle = <0x0000008c>;
+	};
+	lpddr3_params: lpddr3-params {
+		version = <&dc_12v>;
+		expanded_version = <0x00000000>;
+		reserved = <0x00000000>;
+		freq_0 = <0x00000420>;
+		freq_1 = <&pwm3>;
+		freq_2 = <0x00000210>;
+		freq_3 = <0x0000030c>;
+		freq_4 = <0x00000000>;
+		freq_5 = <0x00000000>;
+		pd_idle = <&otp_id>;
+		sr_idle = <&iep_mmu>;
+		sr_mc_gate_idle = <0x00000000>;
+		srpd_lite_idle = <0x00000000>;
+		standby_idle = <0x00000000>;
+		pd_dis_freq = <0x0000042a>;
+		sr_dis_freq = <0x00000320>;
+		dram_dll_dis_freq = <0x00000000>;
+		phy_dll_dis_freq = <0x00000000>;
+		phy_dq_drv_odten = <&u2phy0_host>;
+		phy_ca_drv_odten = <&u2phy0_host>;
+		phy_clk_drv_odten = <&u2phy1_otg>;
+		dram_dq_drv_odten = <&combphy2_psq>;
+		phy_dq_drv_odtoff = <&u2phy0_host>;
+		phy_ca_drv_odtoff = <&u2phy0_host>;
+		phy_clk_drv_odtoff = <&u2phy1_otg>;
+		dram_dq_drv_odtoff = <&combphy2_psq>;
+		dram_odt = <&dsi0_in_vp1>;
+		phy_odt = <&vccio_sd>;
+		phy_odt_puup_en = <&gic>;
+		phy_odt_pudn_en = <&gic>;
+		dram_dq_odt_en_freq = <&vepu>;
+		phy_odt_en_freq = <&vepu>;
+		phy_dq_sr_odten = <&cpu_code>;
+		phy_ca_sr_odten = <&gic>;
+		phy_clk_sr_odten = <&cpu_code>;
+		phy_dq_sr_odtoff = <&cpu_code>;
+		phy_ca_sr_odtoff = <&gic>;
+		phy_clk_sr_odtoff = <&cpu_code>;
+		ssmod_downspread = <0x00000000>;
+		ssmod_div = <0x00000000>;
+		ssmod_spread = <0x00000000>;
+		mode_2t = <0x00000000>;
+		speed_bin = <0x00000000>;
+		dram_ext_temp = <0x00000000>;
+		byte_map = <&lpddr3_params>;
+		dq_map_cs0_dq_l = <0x00000000>;
+		dq_map_cs0_dq_h = <0x00000000>;
+		dq_map_cs1_dq_l = <0x00000000>;
+		dq_map_cs1_dq_h = <0x00000000>;
+		phandle = <0x0000008d>;
+	};
+	lpddr4_params: lpddr4-params {
+		version = <&dc_12v>;
+		expanded_version = <0x00000000>;
+		reserved = <0x00000000>;
+		freq_0 = <0x00000420>;
+		freq_1 = <&pwm3>;
+		freq_2 = <0x00000210>;
+		freq_3 = <0x0000030c>;
+		freq_4 = <0x00000000>;
+		freq_5 = <0x00000000>;
+		pd_idle = <&otp_id>;
+		sr_idle = <&iep_mmu>;
+		sr_mc_gate_idle = <0x00000000>;
+		srpd_lite_idle = <0x00000000>;
+		standby_idle = <0x00000000>;
+		pd_dis_freq = <0x0000042a>;
+		sr_dis_freq = <0x00000320>;
+		dram_dll_dis_freq = <0x00000000>;
+		phy_dll_dis_freq = <0x00000000>;
+		phy_dq_drv_odten = <&clk32k_out0>;
+		phy_ca_drv_odten = <&usb2phy1>;
+		phy_clk_drv_odten = <&usb2phy1>;
+		dram_dq_drv_odten = <&u2phy1_host>;
+		phy_dq_drv_odtoff = <&clk32k_out0>;
+		phy_ca_drv_odtoff = <&usb2phy1>;
+		phy_clk_drv_odtoff = <&usb2phy1>;
+		dram_dq_drv_odtoff = <&u2phy1_host>;
+		dram_odt = <&npu_opp_table>;
+		phy_odt = <&qos_vicap1>;
+		phy_odt_puup_en = <0x00000000>;
+		phy_odt_pudn_en = <0x00000000>;
+		dram_dq_odt_en_freq = <0x00000320>;
+		phy_odt_en_freq = <0x00000320>;
+		phy_dq_sr_odten = <0x00000000>;
+		phy_ca_sr_odten = <&cpu_code>;
+		phy_clk_sr_odten = <&cpu_code>;
+		phy_dq_sr_odtoff = <0x00000000>;
+		phy_ca_sr_odtoff = <&cpu_code>;
+		phy_clk_sr_odtoff = <&cpu_code>;
+		ssmod_downspread = <0x00000000>;
+		ssmod_div = <0x00000000>;
+		ssmod_spread = <0x00000000>;
+		mode_2t = <0x00000000>;
+		speed_bin = <0x00000000>;
+		dram_ext_temp = <0x00000000>;
+		byte_map = <&tsadc_gpio_func>;
+		dq_map_cs0_dq_l = <0x00000000>;
+		dq_map_cs0_dq_h = <0x00000000>;
+		dq_map_cs1_dq_l = <0x00000000>;
+		dq_map_cs1_dq_h = <0x00000000>;
+		lp4_ca_odt = <&dsi0_in_vp1>;
+		lp4_drv_pu_cal_odten = <&gic>;
+		lp4_drv_pu_cal_odtoff = <&gic>;
+		phy_lp4_drv_pulldown_en_odten = <0x00000000>;
+		phy_lp4_drv_pulldown_en_odtoff = <0x00000000>;
+		lp4_ca_odt_en_freq = <0x00000320>;
+		phy_lp4_cs_drv_odten = <0x00000000>;
+		phy_lp4_cs_drv_odtoff = <0x00000000>;
+		lp4_odte_ck_en = <&gic>;
+		lp4_odte_cs_en = <&gic>;
+		lp4_odtd_ca_en = <0x00000000>;
+		phy_lp4_dq_vref_odten = <&i2s3m0_sclk>;
+		lp4_dq_vref_odten = <&mpll>;
+		lp4_ca_vref_odten = <&can1>;
+		phy_lp4_dq_vref_odtoff = <&adc_keys>;
+		lp4_dq_vref_odtoff = <&adc_keys>;
+		lp4_ca_vref_odtoff = <&adc_keys>;
+		phandle = <0x0000008e>;
+	};
+	lpddr4x_params: lpddr4x-params {
+		version = <&dc_12v>;
+		expanded_version = <0x00000000>;
+		reserved = <0x00000000>;
+		freq_0 = <0x00000420>;
+		freq_1 = <&pwm3>;
+		freq_2 = <0x00000210>;
+		freq_3 = <0x0000030c>;
+		freq_4 = <0x00000000>;
+		freq_5 = <0x00000000>;
+		pd_idle = <&otp_id>;
+		sr_idle = <&iep_mmu>;
+		sr_mc_gate_idle = <0x00000000>;
+		srpd_lite_idle = <0x00000000>;
+		standby_idle = <0x00000000>;
+		pd_dis_freq = <0x0000042a>;
+		sr_dis_freq = <0x00000320>;
+		dram_dll_dis_freq = <0x00000000>;
+		phy_dll_dis_freq = <0x00000000>;
+		phy_dq_drv_odten = <&gpu>;
+		phy_ca_drv_odten = <&usb2phy0>;
+		phy_clk_drv_odten = <&usb2phy0>;
+		dram_dq_drv_odten = <&u2phy1_host>;
+		phy_dq_drv_odtoff = <&gpu>;
+		phy_ca_drv_odtoff = <&usb2phy0>;
+		phy_clk_drv_odtoff = <&usb2phy0>;
+		dram_dq_drv_odtoff = <&u2phy1_host>;
+		dram_odt = <&npu_opp_table>;
+		phy_odt = <&qos_vicap1>;
+		phy_odt_puup_en = <0x00000000>;
+		phy_odt_pudn_en = <0x00000000>;
+		dram_dq_odt_en_freq = <0x00000320>;
+		phy_odt_en_freq = <0x00000320>;
+		phy_dq_sr_odten = <0x00000000>;
+		phy_ca_sr_odten = <0x00000000>;
+		phy_clk_sr_odten = <0x00000000>;
+		phy_dq_sr_odtoff = <0x00000000>;
+		phy_ca_sr_odtoff = <0x00000000>;
+		phy_clk_sr_odtoff = <0x00000000>;
+		ssmod_downspread = <0x00000000>;
+		ssmod_div = <0x00000000>;
+		ssmod_spread = <0x00000000>;
+		mode_2t = <0x00000000>;
+		speed_bin = <0x00000000>;
+		dram_ext_temp = <0x00000000>;
+		byte_map = <&tsadc_gpio_func>;
+		dq_map_cs0_dq_l = <0x00000000>;
+		dq_map_cs0_dq_h = <0x00000000>;
+		dq_map_cs1_dq_l = <0x00000000>;
+		dq_map_cs1_dq_h = <0x00000000>;
+		lp4_ca_odt = <&dsi0_in_vp1>;
+		lp4_drv_pu_cal_odten = <0x00000000>;
+		lp4_drv_pu_cal_odtoff = <0x00000000>;
+		phy_lp4_drv_pulldown_en_odten = <0x00000000>;
+		phy_lp4_drv_pulldown_en_odtoff = <0x00000000>;
+		lp4_ca_odt_en_freq = <0x00000320>;
+		phy_lp4_cs_drv_odten = <0x00000000>;
+		phy_lp4_cs_drv_odtoff = <0x00000000>;
+		lp4_odte_ck_en = <0x00000000>;
+		lp4_odte_cs_en = <0x00000000>;
+		lp4_odtd_ca_en = <0x00000000>;
+		phy_lp4_dq_vref_odten = <&i2s3m0_sclk>;
+		lp4_dq_vref_odten = <&tsadc_gpio_func>;
+		lp4_ca_vref_odten = <&gmac1>;
+		phy_lp4_dq_vref_odtoff = <&adc_keys>;
+		lp4_dq_vref_odtoff = <&adc_keys>;
+		lp4_ca_vref_odtoff = <&gmac1>;
+		phandle = <0x0000008f>;
+	};
+	aliases {
+		csi2dphy0 = "/csi2-dphy0";
+		csi2dphy1 = "/csi2-dphy1";
+		csi2dphy2 = "/csi2-dphy2";
+		dsi0 = "/dsi@fe060000";
+		dsi1 = "/dsi@fe070000";
+		ethernet1 = "/ethernet@fe010000";
+		gpio0 = "/pinctrl/gpio@fdd60000";
+		gpio1 = "/pinctrl/gpio@fe740000";
+		gpio2 = "/pinctrl/gpio@fe750000";
+		gpio3 = "/pinctrl/gpio@fe760000";
+		gpio4 = "/pinctrl/gpio@fe770000";
+		i2c0 = "/i2c@fdd40000";
+		i2c1 = "/i2c@fe5a0000";
+		i2c2 = "/i2c@fe5b0000";
+		i2c3 = "/i2c@fe5c0000";
+		i2c4 = "/i2c@fe5d0000";
+		i2c5 = "/i2c@fe5e0000";
+		mmc0 = "/dwmmc@fe2b0000";
+		mmc1 = "/dwmmc@fe2c0000";
+		mmc2 = "/sdhci@fe310000";
+		mmc3 = "/dwmmc@fe000000";
+		serial0 = "/serial@fdd50000";
+		serial1 = "/serial@fe650000";
+		serial2 = "/serial@fe660000";
+		serial3 = "/serial@fe670000";
+		serial4 = "/serial@fe680000";
+		serial5 = "/serial@fe690000";
+		serial6 = "/serial@fe6a0000";
+		serial7 = "/serial@fe6b0000";
+		serial8 = "/serial@fe6c0000";
+		serial9 = "/serial@fe6d0000";
+		spi0 = "/spi@fe610000";
+		spi1 = "/spi@fe620000";
+		spi2 = "/spi@fe630000";
+		spi3 = "/spi@fe640000";
+		spi4 = "/sfc@fe300000";
+	};
+	cpus {
+		#address-cells = <0x00000002>;
+		#size-cells = <0x00000000>;
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x00000000 0x00000000>;
+			enable-method = "psci";
+			clocks = <&scmi_clk 0x00000000>;
+			operating-points-v2 = <&cpu0_opp_table>;
+			cpu-idle-states = <&CPU_SLEEP>;
+			#cooling-cells = <0x00000002>;
+			dynamic-power-coefficient = <&gpio1>;
+			cpu-supply = <&vdd_cpu>;
+			phandle = <0x00000009>;
+		};
+		cpu1: cpu@100 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x00000000 &dc_12v>;
+			enable-method = "psci";
+			clocks = <&scmi_clk 0x00000000>;
+			operating-points-v2 = <&cpu0_opp_table>;
+			cpu-idle-states = <&CPU_SLEEP>;
+			phandle = <0x0000000a>;
+		};
+		cpu2: cpu@200 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x00000000 0x00000200>;
+			enable-method = "psci";
+			clocks = <&scmi_clk 0x00000000>;
+			operating-points-v2 = <&cpu0_opp_table>;
+			cpu-idle-states = <&CPU_SLEEP>;
+			phandle = <0x0000000b>;
+		};
+		cpu3: cpu@300 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a55";
+			reg = <0x00000000 0x00000300>;
+			enable-method = "psci";
+			clocks = <&scmi_clk 0x00000000>;
+			operating-points-v2 = <&cpu0_opp_table>;
+			cpu-idle-states = <&CPU_SLEEP>;
+			phandle = <0x0000000c>;
+		};
+		idle-states {
+			entry-method = "psci";
+			CPU_SLEEP: cpu-sleep {
+				compatible = "arm,idle-state";
+				local-timer-stop;
+				arm,psci-suspend-param = <0x00010000>;
+				entry-latency-us = <&rkcif_dvp>;
+				exit-latency-us = <&dsi0_in_vp1>;
+				min-residency-us = <0x000003e8>;
+				phandle = <0x00000004>;
+			};
+		};
+	};
+	cpu0_opp_table: cpu0-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+		mbist-vmin = <0x000c96a8 0x000dbba0 0x000e7ef0>;
+		nvmem-cells = <&cpu_leakage &core_pvtm &mbist_vmin>;
+		nvmem-cell-names = "leakage", "pvtm", "mbist-vmin";
+		rockchip,pvtm-voltage-sel = <0x00000000 0x00014050 0x00000000 0x00014051 0x00016b48 &gic 0x00016b49 0x000186a0 &scmi_clk>;
+		rockchip,pvtm-freq = <0x000639c0>;
+		rockchip,pvtm-volt = <0x000dbba0>;
+		rockchip,pvtm-ch = <0x00000000 &vdd_cpu>;
+		rockchip,pvtm-sample-time = <0x000003e8>;
+		rockchip,pvtm-number = <&cpu1>;
+		rockchip,pvtm-error = <0x000003e8>;
+		rockchip,pvtm-ref-temp = <&u2phy1_host>;
+		rockchip,pvtm-temp-prop = <&scmi_shmem &scmi_shmem>;
+		rockchip,thermal-zone = "soc-thermal";
+		rockchip,temp-hysteresis = <0x00001388>;
+		rockchip,low-temp = <0x00000000>;
+		rockchip,low-temp-adjust-volt = <0x00000000 0x00000648 0x000124f8>;
+		phandle = <0x00000003>;
+		opp-408000000 {
+			opp-hz = <0x00000000 0x18519600>;
+			opp-microvolt = <0x000c96a8 0x000c96a8 0x00118c30>;
+			clock-latency-ns = <0x00009c40>;
+		};
+		opp-600000000 {
+			opp-hz = <0x00000000 0x23c34600>;
+			opp-microvolt = <0x000c96a8 0x000c96a8 0x00118c30>;
+			clock-latency-ns = <0x00009c40>;
+		};
+		opp-816000000 {
+			opp-hz = <0x00000000 0x30a32c00>;
+			opp-microvolt = <0x000c96a8 0x000c96a8 0x00118c30>;
+			clock-latency-ns = <0x00009c40>;
+			opp-suspend;
+		};
+		opp-1104000000 {
+			opp-hz = <0x00000000 0x41cdb400>;
+			opp-microvolt = <0x000c96a8 0x000c96a8 0x00118c30>;
+			clock-latency-ns = <0x00009c40>;
+		};
+		opp-1416000000 {
+			opp-hz = <0x00000000 0x54667200>;
+			opp-microvolt = <0x000e1d48 0x000e1d48 0x00118c30>;
+			clock-latency-ns = <0x00009c40>;
+		};
+		opp-1608000000 {
+			opp-hz = <0x00000000 0x5fd82200>;
+			opp-microvolt = <0x000f4240 0x000f4240 0x00118c30>;
+			clock-latency-ns = <0x00009c40>;
+		};
+		opp-1800000000 {
+			opp-hz = <0x00000000 0x6b49d200>;
+			opp-microvolt = <0x00100590 0x00100590 0x00118c30>;
+			clock-latency-ns = <0x00009c40>;
+		};
+	};
+	arm-pmu {
+		compatible = "arm,cortex-a55-pmu", "arm,armv8-pmuv3";
+		interrupts = <0x00000000 &tsadc_gpio_func &CPU_SLEEP 0x00000000 &tsadc_shutorg &CPU_SLEEP 0x00000000 &pipegrf &CPU_SLEEP 0x00000000 &pipe_phy_grf1 &CPU_SLEEP>;
+		interrupt-affinity = <&cpu0 &cpu1 &cpu2 &cpu3>;
+	};
+	cpuinfo {
+		compatible = "rockchip,cpuinfo";
+		nvmem-cells = <&otp_id &otp_cpu_version &cpu_code>;
+		nvmem-cell-names = "id", "cpu-version", "cpu-code";
+	};
+	display_subsystem: display-subsystem {
+		compatible = "rockchip,display-subsystem";
+		memory-region = <&drm_logo &drm_cubic_lut>;
+		memory-region-names = "drm-logo", "drm-cubic-lut";
+		ports = <&vop_out>;
+		devfreq = <&dmc>;
+		phandle = <0x00000113>;
+		route {
+			route_dsi0: route-dsi0 {
+				status = "disabled";
+				logo,uboot = "logo.bmp";
+				logo,kernel = "logo_kernel.bmp";
+				logo,mode = "center";
+				charge_logo,mode = "center";
+				connect = <&vp0_out_dsi0>;
+				phandle = <0x00000114>;
+			};
+			route_dsi1: route-dsi1 {
+				status = "disabled";
+				logo,uboot = "logo.bmp";
+				logo,kernel = "logo_kernel.bmp";
+				logo,mode = "center";
+				charge_logo,mode = "center";
+				connect = <&vp0_out_dsi1>;
+				phandle = <0x00000115>;
+			};
+			route_edp: route-edp {
+				status = "disabled";
+				logo,uboot = "logo.bmp";
+				logo,kernel = "logo_kernel.bmp";
+				logo,mode = "center";
+				charge_logo,mode = "center";
+				connect = <&vp0_out_edp>;
+				phandle = <0x00000116>;
+			};
+			route_hdmi: route-hdmi {
+				status = "okay";
+				logo,uboot = "logo.bmp";
+				logo,kernel = "logo_kernel.bmp";
+				logo,mode = "center";
+				charge_logo,mode = "center";
+				connect = <&vp0_out_hdmi>;
+				phandle = <0x00000117>;
+			};
+			route_lvds: route-lvds {
+				status = "disabled";
+				logo,uboot = "logo.bmp";
+				logo,kernel = "logo_kernel.bmp";
+				logo,mode = "center";
+				charge_logo,mode = "center";
+				connect = <&vp1_out_lvds>;
+				phandle = <0x00000118>;
+			};
+			route_rgb: route-rgb {
+				status = "disabled";
+				logo,uboot = "logo.bmp";
+				logo,kernel = "logo_kernel.bmp";
+				logo,mode = "center";
+				charge_logo,mode = "center";
+				connect = <&vp2_out_rgb>;
+				phandle = <0x00000119>;
+			};
+		};
+	};
+	firmware {
+		optee: optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+			phandle = <0x0000011a>;
+		};
+		scmi: scmi {
+			compatible = "arm,scmi-smc";
+			shmem = <&scmi_shmem>;
+			arm,smc-id = <0x82000010>;
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			phandle = <0x0000011b>;
+			scmi_clk: protocol@14 {
+				reg = <&vp0_out_dsi0>;
+				#clock-cells = <0x00000001>;
+				rockchip,clk-init = "Tfr";
+				phandle = <0x00000002>;
+			};
+		};
+		sdei: sdei {
+			compatible = "arm,sdei-1.0";
+			method = "smc";
+			phandle = <0x0000011c>;
+		};
+	};
+	mpp_srv: mpp-srv {
+		compatible = "rockchip,mpp-service";
+		rockchip,taskqueue-count = <&cpu_leakage>;
+		rockchip,resetgroup-count = <&cpu_leakage>;
+		status = "okay";
+		phandle = <0x00000059>;
+	};
+	psci {
+		compatible = "arm,psci-1.0";
+		method = "smc";
+	};
+	reserved_memory: reserved-memory {
+		#address-cells = <0x00000002>;
+		#size-cells = <0x00000002>;
+		ranges;
+		phandle = <0x0000011d>;
+		drm_logo: drm-logo@00000000 {
+			compatible = "rockchip,drm-logo";
+			reg = <0x00000000 0x00000000 0x00000000 0x00000000>;
+			phandle = <0x00000010>;
+		};
+		drm_cubic_lut: drm-cubic-lut@00000000 {
+			compatible = "rockchip,drm-cubic-lut";
+			reg = <0x00000000 0x00000000 0x00000000 0x00000000>;
+			phandle = <0x00000011>;
+		};
+		linux,cma {
+			compatible = "shared-dma-pool";
+			inactive;
+			reusable;
+			reg = <0x00000000 0x10000000 0x00000000 0x00800000>;
+			linux,cma-default;
+		};
+		ramoops: ramoops@110000 {
+			compatible = "ramoops";
+			reg = <0x00000000 0x00110000 0x00000000 0x000f0000>;
+			record-size = <0x00020000>;
+			console-size = <0x00080000>;
+			ftrace-size = <0x00000000>;
+			pmsg-size = <0x00050000>;
+			phandle = <0x0000011e>;
+		};
+	};
+	rockchip_suspend: rockchip-suspend {
+		compatible = "rockchip,pm-rk3568";
+		status = "okay";
+		rockchip,sleep-debug-en = <&gic>;
+		rockchip,sleep-mode-config = <0x000004e4>;
+		rockchip,wakeup-config = <0x00002001>;
+		phandle = <0x0000011f>;
+	};
+	rockchip_system_monitor: rockchip-system-monitor {
+		compatible = "rockchip,system-monitor";
+		rockchip,thermal-zone = "soc-thermal";
+		phandle = <0x00000120>;
+	};
+	thermal_zones: thermal-zones {
+		phandle = <0x00000121>;
+		soc_thermal: soc-thermal {
+			polling-delay-passive = <&vp0_out_dsi0>;
+			polling-delay = <0x000003e8>;
+			sustainable-power = <0x00000389>;
+			thermal-sensors = <&tsadc 0x00000000>;
+			phandle = <0x00000122>;
+			trips {
+				threshold: trip-point-0 {
+					temperature = <0x000124f8>;
+					hysteresis = <0x000007d0>;
+					type = "passive";
+					phandle = <0x00000123>;
+				};
+				target: trip-point-1 {
+					temperature = <0x00014c08>;
+					hysteresis = <0x000007d0>;
+					type = "passive";
+					phandle = <0x0000001c>;
+				};
+				soc_crit: soc-crit {
+					temperature = <0x0001c138>;
+					hysteresis = <0x000007d0>;
+					type = "critical";
+					phandle = <0x00000124>;
+				};
+			};
+			cooling-maps {
+				map0 {
+					trip = <&target>;
+					cooling-device = <&cpu0 0xffffffff 0xffffffff>;
+					contribution = <0x00000400>;
+				};
+				map1 {
+					trip = <&target>;
+					cooling-device = <&gpu 0xffffffff 0xffffffff>;
+					contribution = <0x00000400>;
+				};
+			};
+		};
+		gpu_thermal: gpu-thermal {
+			polling-delay-passive = <&vp0_out_dsi0>;
+			polling-delay = <0x000003e8>;
+			thermal-sensors = <&tsadc &gic>;
+			phandle = <0x00000125>;
+		};
+	};
+	timer {
+		compatible = "arm,armv8-timer";
+		interrupts = <&gic &otp_id 0x00000f04 &gic &otp_cpu_version 0x00000f04 &gic &cpu2 0x00000f04 &gic &cpu1 0x00000f04>;
+		arm,no-tick-in-suspend;
+	};
+	gmac1_clkin: external-gmac1-clock {
+		compatible = "fixed-clock";
+		clock-frequency = <0x07735940>;
+		clock-output-names = "gmac1_clkin";
+		#clock-cells = <0x00000000>;
+		phandle = <0x00000126>;
+	};
+	gmac1_xpcsclk: xpcs-gmac1-clock {
+		compatible = "fixed-clock";
+		clock-frequency = <0x07735940>;
+		clock-output-names = "clk_gmac1_xpcs_mii";
+		#clock-cells = <0x00000000>;
+		phandle = <0x00000127>;
+	};
+	i2s1_mclkin_rx: i2s1-mclkin-rx {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00000000>;
+		clock-frequency = <0x00bb8000>;
+		clock-output-names = "i2s1_mclkin_rx";
+		phandle = <0x00000128>;
+	};
+	i2s1_mclkin_tx: i2s1-mclkin-tx {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00000000>;
+		clock-frequency = <0x00bb8000>;
+		clock-output-names = "i2s1_mclkin_tx";
+		phandle = <0x00000129>;
+	};
+	i2s2_mclkin: i2s2-mclkin {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00000000>;
+		clock-frequency = <0x00bb8000>;
+		clock-output-names = "i2s2_mclkin";
+		phandle = <0x0000012a>;
+	};
+	i2s3_mclkin: i2s3-mclkin {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00000000>;
+		clock-frequency = <0x00bb8000>;
+		clock-output-names = "i2s3_mclkin";
+		phandle = <0x0000012b>;
+	};
+	mpll: mpll {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00000000>;
+		clock-frequency = <0x2faf0800>;
+		clock-output-names = "mpll";
+		phandle = <0x0000012c>;
+	};
+	xin24m: xin24m {
+		compatible = "fixed-clock";
+		#clock-cells = <0x00000000>;
+		clock-frequency = <0x016e3600>;
+		clock-output-names = "xin24m";
+		phandle = <0x0000012d>;
+	};
+	xin32k: xin32k {
+		compatible = "fixed-clock";
+		clock-frequency = <0x00008000>;
+		clock-output-names = "xin32k";
+		#clock-cells = <0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&clk32k_out0>;
+		phandle = <0x0000012e>;
+	};
+	scmi_shmem: scmi-shmem@10f000 {
+		compatible = "arm,scmi-shmem";
+		reg = <0x00000000 0x0010f000 0x00000000 &dc_12v>;
+		phandle = <0x0000001a>;
+	};
+	sata1: sata@fc400000 {
+		compatible = "snps,dwc-ahci";
+		reg = <0x00000000 0xfc400000 0x00000000 0x00001000>;
+		clocks = <&cru &sdmmc1_cmd &cru &sdmmc1_clk &cru &dmac1>;
+		clock-names = "sata", "pmalive", "rxoob";
+		interrupts = <0x00000000 &rkvenc_opp_table &CPU_SLEEP>;
+		interrupt-names = "hostc";
+		phys = <&combphy1_usq &gic>;
+		phy-names = "sata-phy";
+		ports-implemented = <&gic>;
+		power-domains = <&power &cpu_code>;
+		status = "disabled";
+		phandle = <0x0000012f>;
+	};
+	sata2: sata@fc800000 {
+		compatible = "snps,dwc-ahci";
+		reg = <0x00000000 0xfc800000 0x00000000 0x00001000>;
+		clocks = <&cru &i2s1m0_sdi0 &cru &i2s1m0_sdo0 &cru &i2s2m0_sclktx>;
+		clock-names = "sata", "pmalive", "rxoob";
+		interrupts = <0x00000000 &rkvdec_mmu &CPU_SLEEP>;
+		interrupt-names = "hostc";
+		phys = <&combphy2_psq &gic>;
+		phy-names = "sata-phy";
+		ports-implemented = <&gic>;
+		power-domains = <&power &cpu_code>;
+		status = "okay";
+		phandle = <0x00000130>;
+	};
+	usbdrd30: usbdrd {
+		compatible = "rockchip,rk3568-dwc3", "rockchip,rk3399-dwc3";
+		clocks = <&cru &i2s3m0_sclk &cru &i2s3m0_lrck &cru &i2s2m0_sdo &cru &vp1_out_dsi0>;
+		clock-names = "ref_clk", "suspend_clk", "bus_clk", "pipe_clk";
+		#address-cells = <0x00000002>;
+		#size-cells = <0x00000002>;
+		ranges;
+		status = "okay";
+		phandle = <0x00000131>;
+		usbdrd_dwc3: dwc3@fcc00000 {
+			compatible = "snps,dwc3";
+			reg = <0x00000000 0xfcc00000 0x00000000 0x00400000>;
+			interrupts = <0x00000000 &i2s3m0_sdo &CPU_SLEEP>;
+			dr_mode = "otg";
+			phys = <&u2phy0_otg>;
+			phy-names = "usb2-phy";
+			phy_type = "utmi_wide";
+			power-domains = <&power &cpu_code>;
+			resets = <&cru &vccio_sd>;
+			reset-names = "usb3-otg";
+			snps,dis_enblslpm_quirk;
+			snps,dis-u1u2-quirk;
+			snps,dis-u2-freeclk-exists-quirk;
+			snps,dis-del-phy-power-chg-quirk;
+			snps,dis-tx-ipgap-linecheck-quirk;
+			snps,dis_rxdet_inp3_quirk;
+			snps,xhci-trb-ent-quirk;
+			status = "okay";
+			extcon = <&usb2phy0>;
+			maximum-speed = "high-speed";
+			snps,dis_u2_susphy_quirk;
+			phandle = <0x00000132>;
+		};
+	};
+	usbhost30: usbhost {
+		compatible = "rockchip,rk3568-dwc3", "rockchip,rk3399-dwc3";
+		clocks = <&cru &i2s3m0_sdo &cru &pdmm0_clk &cru &i2s3m0_sdi &cru &vp1_out_dsi0>;
+		clock-names = "ref_clk", "suspend_clk", "bus_clk", "pipe_clk";
+		#address-cells = <0x00000002>;
+		#size-cells = <0x00000002>;
+		ranges;
+		status = "okay";
+		phandle = <0x00000133>;
+		usbhost_dwc3: dwc3@fd000000 {
+			compatible = "snps,dwc3";
+			reg = <0x00000000 0xfd000000 0x00000000 0x00400000>;
+			interrupts = <0x00000000 &pdmm0_clk &CPU_SLEEP>;
+			dr_mode = "host";
+			phys = <&u2phy0_host &combphy1_usq &CPU_SLEEP>;
+			phy-names = "usb2-phy", "usb3-phy";
+			phy_type = "utmi_wide";
+			power-domains = <&power &cpu_code>;
+			resets = <&cru &sdmmc0_bus4>;
+			reset-names = "usb3-host";
+			snps,dis_enblslpm_quirk;
+			snps,dis-u2-freeclk-exists-quirk;
+			snps,dis-del-phy-power-chg-quirk;
+			snps,dis-tx-ipgap-linecheck-quirk;
+			snps,dis_rxdet_inp3_quirk;
+			snps,xhci-trb-ent-quirk;
+			status = "okay";
+			phandle = <0x00000134>;
+		};
+	};
+	gic: interrupt-controller@fd400000 {
+		compatible = "arm,gic-v3";
+		#interrupt-cells = <0x00000003>;
+		#address-cells = <0x00000002>;
+		#size-cells = <0x00000002>;
+		ranges;
+		interrupt-controller;
+		reg = <0x00000000 0xfd400000 0x00000000 0x00010000 0x00000000 0xfd460000 0x00000000 0x000c0000>;
+		interrupts = <&gic &cpu0 &CPU_SLEEP>;
+		phandle = <0x00000001>;
+		its: interrupt-controller@fd440000 {
+			compatible = "arm,gic-v3-its";
+			msi-controller;
+			#msi-cells = <0x00000001>;
+			reg = <0x00000000 0xfd440000 0x00000000 0x00020000>;
+			phandle = <0x00000092>;
+		};
+	};
+	usb_host0_ehci: usb@fd800000 {
+		compatible = "generic-ehci";
+		reg = <0x00000000 0xfd800000 0x00000000 0x00040000>;
+		interrupts = <0x00000000 &hdmitx_scl &CPU_SLEEP>;
+		clocks = <&cru &i2c5m0_xfer &cru &spi0m0_cs0 &cru &i2c4m0_xfer &usb2phy1>;
+		clock-names = "usbhost", "arbiter", "pclk", "utmi";
+		phys = <&u2phy1_otg>;
+		phy-names = "usb2-phy";
+		status = "okay";
+		phandle = <0x00000135>;
+	};
+	usb_host0_ohci: usb@fd840000 {
+		compatible = "generic-ohci";
+		reg = <0x00000000 0xfd840000 0x00000000 0x00040000>;
+		interrupts = <0x00000000 &hdmitx_sda &CPU_SLEEP>;
+		clocks = <&cru &i2c5m0_xfer &cru &spi0m0_cs0 &cru &i2c4m0_xfer &usb2phy1>;
+		clock-names = "usbhost", "arbiter", "pclk", "utmi";
+		phys = <&u2phy1_otg>;
+		phy-names = "usb2-phy";
+		status = "okay";
+		phandle = <0x00000136>;
+	};
+	usb_host1_ehci: usb@fd880000 {
+		compatible = "generic-ehci";
+		reg = <0x00000000 0xfd880000 0x00000000 0x00040000>;
+		interrupts = <0x00000000 &vp1_out_hdmi &CPU_SLEEP>;
+		clocks = <&cru &spi0m0_cs1 &cru &spi0m0_pins &cru &i2c4m0_xfer &usb2phy1>;
+		clock-names = "usbhost", "arbiter", "pclk", "utmi";
+		phys = <&u2phy1_host>;
+		phy-names = "usb2-phy";
+		status = "okay";
+		phandle = <0x00000137>;
+	};
+	usb_host1_ohci: usb@fd8c0000 {
+		compatible = "generic-ohci";
+		reg = <0x00000000 0xfd8c0000 0x00000000 0x00040000>;
+		interrupts = <0x00000000 &edp_phy &CPU_SLEEP>;
+		clocks = <&cru &spi0m0_cs1 &cru &spi0m0_pins &cru &i2c4m0_xfer &usb2phy1>;
+		clock-names = "usbhost", "arbiter", "pclk", "utmi";
+		phys = <&u2phy1_host>;
+		phy-names = "usb2-phy";
+		status = "okay";
+		phandle = <0x00000138>;
+	};
+	xpcs: syscon@fda00000 {
+		compatible = "rockchip,rk3568-xpcs", "syscon";
+		reg = <0x00000000 0xfda00000 0x00000000 0x00200000>;
+		status = "disabled";
+		phandle = <0x00000139>;
+	};
+	pmugrf: syscon@fdc20000 {
+		compatible = "rockchip,rk3568-pmugrf", "syscon", "simple-mfd";
+		reg = <0x00000000 0xfdc20000 0x00000000 0x00010000>;
+		phandle = <0x00000030>;
+		pmu_io_domains: io-domains {
+			compatible = "rockchip,rk3568-pmu-io-voltage-domain";
+			status = "okay";
+			pmuio2-supply = <&vcc_3v3>;
+			vccio1-supply = <&vcc_3v3>;
+			vccio3-supply = <&vcc_3v3>;
+			vccio4-supply = <&vcc_1v8>;
+			vccio5-supply = <&vcc_3v3>;
+			vccio6-supply = <&vcc_1v8>;
+			vccio7-supply = <&vcc_3v3>;
+			phandle = <0x0000013a>;
+		};
+		reboot_mode: reboot-mode {
+			compatible = "syscon-reboot-mode";
+			offset = <0x00000200>;
+			mode-bootloader = <0x5242c301>;
+			mode-charge = <0x5242c30b>;
+			mode-fastboot = <0x5242c309>;
+			mode-loader = <0x5242c301>;
+			mode-normal = <0x5242c300>;
+			mode-recovery = <0x5242c303>;
+			mode-ums = <0x5242c30c>;
+			mode-panic = <0x5242c307>;
+			mode-watchdog = <0x5242c308>;
+			phandle = <0x0000013b>;
+		};
+	};
+	pipegrf: syscon@fdc50000 {
+		compatible = "rockchip,rk3568-pipegrf", "syscon";
+		reg = <0x00000000 0xfdc50000 0x00000000 0x00001000>;
+		phandle = <0x000000e6>;
+	};
+	grf: syscon@fdc60000 {
+		compatible = "rockchip,rk3568-grf", "syscon", "simple-mfd";
+		reg = <0x00000000 0xfdc60000 0x00000000 0x00010000>;
+		phandle = <0x0000002f>;
+		io_domains: io-domains {
+			compatible = "rockchip,rk3568-io-voltage-domain";
+			status = "disabled";
+			phandle = <0x0000013c>;
+		};
+		lvds: lvds {
+			compatible = "rockchip,rk3568-lvds";
+			phys = <&video_phy0>;
+			phy-names = "phy";
+			status = "disabled";
+			phandle = <0x0000013d>;
+			ports {
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				port@0 {
+					reg = <0x00000000>;
+					#address-cells = <0x00000001>;
+					#size-cells = <0x00000000>;
+					lvds_in_vp1: endpoint@1 {
+						reg = <&gic>;
+						remote-endpoint = <&vp1_out_lvds>;
+						status = "disabled";
+						phandle = <0x0000007c>;
+					};
+					lvds_in_vp2: endpoint@2 {
+						reg = <&scmi_clk>;
+						remote-endpoint = <&vp2_out_lvds>;
+						status = "disabled";
+						phandle = <0x0000007d>;
+					};
+				};
+			};
+		};
+		rgb: rgb {
+			compatible = "rockchip,rk3568-rgb";
+			pinctrl-names = "default";
+			pinctrl-0 = <&lcdc_ctl>;
+			status = "disabled";
+			phandle = <0x0000013e>;
+			ports {
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				port@0 {
+					reg = <0x00000000>;
+					#address-cells = <0x00000001>;
+					#size-cells = <0x00000000>;
+					rgb_in_vp2: endpoint@2 {
+						reg = <&scmi_clk>;
+						remote-endpoint = <&vp2_out_rgb>;
+						status = "disabled";
+						phandle = <0x0000007e>;
+					};
+				};
+			};
+		};
+	};
+	pipe_phy_grf0: syscon@fdc70000 {
+		compatible = "rockchip,pipe-phy-grf", "syscon";
+		reg = <0x00000000 0xfdc70000 0x00000000 0x00001000>;
+		phandle = <0x0000013f>;
+	};
+	pipe_phy_grf1: syscon@fdc80000 {
+		compatible = "rockchip,pipe-phy-grf", "syscon";
+		reg = <0x00000000 0xfdc80000 0x00000000 0x00001000>;
+		phandle = <0x000000e7>;
+	};
+	pipe_phy_grf2: syscon@fdc90000 {
+		compatible = "rockchip,pipe-phy-grf", "syscon";
+		reg = <0x00000000 0xfdc90000 0x00000000 0x00001000>;
+		phandle = <0x000000e8>;
+	};
+	usb2phy0_grf: syscon@fdca0000 {
+		compatible = "rockchip,rk3568-usb2phy-grf", "syscon";
+		reg = <0x00000000 0xfdca0000 0x00000000 0x00008000>;
+		phandle = <0x000000ed>;
+	};
+	usb2phy1_grf: syscon@fdca8000 {
+		compatible = "rockchip,rk3568-usb2phy-grf", "syscon";
+		reg = <0x00000000 0xfdca8000 0x00000000 0x00008000>;
+		phandle = <0x000000f0>;
+	};
+	edp_phy: edp-phy@fdcb0000 {
+		compatible = "rockchip,rk3568-edp-phy";
+		reg = <0x00000000 0xfdcb0000 0x00000000 0x00008000>;
+		clocks = <&pmucru &vcc_3v3 &cru &uart8>;
+		clock-names = "refclk", "pclk";
+		resets = <&cru 0x000001d6>;
+		reset-names = "apb";
+		#phy-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x00000086>;
+	};
+	sram: sram@fdcc0000 {
+		compatible = "mmio-sram";
+		reg = <0x00000000 0xfdcc0000 0x00000000 0x0000b000>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000001>;
+		ranges = <0x00000000 0x00000000 0xfdcc0000 0x0000b000>;
+		phandle = <0x00000140>;
+		rkvdec_sram: rkvdec-sram@0 {
+			reg = <0x00000000 0x0000b000>;
+			phandle = <0x00000061>;
+		};
+	};
+	pmucru: clock-controller@fdd00000 {
+		compatible = "rockchip,rk3568-pmucru";
+		reg = <0x00000000 0xfdd00000 0x00000000 0x00001000>;
+		rockchip,grf = <&grf>;
+		rockchip,pmugrf = <&pmugrf>;
+		#clock-cells = <0x00000001>;
+		#reset-cells = <0x00000001>;
+		assigned-clocks = <&pmucru &dmac0>;
+		assigned-clock-parents = <&pmucru &vdd_cpu>;
+		phandle = <0x0000002e>;
+	};
+	cru: clock-controller@fdd20000 {
+		compatible = "rockchip,rk3568-cru";
+		reg = <0x00000000 0xfdd20000 0x00000000 0x00001000>;
+		rockchip,grf = <&grf>;
+		#clock-cells = <0x00000001>;
+		#reset-cells = <0x00000001>;
+		assigned-clocks = <&pmucru &vdd_cpu &cru &fd655_dat_pin &cru &vcc5v0_host_en &pmucru &gic &pmucru &video_phy0 &cru &cpu0_opp_table &cru &pwm11 &cru &cpu0 &cru &pwm12 &cru &pwm13 &cru &csi2_dphy0 &cru &pwm14 &cru &pwm15 &cru &mailbox &cru &CPU_SLEEP &cru &camera_pwr &cru &wifi_host_wake_irq &cru &otp &cru &i2s2_2ch &cru &i2s3_2ch &cru &pdm &cru &spi2m0_pins_hs &cru &spi3m0_cs0 &cru &cpu_leakage &cru &rgb_in_vp2 &cru &vp1_out_dsi0 &cru &qos_hdcp &cru &qos_iep &cru &qos_rga_wr &cru &qos_rkvenc_rd_m1 &cru &qos_sata2 &cru &qos_sata2 &cru &vdd_logic &cru &rknpu_mmu &cru &iep_mmu &cru &pwm9m0_pins>;
+		assigned-clock-rates = <0x00008000 0x11e1a300 0x11e1a300 0x0bebc200 0x05f5e100 0x3b9aca00 0x1dcd6500 0x13d92d40 0x0ee6b280 0x07735940 0x05f5e100 0x03b9aca0 0x02faf080 0x017d7840 0x46cf7100 0x08f0d180 0x05f5e100 0x1dcd6500 0x17d78400 0x08f0d180 0x05f5e100 0x11e1a300 0x08f0d180 0x47868c00 0x17d78400 0x05f5e100 0x46cf7100 0x46cf7100 0x46cf7100 0x46cf7100 0x46cf7100 0x46cf7100 0x46cf7100 0x46cf7100 0x46cf7100 0x1dcd6500>;
+		assigned-clock-parents = <&pmucru &mbist_vmin &cru &CPU_SLEEP &cru &CPU_SLEEP>;
+		phandle = <0x0000001f>;
+	};
+	i2c0: i2c@fdd40000 {
+		compatible = "rockchip,rk3399-i2c";
+		reg = <0x00000000 0xfdd40000 0x00000000 0x00001000>;
+		clocks = <&pmucru &core_pvtm &pmucru &lcdc_ctl>;
+		clock-names = "i2c", "pclk";
+		interrupts = <0x00000000 &pmucru &CPU_SLEEP>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2c0_xfer>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x00000141>;
+	};
+	uart0: serial@fdd50000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfdd50000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &dsi0_in_vp0 &CPU_SLEEP>;
+		clocks = <&pmucru &cpu2 &pmucru &vp2_out_lvds>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 0x00000000 &dmac0 &gic>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart0_xfer>;
+		status = "disabled";
+		phandle = <0x00000142>;
+	};
+	pwm0: pwm@fdd70000 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfdd70000 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm0m0_pins>;
+		clocks = <&pmucru &otp_id &pmucru &pmugrf>;
+		clock-names = "pwm", "pclk";
+		status = "okay";
+		phandle = <0x00000102>;
+	};
+	pwm1: pwm@fdd70010 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfdd70010 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm1m0_pins>;
+		clocks = <&pmucru &otp_id &pmucru &pmugrf>;
+		clock-names = "pwm", "pclk";
+		status = "okay";
+		phandle = <0x00000103>;
+	};
+	pwm2: pwm@fdd70020 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfdd70020 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm2m0_pins>;
+		clocks = <&pmucru &otp_id &pmucru &pmugrf>;
+		clock-names = "pwm", "pclk";
+		status = "okay";
+		phandle = <0x00000143>;
+	};
+	pwm3: pwm@fdd70030 {
+		compatible = "rockchip,remotectl-pwm";
+		reg = <0x00000000 0xfdd70030 0x00000000 &drm_logo>;
+		interrupts = <0x00000000 &vdd_fixed &CPU_SLEEP 0x00000000 &gpu_opp_table &CPU_SLEEP>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pwm3_pins>;
+		clocks = <&pmucru &otp_id &pmucru &pmugrf>;
+		clock-names = "pwm", "pclk";
+		status = "okay";
+		remote_pwm_id = <&cpu0_opp_table>;
+		handle_cpu_id = <&gic>;
+		remote_support_psci = <0x00000000>;
+		phandle = <0x00000144>;
+		ir_key1 {
+			rockchip,usercode = <0x00004040>;
+			rockchip,key_table = <&pcfg_pull_none &pipe_phy_grf2 &i2s1m0_mclk &i2s1m0_sclktx &pcfg_pull_up &rkisp &pinctrl &gpio4 &vcc5v0_otg &gmac1_stmmac_axi_setup &vcc5v0_host &gmac1_mtl_rx_setup &i2c5m0_xfer &pdmm0_sdi0 &gc4c33_out &vop_mmu &pwm15m0_pins &rgmii_phy1 &pwm14m0_pins &pwm5_pins &scr_pins &dsi0_in_vp0 &i2c4m0_xfer &gmac1m1_rgmii_bus &isp0_in &ddr3_params &spi0m0_cs1 &uart6 &pwm12m0_pins &uart7 &pwm13m0_pins &uart8 &csi2_dphy_hw &mipi_in_ucam1 &pipegrf &pcfg_pull_up_drv_level_1 &pipe_phy_grf2 &i2c3m0_xfer &pipe_phy_grf1 &i2s1m0_mclk &usb2phy1_grf &i2c5 &spi0m0_cs0 &i2s3_2ch>;
+		};
+		ir_key2 {
+			rockchip,usercode = <0x0000ff00>;
+			rockchip,key_table = <&pcfg_pull_none_drv_level_3 &pdmm0_sdi0 &spi0m0_cs1 &i2s1m0_sclktx &saradc &ddr3_params &pdmm0_clk &pipe_phy_grf2 &i2c3m0_xfer &rkisp &csi2_dphy_hw &gpio4 &mipi_in_ucam0 &gmac1_stmmac_axi_setup &gc4c33_out &gmac1_mtl_rx_setup &gc8034_out &rgmii_phy1 &vcc5v0_otg &vop_mmu &pcfg_pull_none_smt &gmac1m1_rgmii_bus &pipe_phy_grf1 &dsi0_in_vp0 &i2s0_8ch &dsi0_in_vp0 &i2s3m0_sdo &rgmii_phy1 &i2s3m0_sdi &i2s2m0_sdi &pwm12m0_pins &rgmii_phy1 &i2s2m0_sdo &rgmii_phy1 &pdmm0_clk1 &mipi_in_ucam1 &mipi_in_ucam1 &i2c5 &pipe_phy_grf2 &i2c5 &pcfg_pull_up_drv_level_1 &mipi_in_ucam0 &pdmm0_sdi3 &i2c3m0_xfer &usb2phy0_grf &rgmii_phy1 &vcc5v0_host &i2s1m0_mclk &i2c1_xfer &rgmii_phy1 &pinctrl &rgmii_phy1 &pcfg_pull_none &rgmii_phy1 &pcfg_pull_up_drv_level_2 &pwm5_pins &i2c2m1_xfer &rgmii_phy1 &i2s2m0_sdi &lpddr3_params &spi0m0_cs0 &pwm5_pins>;
+		};
+		ir_key3 {
+			rockchip,usercode = <0x00001dcc>;
+			rockchip,key_table = <&vcc5v0_host &pipe_phy_grf2 &usb2phy1_grf &i2s1m0_sclktx &pcfg_pull_up_drv_level_1 &rkisp &gpio1 &gpio4 &vcc5v0_otg &gmac1_stmmac_axi_setup &usb2phy0_grf &gmac1_mtl_rx_setup &i2s0_8ch &pdmm0_sdi0 &pinctrl &vop_mmu &hdmi &rgmii_phy1 &mipi_in_ucam1 &pwm5_pins &spdif_out &dsi0_in_vp0 &pcfg_pull_up_drv_level_2 &gmac1m1_rgmii_bus &spi0m0_cs1 &ddr3_params &pcfg_pull_none_drv_level_3 &uart7 &pcfg_pull_none_drv_level_2 &uart8 &i2c1_xfer &i2c5 &spi0m0_cs0 &scmi_clk &i2s1m0_mclk &cpu0_opp_table &scr_pins &CPU_SLEEP &i2c5m0_xfer &vdd_cpu &i2c3m0_xfer &cpu_leakage &acodec_pins &core_pvtm &i2c4m0_xfer &mbist_vmin &mipi_in_ucam0 &cpu0 &spdifm0_tx &cpu1 &gpio3 &cpu2 &cif_clk &otp_cpu_version>;
+		};
+		ir_key4 {
+			rockchip,usercode = <0x0000df00>;
+			rockchip,key_table = <&spdifm0_tx &rgmii_phy1 &i2c2m1_xfer &vop_mmu &i2s2m0_sclktx &pwm12 &i2s2m0_lrcktx &pwm7 &pwm15m0_pins &dsi0_in_vp0 &i2s0_8ch &pdmm0_sdi0 &pipe_phy_grf1 &ddr3_params &pipe_phy_grf2 &lpddr3_params &pcfg_pull_none_drv_level_3 &pipe_phy_grf2 &pcfg_pull_none_drv_level_2 &i2s1m0_sclktx &tsadc_shutorg &rkisp &mipi_in_ucam1 &gpio4 &mipi_in_ucam0 &gmac1_stmmac_axi_setup &pcfg_pull_up_drv_level_1 &gmac1_mtl_rx_setup &i2c5m0_xfer &i2c5 &pdmm0_clk1 &scmi_clk &csi2_dphy_hw &cpu0_opp_table &gc4c33_out &CPU_SLEEP &pdmm0_sdi3 &vdd_cpu &usb2phy0_grf &cpu_leakage &vcc5v0_host &core_pvtm &i2c1_xfer &mbist_vmin &pinctrl &cpu0 &pcfg_pull_none &cpu1 &pcfg_pull_up_drv_level_2 &cpu2 &vcc5v0_otg &otp_cpu_version>;
+		};
+	};
+	pmu: power-management@fdd90000 {
+		compatible = "rockchip,rk3568-pmu", "syscon", "simple-mfd";
+		reg = <0x00000000 0xfdd90000 0x00000000 0x00001000>;
+		phandle = <0x00000145>;
+		power: power-controller {
+			compatible = "rockchip,rk3568-power-controller";
+			#power-domain-cells = <0x00000001>;
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			status = "okay";
+			phandle = <0x00000021>;
+			pd_npu@6 {
+				reg = <&cpu_leakage>;
+				clocks = <&cru &u2phy1_otg &cru &u2phy0_host &cru &usb2phy1>;
+				pm_qos = <&qos_npu>;
+			};
+			pd_gpu@7 {
+				reg = <&core_pvtm>;
+				clocks = <&cru &vp2_out_rgb &cru &scmi_shmem>;
+				pm_qos = <&qos_gpu>;
+			};
+			pd_vi@8 {
+				reg = <&mbist_vmin>;
+				clocks = <&cru &spi3m0_pins &cru &spi3m0_pins_hs>;
+				pm_qos = <&qos_isp &qos_vicap0 &qos_vicap1>;
+			};
+			pd_vo@9 {
+				reg = <&cpu0>;
+				clocks = <&cru &pwm6_pins &cru &pwm7_pins &cru &pwm8m0_pins>;
+				pm_qos = <&qos_hdcp &qos_vop_m0 &qos_vop_m1>;
+			};
+			pd_rga@10 {
+				reg = <&cpu1>;
+				clocks = <&cru &pinctrl &cru &pcfg_pull_none>;
+				pm_qos = <&qos_ebc &qos_iep &qos_jpeg_dec &qos_jpeg_enc &qos_rga_rd &qos_rga_wr>;
+			};
+			pd_vpu@11 {
+				reg = <&cpu2>;
+				clocks = <&cru &usb2phy0_grf>;
+				pm_qos = <&qos_vpu>;
+			};
+			pd_rkvdec@13 {
+				clocks = <&cru &vcc3v3_sys>;
+				reg = <&otp_id>;
+				pm_qos = <&qos_rkvdec>;
+			};
+			pd_rkvenc@14 {
+				reg = <&otp_cpu_version>;
+				clocks = <&cru &pwm0>;
+				pm_qos = <&qos_rkvenc_rd_m0 &qos_rkvenc_rd_m1 &qos_rkvenc_wr_m0>;
+			};
+			pd_pipe@15 {
+				reg = <&cpu_code>;
+				clocks = <&cru &vp1_out_dsi0>;
+				pm_qos = <&qos_pcie2x1 &qos_sata1 &qos_sata2 &qos_usb3_0 &qos_usb3_1>;
+			};
+		};
+	};
+	pvtm@fde00000 {
+		compatible = "rockchip,rk3568-core-pvtm";
+		reg = <0x00000000 0xfde00000 0x00000000 &dc_12v>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		pvtm@0 {
+			reg = <0x00000000>;
+			clocks = <&cru &dmc &cru 0x000001c2>;
+			clock-names = "clk", "pclk";
+			resets = <&cru &scmi_shmem &cru &vp2_out_rgb>;
+			reset-names = "rts", "rst-p";
+			thermal-zone = "soc-thermal";
+		};
+	};
+	rknpu: npu@fde40000 {
+		compatible = "rockchip,rk3568-rknpu", "rockchip,rknpu";
+		reg = <0x00000000 0xfde40000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &sdmmc0_cmd &CPU_SLEEP>;
+		clocks = <&scmi_clk &scmi_clk &cru &u2phy0_otg &cru &u2phy1_host &cru &vcc_3v3>;
+		clock-names = "scmi_clk", "clk", "aclk", "hclk";
+		assigned-clocks = <&cru &u2phy0_otg>;
+		assigned-clock-rates = <0x23c34600>;
+		resets = <&cru &video_phy0 &cru &vp2_out_lvds>;
+		reset-names = "srst_a", "srst_h";
+		power-domains = <&power &cpu_leakage>;
+		operating-points-v2 = <&npu_opp_table>;
+		iommus = <&rknpu_mmu>;
+		status = "okay";
+		rknpu-supply = <&vdd_fixed>;
+		phandle = <0x00000146>;
+	};
+	npu_opp_table: npu-opp-table {
+		compatible = "operating-points-v2";
+		mbist-vmin = <0x000c96a8 0x000dbba0 0x000e7ef0>;
+		nvmem-cells = <&npu_leakage &core_pvtm &mbist_vmin>;
+		nvmem-cell-names = "leakage", "pvtm", "mbist-vmin";
+		rockchip,temp-hysteresis = <0x00001388>;
+		rockchip,low-temp = <0x00000000>;
+		rockchip,low-temp-adjust-volt = <0x00000000 0x000002bc 0x0000c350>;
+		phandle = <0x00000050>;
+		opp-200000000 {
+			opp-hz = <0x00000000 0x0bebc200>;
+			opp-microvolt = <0x000c96a8 0x000c96a8 0x000f4240>;
+		};
+		opp-300000000 {
+			opp-hz = <0x00000000 0x11b3dc40>;
+			opp-microvolt = <0x000c96a8 0x000c96a8 0x000f4240>;
+		};
+		opp-400000000 {
+			opp-hz = <0x00000000 0x17d78400>;
+			opp-microvolt = <0x000c96a8 0x000c96a8 0x000f4240>;
+		};
+		opp-600000000 {
+			opp-hz = <0x00000000 0x23c34600>;
+			opp-microvolt = <0x000c96a8 0x000c96a8 0x000f4240>;
+		};
+		opp-700000000 {
+			opp-hz = <0x00000000 0x29b92700>;
+			opp-microvolt = <0x000cf850 0x000cf850 0x000f4240>;
+		};
+		opp-800000000 {
+			opp-hz = <0x00000000 0x2faf0800>;
+			opp-microvolt = <0x000d59f8 0x000d59f8 0x000f4240>;
+		};
+		opp-900000000 {
+			opp-hz = <0x00000000 0x35a4e900>;
+			opp-microvolt = <0x000e1d48 0x000e1d48 0x000f4240>;
+		};
+		opp-1000000000 {
+			opp-hz = <0x00000000 0x3b9aca00>;
+			opp-microvolt = <0x000f4240 0x000f4240 0x000f4240>;
+			status = "disabled";
+		};
+	};
+	bus_npu: bus-npu {
+		compatible = "rockchip,rk3568-bus";
+		rockchip,busfreq-policy = "clkfreq";
+		clocks = <&scmi_clk &scmi_clk>;
+		clock-names = "bus";
+		operating-points-v2 = <&bus_npu_opp_table>;
+		status = "okay";
+		bus-supply = <&vdd_logic>;
+		pvtm-supply = <&vdd_cpu>;
+		phandle = <0x00000147>;
+	};
+	bus_npu_opp_table: bus-npu-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+		nvmem-cells = <&core_pvtm>;
+		nvmem-cell-names = "pvtm";
+		rockchip,pvtm-voltage-sel = <0x00000000 0x00014050 0x00000000 0x00014051 0x00016b48 &gic 0x00016b49 0x000186a0 &scmi_clk>;
+		rockchip,pvtm-ch = <0x00000000 &vdd_cpu>;
+		phandle = <0x00000054>;
+		opp-700000000 {
+			opp-hz = <0x00000000 0x29b92700>;
+			opp-microvolt = <0x00000000>;
+		};
+		opp-900000000 {
+			opp-hz = <0x00000000 0x35a4e900>;
+			opp-microvolt = <0x000dbba0>;
+		};
+		opp-1000000000 {
+			opp-hz = <0x00000000 0x3b9aca00>;
+			opp-microvolt = <0x000e7ef0>;
+			opp-microvolt-L0 = <0x000e7ef0>;
+			opp-microvolt-L1 = <0x000e1d48>;
+			opp-microvolt-L2 = <0x00000000>;
+		};
+	};
+	rknpu_mmu: iommu@fde4b000 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfde4b000 0x00000000 &qos_ebc>;
+		interrupts = <0x00000000 &sdmmc0_cmd &CPU_SLEEP>;
+		interrupt-names = "rknpu_mmu";
+		clocks = <&cru &u2phy1_host &cru &vcc_3v3>;
+		clock-names = "aclk", "iface";
+		power-domains = <&power &cpu_leakage>;
+		#iommu-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x00000051>;
+	};
+	gpu: gpu@fde60000 {
+		compatible = "arm,mali-bifrost";
+		reg = <0x00000000 0xfde60000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &u2phy1_otg &CPU_SLEEP 0x00000000 &vcc_3v3 &CPU_SLEEP 0x00000000 &u2phy1_host &CPU_SLEEP>;
+		interrupt-names = "GPU", "MMU", "JOB";
+		upthreshold = <&u2phy1_host>;
+		downdifferential = <&cpu1>;
+		clocks = <&scmi_clk &gic &cru &tsadc>;
+		clock-names = "clk_mali", "clk_gpu";
+		power-domains = <&power &core_pvtm>;
+		#cooling-cells = <0x00000002>;
+		operating-points-v2 = <&gpu_opp_table>;
+		status = "okay";
+		mali-supply = <&vdd_fixed>;
+		phandle = <0x0000001d>;
+		gpu_power_model: power-model {
+			compatible = "simple-power-model";
+			leakage-range = <&vdd_cpu &cpu_code>;
+			ls = <0xffffa23e 0x00005927 0x00000000>;
+			static-coefficient = <0x000186a0>;
+			dynamic-coefficient = <0x000003b9>;
+			ts = <0xfffe56a6 0x0000f87a 0xfffffab5 &vp0_out_dsi0>;
+			thermal-zone = "gpu-thermal";
+			phandle = <0x00000148>;
+		};
+	};
+	gpu_opp_table: opp-table2 {
+		compatible = "operating-points-v2";
+		mbist-vmin = <0x000c96a8 0x000dbba0 0x000e7ef0>;
+		nvmem-cells = <&gpu_leakage &core_pvtm &mbist_vmin>;
+		nvmem-cell-names = "leakage", "pvtm", "mbist-vmin";
+		phandle = <0x00000056>;
+		opp-200000000 {
+			opp-hz = <0x00000000 0x0bebc200>;
+			opp-microvolt = <0x000c96a8>;
+		};
+		opp-300000000 {
+			opp-hz = <0x00000000 0x11e1a300>;
+			opp-microvolt = <0x000c96a8>;
+		};
+		opp-400000000 {
+			opp-hz = <0x00000000 0x17d78400>;
+			opp-microvolt = <0x000c96a8>;
+		};
+		opp-600000000 {
+			opp-hz = <0x00000000 0x23c34600>;
+			opp-microvolt = <0x000c96a8>;
+		};
+		opp-700000000 {
+			opp-hz = <0x00000000 0x29b92700>;
+			opp-microvolt = <0x000dbba0>;
+		};
+	};
+	pvtm@fde80000 {
+		compatible = "rockchip,rk3568-gpu-pvtm";
+		reg = <0x00000000 0xfde80000 0x00000000 &dc_12v>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		pvtm@1 {
+			reg = <&gic>;
+			clocks = <&cru &clk32k_out0 &cru &gpu>;
+			clock-names = "clk", "pclk";
+			resets = <&cru &usb2phy0 &cru &u2phy0_otg>;
+			reset-names = "rts", "rst-p";
+			thermal-zone = "gpu-thermal";
+		};
+	};
+	pvtm@fde90000 {
+		compatible = "rockchip,rk3568-npu-pvtm";
+		reg = <0x00000000 0xfde90000 0x00000000 &dc_12v>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		pvtm@2 {
+			reg = <&scmi_clk>;
+			clocks = <&cru &video_phy0 &cru &vcc_1v8 &cru &u2phy0_host>;
+			clock-names = "clk", "pclk", "hclk";
+			resets = <&cru &pmucru &cru &lcdc_ctl>;
+			reset-names = "rts", "rst-p";
+			thermal-zone = "soc-thermal";
+		};
+	};
+	vdpu: vdpu@fdea0400 {
+		compatible = "rockchip,vpu-decoder-v2";
+		reg = <0x00000000 0xfdea0400 0x00000000 0x00000400>;
+		interrupts = <0x00000000 &ddr3_params &CPU_SLEEP>;
+		interrupt-names = "irq_dec";
+		clocks = <&cru &vcc5v0_host &cru &vcc5v0_otg>;
+		clock-names = "aclk_vcodec", "hclk_vcodec";
+		resets = <&cru &optee &cru &scmi>;
+		reset-names = "video_a", "video_h";
+		iommus = <&vdpu_mmu>;
+		power-domains = <&power &cpu2>;
+		rockchip,srv = <&mpp_srv>;
+		rockchip,taskqueue-node = <0x00000000>;
+		rockchip,resetgroup-node = <0x00000000>;
+		status = "okay";
+		phandle = <0x00000149>;
+	};
+	vdpu_mmu: iommu@fdea0800 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfdea0800 0x00000000 &qos_ebc>;
+		interrupts = <0x00000000 &dmc_opp_table &CPU_SLEEP>;
+		interrupt-names = "vdpu_mmu";
+		clock-names = "aclk", "iface";
+		clocks = <&cru &vcc5v0_host &cru &vcc5v0_otg>;
+		power-domains = <&power &cpu2>;
+		#iommu-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x00000058>;
+	};
+	rk_rga: rk_rga@fdeb0000 {
+		compatible = "rockchip,rga2";
+		reg = <0x00000000 0xfdeb0000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &ebc_pins &CPU_SLEEP>;
+		clocks = <&cru &pcfg_pull_up_drv_level_2 &cru &pcfg_pull_up &cru &pcfg_pull_none_drv_level_2>;
+		clock-names = "aclk_rga", "hclk_rga", "clk_rga";
+		power-domains = <&power &cpu1>;
+		status = "okay";
+		phandle = <0x0000014a>;
+	};
+	ebc: ebc@fdec0000 {
+		compatible = "rockchip,rk3568-ebc-tcon";
+		reg = <0x00000000 0xfdec0000 0x00000000 0x00005000>;
+		interrupts = <0x00000000 &drm_cubic_lut &CPU_SLEEP>;
+		clocks = <&cru &pcfg_pull_none_drv_level_3 &cru &pcfg_pull_down>;
+		clock-names = "hclk", "dclk";
+		power-domains = <&power &cpu1>;
+		rockchip,grf = <&grf>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ebc_pins>;
+		status = "disabled";
+		phandle = <0x0000014b>;
+	};
+	jpegd: jpegd@fded0000 {
+		compatible = "rockchip,rkv-jpeg-decoder-v1";
+		reg = <0x00000000 0xfded0000 0x00000000 0x00000400>;
+		interrupts = <0x00000000 &qos_vop_m0 &CPU_SLEEP>;
+		clocks = <&cru &saradc &cru &i2s0_8ch>;
+		clock-names = "aclk_vcodec", "hclk_vcodec";
+		rockchip,disable-auto-freq;
+		resets = <&cru &mpll &cru &xin24m>;
+		reset-names = "video_a", "video_h";
+		iommus = <&jpegd_mmu>;
+		rockchip,srv = <&mpp_srv>;
+		rockchip,taskqueue-node = <&gic>;
+		rockchip,resetgroup-node = <&gic>;
+		power-domains = <&power &cpu1>;
+		status = "okay";
+		phandle = <0x0000014c>;
+	};
+	jpegd_mmu: iommu@fded0480 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfded0480 0x00000000 &qos_ebc>;
+		interrupts = <0x00000000 &qos_hdcp &CPU_SLEEP>;
+		interrupt-names = "jpegd_mmu";
+		clock-names = "aclk", "iface";
+		clocks = <&cru &saradc &cru &i2s0_8ch>;
+		power-domains = <&power &cpu1>;
+		#iommu-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x0000005b>;
+	};
+	vepu: vepu@fdee0000 {
+		compatible = "rockchip,vpu-encoder-v2";
+		reg = <0x00000000 0xfdee0000 0x00000000 0x00000400>;
+		interrupts = <0x00000000 &qos_ebc &CPU_SLEEP>;
+		clocks = <&cru &hdmi &cru &spdif_8ch>;
+		clock-names = "aclk_vcodec", "hclk_vcodec";
+		rockchip,disable-auto-freq;
+		resets = <&cru &xin32k &cru &sata1>;
+		reset-names = "video_a", "video_h";
+		iommus = <&vepu_mmu>;
+		rockchip,srv = <&mpp_srv>;
+		rockchip,taskqueue-node = <&scmi_clk>;
+		rockchip,resetgroup-node = <&scmi_clk>;
+		power-domains = <&power &cpu1>;
+		status = "okay";
+		phandle = <0x0000014d>;
+	};
+	vepu_mmu: iommu@fdee0800 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfdee0800 0x00000000 &qos_ebc>;
+		interrupts = <0x00000000 &qos_vop_m1 &CPU_SLEEP>;
+		interrupt-names = "vepu_mmu";
+		clock-names = "aclk", "iface";
+		clocks = <&cru &hdmi &cru &spdif_8ch>;
+		power-domains = <&power &cpu1>;
+		#iommu-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x0000005c>;
+	};
+	iep: iep@fdef0000 {
+		compatible = "rockchip,iep-v2";
+		reg = <0x00000000 0xfdef0000 0x00000000 0x00000500>;
+		interrupts = <0x00000000 &qos_npu &CPU_SLEEP>;
+		clocks = <&cru &pcfg_pull_none_drv_level_1 &cru &pcfg_pull_none_smt &cru &pcfg_pull_up_drv_level_1>;
+		clock-names = "aclk", "hclk", "sclk";
+		resets = <&cru &gmac1_xpcsclk &cru &i2s1_mclkin_rx &cru &i2s1_mclkin_tx>;
+		reset-names = "rst_a", "rst_h", "rst_s";
+		power-domains = <&power &cpu1>;
+		rockchip,srv = <&mpp_srv>;
+		rockchip,taskqueue-node = <&vdd_cpu>;
+		rockchip,resetgroup-node = <&vdd_cpu>;
+		iommus = <&iep_mmu>;
+		status = "okay";
+		phandle = <0x0000014e>;
+	};
+	iep_mmu: iommu@fdef0800 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfdef0800 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &qos_npu &CPU_SLEEP>;
+		interrupt-names = "iep_mmu";
+		clocks = <&cru &pcfg_pull_none_drv_level_1 &cru &pcfg_pull_none_smt>;
+		clock-names = "aclk", "iface";
+		#iommu-cells = <0x00000000>;
+		power-domains = <&power &cpu1>;
+		status = "okay";
+		phandle = <0x0000005d>;
+	};
+	eink: eink@fdf00000 {
+		compatible = "rockchip,rk3568-eink-tcon";
+		reg = <0x00000000 0xfdf00000 0x00000000 &dsi0_in_vp0>;
+		interrupts = <0x00000000 &scr_pins &CPU_SLEEP>;
+		clocks = <&cru &spdif_out &cru &dc_12v>;
+		clock-names = "pclk", "hclk";
+		status = "disabled";
+		phandle = <0x0000014f>;
+	};
+	rkvenc: rkvenc@fdf40000 {
+		compatible = "rockchip,rkv-encoder-v1";
+		reg = <0x00000000 0xfdf40000 0x00000000 0x00000400>;
+		interrupts = <0x00000000 &ddr4_params &CPU_SLEEP>;
+		interrupt-names = "irq_enc";
+		clocks = <&cru &pwm1 &cru &gpio0 &cru &fd655_clk_pin>;
+		clock-names = "aclk_vcodec", "hclk_vcodec", "clk_core";
+		rockchip,normal-rates = <0x11b3dc40 0x00000000 0x11b3dc40>;
+		resets = <&cru &usbhost30 &cru &usbhost_dwc3 &cru &usb_host0_ehci>;
+		reset-names = "video_a", "video_h", "video_core";
+		assigned-clocks = <&cru &pwm1 &cru &fd655_clk_pin>;
+		assigned-clock-rates = <0x11b3dc40 0x11b3dc40>;
+		iommus = <&rkvenc_mmu>;
+		node-name = "rkvenc";
+		rockchip,srv = <&mpp_srv>;
+		rockchip,taskqueue-node = <&cpu0_opp_table>;
+		rockchip,resetgroup-node = <&cpu0_opp_table>;
+		power-domains = <&power &otp_cpu_version>;
+		operating-points-v2 = <&rkvenc_opp_table>;
+		status = "okay";
+		phandle = <0x00000150>;
+	};
+	rkvenc_opp_table: rkvenc-opp-table {
+		compatible = "operating-points-v2";
+		nvmem-cells = <&core_pvtm>;
+		nvmem-cell-names = "pvtm";
+		rockchip,pvtm-voltage-sel = <0x00000000 0x00014050 0x00000000 0x00014051 0x00016b48 &gic 0x00016b49 0x000186a0 &scmi_clk>;
+		rockchip,pvtm-ch = <0x00000000 &vdd_cpu>;
+		phandle = <0x0000005f>;
+		opp-297000000 {
+			opp-hz = <0x00000000 0x11b3dc40>;
+			opp-microvolt = <0x00000000>;
+		};
+		opp-400000000 {
+			opp-hz = <0x00000000 0x17d78400>;
+			opp-microvolt = <0x000e7ef0>;
+			opp-microvolt-L0 = <0x000e7ef0>;
+			opp-microvolt-L1 = <0x000e1d48>;
+			opp-microvolt-L2 = <0x00000000>;
+		};
+	};
+	rkvenc_mmu: iommu@fdf40f00 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfdf40f00 0x00000000 &qos_ebc 0x00000000 0xfdf40f40 0x00000000 &qos_ebc>;
+		interrupts = <0x00000000 &lpddr3_params &CPU_SLEEP 0x00000000 &lpddr4_params &CPU_SLEEP>;
+		interrupt-names = "rkvenc_mmu0", "rkvenc_mmu1";
+		clocks = <&cru &pwm1 &cru &gpio0>;
+		clock-names = "aclk", "iface";
+		rockchip,disable-mmu-reset;
+		rockchip,enable-cmd-retry;
+		#iommu-cells = <0x00000000>;
+		power-domains = <&power &otp_cpu_version>;
+		status = "okay";
+		phandle = <0x0000005e>;
+	};
+	rkvdec: rkvdec@fdf80200 {
+		compatible = "rockchip,rkv-decoder-rk3568", "rockchip,rkv-decoder-v2";
+		reg = <0x00000000 0xfdf80200 0x00000000 0x00000400 0x00000000 0xfdf80100 0x00000000 &dc_12v>;
+		reg-names = "regs", "link";
+		interrupts = <0x00000000 &jpegd_mmu &CPU_SLEEP>;
+		interrupt-names = "irq_dec";
+		clocks = <&cru &wifi_enable_h &cru &wifi_32k &cru &gpio2 &cru &vcc5v0_host_en &cru &vcc5v0_otg_en>;
+		clock-names = "aclk_vcodec", "hclk_vcodec", "clk_cabac", "clk_core", "clk_hevc_cabac";
+		rockchip,normal-rates = <0x11b3dc40 0x00000000 0x11b3dc40 0x11b3dc40 0x23c34600>;
+		rockchip,advanced-rates = <0x179a7b00 0x00000000 0x179a7b00 0x179a7b00 0x23c34600>;
+		rockchip,default-max-load = <0x001fe000>;
+		resets = <&cru &uart0 &cru &pwm2 &cru &pwm3 &cru &pmu &cru &rknpu>;
+		assigned-clocks = <&cru &wifi_enable_h &cru &gpio2 &cru &vcc5v0_host_en &cru &vcc5v0_otg_en>;
+		assigned-clock-rates = <0x11b3dc40 0x11b3dc40 0x11b3dc40 0x11b3dc40>;
+		reset-names = "video_a", "video_h", "video_cabac", "video_core", "video_hevc_cabac";
+		power-domains = <&power &otp_id>;
+		iommus = <&rkvdec_mmu>;
+		rockchip,srv = <&mpp_srv>;
+		rockchip,taskqueue-node = <&CPU_SLEEP>;
+		rockchip,resetgroup-node = <&CPU_SLEEP>;
+		rockchip,sram = <&rkvdec_sram>;
+		rockchip,rcb-iova = <0x10000000 0x00010000>;
+		rockchip,rcb-min-width = <0x00000200>;
+		rockchip,task-capacity = <&drm_logo>;
+		status = "okay";
+		phandle = <0x00000151>;
+	};
+	rkvdec_mmu: iommu@fdf80800 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfdf80800 0x00000000 &qos_ebc 0x00000000 0xfdf80840 0x00000000 &qos_ebc>;
+		interrupts = <0x00000000 &vepu_mmu &CPU_SLEEP>;
+		interrupt-names = "rkvdec_mmu";
+		clocks = <&cru &wifi_enable_h &cru &wifi_32k>;
+		clock-names = "aclk", "iface";
+		power-domains = <&power &otp_id>;
+		#iommu-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x00000060>;
+	};
+	mipi_csi2: mipi-csi2@fdfb0000 {
+		compatible = "rockchip,rk3568-mipi-csi2";
+		reg = <0x00000000 0xfdfb0000 0x00000000 0x00010000>;
+		reg-names = "csihost_regs";
+		interrupts = <0x00000000 &mbist_vmin &CPU_SLEEP 0x00000000 &cpu0 &CPU_SLEEP>;
+		interrupt-names = "csi-intr1", "csi-intr2";
+		clocks = <&cru &uart7m0_xfer>;
+		clock-names = "pclk_csi2host";
+		resets = <&cru &spdif_out>;
+		reset-names = "srst_csihost_p";
+		status = "disabled";
+		phandle = <0x00000152>;
+	};
+	rkcif: rkcif@fdfe0000 {
+		compatible = "rockchip,rk3568-cif";
+		reg = <0x00000000 0xfdfe0000 0x00000000 0x00008000>;
+		reg-names = "cif_regs";
+		interrupts = <0x00000000 &its &CPU_SLEEP>;
+		interrupt-names = "cif-intr";
+		clocks = <&cru &uart1m0_xfer &cru &uart1m0_ctsn &cru &uart2m0_xfer &cru &uart3m0_xfer>;
+		clock-names = "aclk_cif", "hclk_cif", "dclk_cif", "iclk_cif_g";
+		resets = <&cru &pcfg_pull_none_smt &cru &pcfg_pull_up_drv_level_1 &cru &pcfg_pull_none_drv_level_3 &cru &saradc &cru &pcfg_pull_down>;
+		reset-names = "rst_cif_a", "rst_cif_h", "rst_cif_d", "rst_cif_p", "rst_cif_i";
+		assigned-clocks = <&cru &uart2m0_xfer>;
+		assigned-clock-rates = <0x11e1a300>;
+		power-domains = <&power &mbist_vmin>;
+		rockchip,grf = <&grf>;
+		iommus = <&rkcif_mmu>;
+		status = "disabled";
+		phandle = <0x00000063>;
+	};
+	rkcif_mmu: iommu@fdfe0800 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfdfe0800 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &its &CPU_SLEEP>;
+		interrupt-names = "cif_mmu";
+		clocks = <&cru &uart1m0_xfer &cru &uart1m0_ctsn>;
+		clock-names = "aclk", "iface";
+		power-domains = <&power &mbist_vmin>;
+		rockchip,disable-mmu-reset;
+		#iommu-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x00000062>;
+	};
+	rkcif_dvp: rkcif_dvp {
+		compatible = "rockchip,rkcif-dvp";
+		rockchip,hw = <&rkcif>;
+		status = "disabled";
+		phandle = <0x00000064>;
+	};
+	rkcif_dvp_sditf: rkcif_dvp_sditf {
+		compatible = "rockchip,rkcif-sditf";
+		rockchip,cif = <&rkcif_dvp>;
+		status = "disabled";
+		phandle = <0x00000153>;
+	};
+	rkcif_mipi_lvds: rkcif_mipi_lvds {
+		compatible = "rockchip,rkcif-mipi-lvds";
+		rockchip,hw = <&rkcif>;
+		status = "disabled";
+		phandle = <0x00000065>;
+	};
+	rkcif_mipi_lvds_sditf: rkcif_mipi_lvds_sditf {
+		compatible = "rockchip,rkcif-sditf";
+		rockchip,cif = <&rkcif_mipi_lvds>;
+		status = "disabled";
+		phandle = <0x00000154>;
+	};
+	rkisp: rkisp@fdff0000 {
+		compatible = "rockchip,rk3568-rkisp";
+		reg = <0x00000000 0xfdff0000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &qos_gpu &CPU_SLEEP 0x00000000 &qos_isp &CPU_SLEEP 0x00000000 &qos_vicap1 &CPU_SLEEP>;
+		interrupt-names = "mipi_irq", "mi_irq", "isp_irq";
+		clocks = <&cru &uart4m0_xfer &cru &uart5m0_xfer &cru &uart6m0_xfer>;
+		clock-names = "aclk_isp", "hclk_isp", "clk_isp";
+		resets = <&cru &hdmi &cru &i2s0_8ch>;
+		reset-names = "isp", "isp-h";
+		rockchip,grf = <&grf>;
+		power-domains = <&power &mbist_vmin>;
+		iommus = <&rkisp_mmu>;
+		rockchip,iq-feature = <0x000003fb 0xf7fe67ff>;
+		status = "okay";
+		phandle = <0x00000067>;
+	};
+	rkisp_mmu: iommu@fdff1a00 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfdff1a00 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &qos_vicap0 &CPU_SLEEP>;
+		interrupt-names = "isp_mmu";
+		clocks = <&cru &uart4m0_xfer &cru &uart5m0_xfer>;
+		clock-names = "aclk", "iface";
+		power-domains = <&power &mbist_vmin>;
+		#iommu-cells = <0x00000000>;
+		rockchip,disable-mmu-reset;
+		status = "okay";
+		phandle = <0x00000066>;
+	};
+	rkisp_vir0: rkisp-vir0 {
+		compatible = "rockchip,rkisp-vir";
+		rockchip,hw = <&rkisp>;
+		status = "okay";
+		phandle = <0x00000155>;
+		port {
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			isp0_in: endpoint@0 {
+				reg = <0x00000000>;
+				remote-endpoint = <&csidphy_out>;
+				phandle = <0x000000ec>;
+			};
+		};
+	};
+	rkisp_vir1: rkisp-vir1 {
+		compatible = "rockchip,rkisp-vir";
+		rockchip,hw = <&rkisp>;
+		status = "disabled";
+		phandle = <0x00000156>;
+	};
+	gmac1: ethernet@fe010000 {
+		compatible = "rockchip,rk3568-gmac", "snps,dwmac-4.20a";
+		reg = <0x00000000 0xfe010000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &combphy1_usq &CPU_SLEEP 0x00000000 &gpu &CPU_SLEEP>;
+		interrupt-names = "macirq", "eth_wake_irq";
+		rockchip,grf = <&grf>;
+		clocks = <&cru &wdt &cru &spi2 &cru &spi2 &cru &spi2m0_cs1 &cru &spi1m0_cs1 &cru &spi1m0_pins &cru &spi2 &cru &spi2m0_pins &cru &pdmm0_sdi0>;
+		clock-names = "stmmaceth", "mac_clk_rx", "mac_clk_tx", "clk_mac_refout", "aclk_mac", "pclk_mac", "clk_mac_speed", "ptp_ref", "pclk_xpcs";
+		resets = <&cru &isp0_in>;
+		reset-names = "stmmaceth";
+		snps,mixed-burst;
+		snps,tso;
+		snps,axi-config = <&gmac1_stmmac_axi_setup>;
+		snps,mtl-rx-config = <&gmac1_mtl_rx_setup>;
+		snps,mtl-tx-config = <&gmac1_mtl_tx_setup>;
+		status = "okay";
+		phy-mode = "rgmii";
+		clock_in_out = "output";
+		snps,reset-gpio = <&gpio4 &vop_out &gic>;
+		snps,reset-active-low;
+		snps,reset-delays-us = <0x00000000 0x00004e20 0x000186a0>;
+		assigned-clocks = <&cru &spi2 &cru &wdt>;
+		assigned-clock-parents = <&cru &spi0>;
+		assigned-clock-rates = <0x00000000 0x07735940>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&gmac1m1_miim &gmac1m1_tx_bus2 &gmac1m1_rx_bus2 &gmac1m1_rgmii_clk &gmac1m1_rgmii_bus>;
+		tx_delay = <&qos_rkvdec>;
+		rx_delay = <&vp2_out_lvds>;
+		phy-handle = <&rgmii_phy1>;
+		phandle = <0x00000157>;
+		mdio1: mdio {
+			compatible = "snps,dwmac-mdio";
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			phandle = <0x00000158>;
+			rgmii_phy1: phy@0 {
+				compatible = "ethernet-phy-ieee802.3-c22";
+				reg = <0x00000000>;
+				phandle = <0x00000072>;
+			};
+		};
+		gmac1_stmmac_axi_setup: stmmac-axi-config {
+			snps,wr_osr_lmt = <&CPU_SLEEP>;
+			snps,rd_osr_lmt = <&mbist_vmin>;
+			snps,blen = <0x00000000 0x00000000 0x00000000 0x00000000 &drm_logo &mbist_vmin &CPU_SLEEP>;
+			phandle = <0x00000069>;
+		};
+		gmac1_mtl_rx_setup: rx-queues-config {
+			snps,rx-queues-to-use = <&gic>;
+			phandle = <0x0000006a>;
+			queue0 {
+			};
+		};
+		gmac1_mtl_tx_setup: tx-queues-config {
+			snps,tx-queues-to-use = <&gic>;
+			phandle = <0x0000006b>;
+			queue0 {
+			};
+		};
+	};
+	vop: vop@fe040000 {
+		compatible = "rockchip,rk3568-vop";
+		reg = <0x00000000 0xfe040000 0x00000000 0x00003000 0x00000000 0xfe044000 0x00000000 0x00001000>;
+		reg-names = "regs", "gamma_lut";
+		rockchip,grf = <&grf>;
+		interrupts = <0x00000000 &vccio_sd &CPU_SLEEP>;
+		clocks = <&cru &pwm9m0_pins &cru &pwm10m0_pins &cru &pwm11m0_pins &cru &pwm12m0_pins &cru &pwm13m0_pins>;
+		clock-names = "aclk_vop", "hclk_vop", "dclk_vp0", "dclk_vp1", "dclk_vp2";
+		iommus = <&vop_mmu>;
+		power-domains = <&power &cpu0>;
+		status = "okay";
+		assigned-clocks = <&cru &pwm12m0_pins>;
+		assigned-clock-parents = <&cru &vdd_cpu>;
+		support-multi-area;
+		phandle = <0x00000159>;
+		vop_out: ports {
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			phandle = <0x00000012>;
+			vp0: port@0 {
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				reg = <0x00000000>;
+				phandle = <0x0000015a>;
+				vp0_out_dsi0: endpoint@0 {
+					reg = <0x00000000>;
+					remote-endpoint = <&dsi0_in_vp0>;
+					phandle = <0x00000014>;
+				};
+				vp0_out_dsi1: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&dsi1_in_vp0>;
+					phandle = <0x00000015>;
+				};
+				vp0_out_edp: endpoint@2 {
+					reg = <&scmi_clk>;
+					remote-endpoint = <&edp_in_vp0>;
+					phandle = <0x00000016>;
+				};
+				vp0_out_hdmi: endpoint@3 {
+					reg = <&cpu0_opp_table>;
+					remote-endpoint = <&hdmi_in_vp0>;
+					phandle = <0x00000017>;
+				};
+			};
+			vp1: port@1 {
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				reg = <&gic>;
+				phandle = <0x0000015b>;
+				vp1_out_dsi0: endpoint@0 {
+					reg = <0x00000000>;
+					remote-endpoint = <&dsi0_in_vp1>;
+					phandle = <0x0000007f>;
+				};
+				vp1_out_dsi1: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&dsi1_in_vp1>;
+					phandle = <0x00000081>;
+				};
+				vp1_out_edp: endpoint@2 {
+					reg = <&scmi_clk>;
+					remote-endpoint = <&edp_in_vp1>;
+					phandle = <0x00000087>;
+				};
+				vp1_out_hdmi: endpoint@3 {
+					reg = <&cpu0_opp_table>;
+					remote-endpoint = <&hdmi_in_vp1>;
+					phandle = <0x00000085>;
+				};
+				vp1_out_lvds: endpoint@4 {
+					reg = <&CPU_SLEEP>;
+					remote-endpoint = <&lvds_in_vp1>;
+					phandle = <0x00000018>;
+				};
+			};
+			vp2: port@2 {
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				reg = <&scmi_clk>;
+				phandle = <0x0000015c>;
+				vp2_out_lvds: endpoint@0 {
+					reg = <0x00000000>;
+					remote-endpoint = <&lvds_in_vp2>;
+					phandle = <0x0000002c>;
+				};
+				vp2_out_rgb: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&rgb_in_vp2>;
+					phandle = <0x00000019>;
+				};
+			};
+		};
+	};
+	vop_mmu: iommu@fe043e00 {
+		compatible = "rockchip,iommu-v2";
+		reg = <0x00000000 0xfe043e00 0x00000000 &dc_12v 0x00000000 0xfe043f00 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &vccio_sd &CPU_SLEEP>;
+		interrupt-names = "vop_mmu";
+		clocks = <&cru &pwm9m0_pins &cru &pwm10m0_pins>;
+		clock-names = "aclk", "iface";
+		#iommu-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x00000073>;
+	};
+	dsi0: dsi@fe060000 {
+		compatible = "rockchip,rk3568-mipi-dsi";
+		reg = <0x00000000 0xfe060000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &qos_rga_rd &CPU_SLEEP>;
+		clocks = <&cru &pipe_phy_grf2 &cru &pwm6_pins &video_phy0>;
+		clock-names = "pclk", "hclk", "hs_clk";
+		resets = <&cru &uart1_gpios>;
+		reset-names = "apb";
+		phys = <&video_phy0>;
+		phy-names = "mipi_dphy";
+		power-domains = <&power &cpu0>;
+		rockchip,grf = <&grf>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x0000015d>;
+		ports {
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			dsi0_in: port@0 {
+				reg = <0x00000000>;
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				phandle = <0x0000015e>;
+				dsi0_in_vp0: endpoint@0 {
+					reg = <0x00000000>;
+					remote-endpoint = <&vp0_out_dsi0>;
+					status = "disabled";
+					phandle = <0x00000074>;
+				};
+				dsi0_in_vp1: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&vp1_out_dsi0>;
+					status = "disabled";
+					phandle = <0x00000078>;
+				};
+			};
+		};
+	};
+	dsi1: dsi@fe070000 {
+		compatible = "rockchip,rk3568-mipi-dsi";
+		reg = <0x00000000 0xfe070000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &qos_rga_wr &CPU_SLEEP>;
+		clocks = <&cru &csi2_dphy_hw &cru &pwm6_pins &video_phy1>;
+		clock-names = "pclk", "hclk", "hs_clk";
+		resets = <&cru &i2s1_8ch>;
+		reset-names = "apb";
+		phys = <&video_phy1>;
+		phy-names = "mipi_dphy";
+		power-domains = <&power &cpu0>;
+		rockchip,grf = <&grf>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x0000015f>;
+		ports {
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			dsi1_in: port@0 {
+				reg = <0x00000000>;
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				phandle = <0x00000160>;
+				dsi1_in_vp0: endpoint@0 {
+					reg = <0x00000000>;
+					remote-endpoint = <&vp0_out_dsi1>;
+					status = "disabled";
+					phandle = <0x00000075>;
+				};
+				dsi1_in_vp1: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&vp1_out_dsi1>;
+					status = "disabled";
+					phandle = <0x00000079>;
+				};
+			};
+		};
+	};
+	hdmi: hdmi@fe0a0000 {
+		compatible = "rockchip,rk3568-dw-hdmi";
+		reg = <0x00000000 0xfe0a0000 0x00000000 0x00020000>;
+		interrupts = <0x00000000 &lcdc_ctl &CPU_SLEEP>;
+		clocks = <&cru &pipegrf &cru &pipe_phy_grf1 &cru &uart9 &pmucru &scmi_clk &cru &pwm10m0_pins>;
+		clock-names = "iahb", "isfr", "cec", "ref", "hclk";
+		power-domains = <&power &cpu0>;
+		reg-io-width = <&CPU_SLEEP>;
+		rockchip,grf = <&grf>;
+		#sound-dai-cells = <0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&hdmitx_scl &hdmitx_sda &hdmitxm0_cec>;
+		status = "okay";
+		rockchip,phy-table = <0x058834d4 0x00008009 0x00000000 0x00000270 0x09d5b340 0x0000800b 0x00000000 0x0000026d 0x0b1069a8 0x0000800b 0x00000000 0x000001ed 0x11b3dc40 0x0000800b 0x00000000 &cspmu 0x2367b880 0x00008029 0x00000000 &dfi 0x00000000 0x00000000 0x00000000 0x00000000>;
+		phandle = <0x000000fd>;
+		ports {
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			hdmi_in: port {
+				reg = <0x00000000>;
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				phandle = <0x00000161>;
+				hdmi_in_vp0: endpoint@0 {
+					reg = <0x00000000>;
+					remote-endpoint = <&vp0_out_hdmi>;
+					status = "okay";
+					phandle = <0x00000077>;
+				};
+				hdmi_in_vp1: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&vp1_out_hdmi>;
+					status = "disabled";
+					phandle = <0x0000007b>;
+				};
+			};
+		};
+	};
+	edp: edp@fe0c0000 {
+		compatible = "rockchip,rk3568-edp";
+		reg = <0x00000000 0xfe0c0000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &vop_out &CPU_SLEEP>;
+		clocks = <&pmucru &vcc_3v3 &cru &gc4c33_out &cru &gc8034_out &cru &pwm6_pins>;
+		clock-names = "dp", "pclk", "spdif", "hclk";
+		resets = <&cru &display_subsystem &cru &es8316>;
+		reset-names = "dp", "apb";
+		phys = <&edp_phy>;
+		phy-names = "dp";
+		power-domains = <&power &cpu0>;
+		status = "disabled";
+		phandle = <0x00000162>;
+		ports {
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			edp_in: port@0 {
+				reg = <0x00000000>;
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				phandle = <0x00000163>;
+				edp_in_vp0: endpoint@0 {
+					reg = <0x00000000>;
+					remote-endpoint = <&vp0_out_edp>;
+					status = "disabled";
+					phandle = <0x00000076>;
+				};
+				edp_in_vp1: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&vp1_out_edp>;
+					status = "disabled";
+					phandle = <0x0000007a>;
+				};
+			};
+		};
+	};
+	nocp_cpu: nocp-cpu@fe102000 {
+		compatible = "rockchip,rk3568-nocp";
+		reg = <0x00000000 0xfe102000 0x00000000 &dc_12v>;
+		phandle = <0x00000089>;
+	};
+	nocp_gpu_vpu_rga_venc: nocp-gpu-vpu-rga-venc@fe102400 {
+		compatible = "rockchip,rk3568-nocp";
+		reg = <0x00000000 0xfe102400 0x00000000 &dc_12v>;
+		phandle = <0x00000164>;
+	};
+	nocp_npu_vdec: nocp-vdec@fe102800 {
+		compatible = "rockchip,rk3568-nocp";
+		reg = <0x00000000 0xfe102800 0x00000000 &dc_12v>;
+		phandle = <0x00000165>;
+	};
+	nocp_vi_usb_peri_pipe: nocp-vi-usb-peri-pipe@fe102c00 {
+		compatible = "rockchip,rk3568-nocp";
+		reg = <0x00000000 0xfe102c00 0x00000000 &dc_12v>;
+		phandle = <0x00000166>;
+	};
+	nocp_vo: nocp-vo@fe103000 {
+		compatible = "rockchip,rk3568-nocp";
+		reg = <0x00000000 0xfe103000 0x00000000 &dc_12v>;
+		phandle = <0x00000167>;
+	};
+	qos_gpu: qos@fe128000 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe128000 0x00000000 &combphy1_usq>;
+		phandle = <0x00000039>;
+	};
+	qos_rkvenc_rd_m0: qos@fe138080 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe138080 0x00000000 &combphy1_usq>;
+		phandle = <0x00000048>;
+	};
+	qos_rkvenc_rd_m1: qos@fe138100 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe138100 0x00000000 &combphy1_usq>;
+		phandle = <0x00000049>;
+	};
+	qos_rkvenc_wr_m0: qos@fe138180 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe138180 0x00000000 &combphy1_usq>;
+		phandle = <0x0000004a>;
+	};
+	qos_isp: qos@fe148000 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe148000 0x00000000 &combphy1_usq>;
+		phandle = <0x0000003a>;
+	};
+	qos_vicap0: qos@fe148080 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe148080 0x00000000 &combphy1_usq>;
+		phandle = <0x0000003b>;
+	};
+	qos_vicap1: qos@fe148100 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe148100 0x00000000 &combphy1_usq>;
+		phandle = <0x0000003c>;
+	};
+	qos_vpu: qos@fe150000 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe150000 0x00000000 &combphy1_usq>;
+		phandle = <0x00000046>;
+	};
+	qos_ebc: qos@fe158000 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe158000 0x00000000 &combphy1_usq>;
+		phandle = <0x00000040>;
+	};
+	qos_iep: qos@fe158100 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe158100 0x00000000 &combphy1_usq>;
+		phandle = <0x00000041>;
+	};
+	qos_jpeg_dec: qos@fe158180 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe158180 0x00000000 &combphy1_usq>;
+		phandle = <0x00000042>;
+	};
+	qos_jpeg_enc: qos@fe158200 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe158200 0x00000000 &combphy1_usq>;
+		phandle = <0x00000043>;
+	};
+	qos_rga_rd: qos@fe158280 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe158280 0x00000000 &combphy1_usq>;
+		phandle = <0x00000044>;
+	};
+	qos_rga_wr: qos@fe158300 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe158300 0x00000000 &combphy1_usq>;
+		phandle = <0x00000045>;
+	};
+	qos_npu: qos@fe180000 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe180000 0x00000000 &combphy1_usq>;
+		phandle = <0x00000038>;
+	};
+	qos_pcie2x1: qos@fe190000 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe190000 0x00000000 &combphy1_usq>;
+		phandle = <0x0000004b>;
+	};
+	qos_sata1: qos@fe190280 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe190280 0x00000000 &combphy1_usq>;
+		phandle = <0x0000004c>;
+	};
+	qos_sata2: qos@fe190300 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe190300 0x00000000 &combphy1_usq>;
+		phandle = <0x0000004d>;
+	};
+	qos_usb3_0: qos@fe190380 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe190380 0x00000000 &combphy1_usq>;
+		phandle = <0x0000004e>;
+	};
+	qos_usb3_1: qos@fe190400 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe190400 0x00000000 &combphy1_usq>;
+		phandle = <0x0000004f>;
+	};
+	qos_rkvdec: qos@fe198000 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe198000 0x00000000 &combphy1_usq>;
+		phandle = <0x00000047>;
+	};
+	qos_hdcp: qos@fe1a8000 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe1a8000 0x00000000 &combphy1_usq>;
+		phandle = <0x0000003d>;
+	};
+	qos_vop_m0: qos@fe1a8080 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe1a8080 0x00000000 &combphy1_usq>;
+		phandle = <0x0000003e>;
+	};
+	qos_vop_m1: qos@fe1a8100 {
+		compatible = "syscon";
+		reg = <0x00000000 0xfe1a8100 0x00000000 &combphy1_usq>;
+		phandle = <0x0000003f>;
+	};
+	sdmmc2: dwmmc@fe000000 {
+		compatible = "rockchip,rk3568-dw-mshc", "rockchip,rk3288-dw-mshc";
+		reg = <0x00000000 0xfe000000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &rkcif_dvp &CPU_SLEEP>;
+		max-frequency = <0x08f0d180>;
+		clocks = <&cru &spi0m0_pins_hs &cru &spi1m0_cs0 &cru &uart4 &cru &uart5>;
+		clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
+		fifo-depth = <&dc_12v>;
+		resets = <&cru &gc8034_out>;
+		reset-names = "reset";
+		status = "disabled";
+		phandle = <0x00000168>;
+	};
+	dfi: dfi@fe230000 {
+		reg = <0x00000000 0xfe230000 0x00000000 0x00000400>;
+		compatible = "rockchip,rk3568-dfi";
+		rockchip,pmugrf = <&pmugrf>;
+		status = "okay";
+		phandle = <0x00000088>;
+	};
+	dmc: dmc {
+		compatible = "rockchip,rk3568-dmc";
+		interrupts = <0x00000000 &cpu1 &CPU_SLEEP>;
+		interrupt-names = "complete";
+		devfreq-events = <&dfi &nocp_cpu>;
+		clocks = <&scmi_clk &cpu0_opp_table>;
+		clock-names = "dmc_clk";
+		operating-points-v2 = <&dmc_opp_table>;
+		vop-bw-dmc-freq = <0x00000000 &ramoops 0x0004f1a0 &rockchip_suspend 0x0001869f 0x00080e80>;
+		vop-frame-bw-dmc-freq = <0x00000000 0x0000026c 0x0004f1a0 0x0000026d 0x0001869f 0x000be6e0>;
+		cpu-bw-dmc-freq = <0x00000000 &dsi0_in 0x0004f1a0 &dsi1 &uart6 0x00080e80 &uart7 0x0001869f 0x000be6e0>;
+		upthreshold = <&u2phy1_host>;
+		downdifferential = <&vp0_out_dsi0>;
+		system-status-level = <&gic &CPU_SLEEP &mbist_vmin &mbist_vmin &scmi_clk &gic &drm_logo &CPU_SLEEP 0x00010000 &CPU_SLEEP 0x00001000 &mbist_vmin 0x00004000 &mbist_vmin 0x00002000 &mbist_vmin 0x00000c00 &mbist_vmin>;
+		auto-min-freq = <0x0004f1a0>;
+		auto-freq-en = <0x00000000>;
+		#cooling-cells = <0x00000002>;
+		status = "okay";
+		center-supply = <&vdd_fixed>;
+		phandle = <0x00000013>;
+	};
+	dmc_fsp: dmc-fsp {
+		compatible = "rockchip,rk3568-dmc-fsp";
+		debug_print_level = <0x00000000>;
+		ddr3_params = <&ddr3_params>;
+		ddr4_params = <&ddr4_params>;
+		lpddr3_params = <&lpddr3_params>;
+		lpddr4_params = <&lpddr4_params>;
+		lpddr4x_params = <&lpddr4x_params>;
+		status = "okay";
+		phandle = <0x00000169>;
+	};
+	dmc_opp_table: dmc-opp-table {
+		compatible = "operating-points-v2";
+		mbist-vmin = <0x000c96a8 0x000dbba0 0x000e7ef0>;
+		nvmem-cells = <&log_leakage &core_pvtm &mbist_vmin>;
+		nvmem-cell-names = "leakage", "pvtm", "mbist-vmin";
+		rockchip,temp-hysteresis = <0x00001388>;
+		rockchip,low-temp = <0x00000000>;
+		rockchip,low-temp-adjust-volt = <0x00000000 0x00000618 0x000124f8>;
+		rockchip,leakage-voltage-sel = <&gic &npu_opp_table 0x00000000 &rknpu_mmu &spdif_8ch &gic>;
+		rockchip,pvtm-voltage-sel = <0x00000000 0x00014050 0x00000000 0x00014051 0x000186a0 &gic>;
+		rockchip,pvtm-ch = <0x00000000 &vdd_cpu>;
+		phandle = <0x0000008a>;
+		opp-1560000000 {
+			opp-hz = <0x00000000 0x5cfbb600>;
+			opp-microvolt = <0x000dbba0>;
+			opp-microvolt-L0 = <0x000dbba0>;
+			opp-microvolt-L1 = <0x000cf850>;
+		};
+	};
+	dmcdbg: dmcdbg {
+		compatible = "rockchip,rk3568-dmcdbg";
+		status = "disabled";
+		phandle = <0x0000016a>;
+	};
+	pcie2x1: pcie@fe260000 {
+		compatible = "rockchip,rk3568-pcie", "snps,dw-pcie";
+		#address-cells = <0x00000003>;
+		#size-cells = <0x00000002>;
+		bus-range = <0x00000000 &cpu_code>;
+		clocks = <&cru &vp1_out_dsi1 &cru &hdmitx_scl &cru &hdmitx_sda &cru &hdmitxm0_cec &cru &vp1_out_hdmi>;
+		clock-names = "aclk_mst", "aclk_slv", "aclk_dbi", "pclk", "aux";
+		device_type = "pci";
+		interrupts = <0x00000000 &qos_pcie2x1 &CPU_SLEEP 0x00000000 &qos_rkvenc_wr_m0 &CPU_SLEEP 0x00000000 &qos_rkvenc_rd_m1 &CPU_SLEEP 0x00000000 &qos_rkvenc_rd_m0 &CPU_SLEEP 0x00000000 &qos_rkvdec &CPU_SLEEP>;
+		interrupt-names = "sys", "pmc", "msg", "legacy", "err";
+		#interrupt-cells = <0x00000001>;
+		interrupt-map-mask = <0x00000000 0x00000000 0x00000000 &core_pvtm>;
+		interrupt-map = <0x00000000 0x00000000 0x00000000 &gic &pcie2x1_intc 0x00000000 0x00000000 0x00000000 0x00000000 &scmi_clk &pcie2x1_intc &gic 0x00000000 0x00000000 0x00000000 &cpu0_opp_table &pcie2x1_intc &scmi_clk 0x00000000 0x00000000 0x00000000 &CPU_SLEEP &pcie2x1_intc &cpu0_opp_table>;
+		linux,pci-domain = <0x00000000>;
+		num-ib-windows = <&cpu_leakage>;
+		num-ob-windows = <&scmi_clk>;
+		max-link-speed = <&scmi_clk>;
+		msi-map = <0x00000000 &its 0x00000000 0x00001000>;
+		num-lanes = <&gic>;
+		phys = <&combphy2_psq &scmi_clk>;
+		phy-names = "pcie-phy";
+		power-domains = <&power &cpu_code>;
+		ranges = <0x00000800 0x00000000 0x00000000 &cpu0_opp_table 0x00000000 0x00000000 0x00800000 0x81000000 0x00000000 0x00800000 &cpu0_opp_table 0x00800000 0x00000000 0x00100000 0x83000000 0x00000000 0x00900000 &cpu0_opp_table 0x00900000 0x00000000 0x3f700000>;
+		reg = <&cpu0_opp_table 0xc0000000 0x00000000 0x00400000 0x00000000 0xfe260000 0x00000000 0x00010000>;
+		reg-names = "pcie-dbi", "pcie-apb";
+		resets = <&cru &i2s1m0_sdo0>;
+		reset-names = "pipe";
+		status = "disabled";
+		phandle = <0x0000016b>;
+		pcie2x1_intc: legacy-interrupt-controller {
+			interrupt-controller;
+			#address-cells = <0x00000000>;
+			#interrupt-cells = <0x00000001>;
+			interrupt-parent = <&gic>;
+			interrupts = <0x00000000 &qos_rkvenc_rd_m0 &gic>;
+			phandle = <0x00000091>;
+		};
+	};
+	sdmmc0: dwmmc@fe2b0000 {
+		compatible = "rockchip,rk3568-dw-mshc", "rockchip,rk3288-dw-mshc";
+		reg = <0x00000000 0xfe2b0000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &rkcif_mmu &CPU_SLEEP>;
+		max-frequency = <0x02faf080>;
+		clocks = <&cru &spdifm0_tx &cru &acodec_pins &cru &spi3 &cru &uart1>;
+		clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
+		fifo-depth = <&dc_12v>;
+		resets = <&cru &uart6m0_xfer>;
+		reset-names = "reset";
+		status = "okay";
+		supports-sd;
+		bus-width = <&CPU_SLEEP>;
+		cap-mmc-highspeed;
+		cap-sd-highspeed;
+		disable-wp;
+		vmmc-supply = <&vcc3v3_sd>;
+		vqmmc-supply = <&vccio_sd>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
+		phandle = <0x0000016c>;
+	};
+	sdmmc1: dwmmc@fe2c0000 {
+		compatible = "rockchip,rk3568-dw-mshc", "rockchip,rk3288-dw-mshc";
+		reg = <0x00000000 0xfe2c0000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &rkcif &CPU_SLEEP>;
+		max-frequency = <0x08f0d180>;
+		clocks = <&cru &scr_pins &cru &i2c1_xfer &cru &uart2 &cru &uart3>;
+		clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
+		fifo-depth = <&dc_12v>;
+		resets = <&cru &uart8m0_xfer>;
+		reset-names = "reset";
+		status = "okay";
+		supports-sdio;
+		bus-width = <&CPU_SLEEP>;
+		disable-wp;
+		cap-sd-highspeed;
+		cap-sdio-irq;
+		keep-power-in-suspend;
+		non-removable;
+		mmc-pwrseq = <&sdio_pwrseq>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sdmmc1_bus4 &sdmmc1_cmd &sdmmc1_clk>;
+		sd-uhs-sdr104;
+		phandle = <0x0000016d>;
+	};
+	sfc: sfc@fe300000 {
+		compatible = "rockchip,sfc";
+		reg = <0x00000000 0xfe300000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &rkcif_mipi_lvds &CPU_SLEEP>;
+		clocks = <&cru &dsi0_in_vp1 &cru &edp_in_vp0>;
+		clock-names = "clk_sfc", "hclk_sfc";
+		assigned-clocks = <&cru &dsi0_in_vp1>;
+		assigned-clock-rates = <0x05f5e100>;
+		status = "okay";
+		phandle = <0x0000016e>;
+	};
+	sdhci: sdhci@fe310000 {
+		compatible = "rockchip,dwcmshc-sdhci", "snps,dwcmshc-sdhci";
+		reg = <0x00000000 0xfe310000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &dmc &CPU_SLEEP>;
+		assigned-clocks = <&cru &hdmi_in_vp1 &cru &lvds_in_vp2 &cru &lvds_in_vp1>;
+		assigned-clock-rates = <0x0bebc200 0x016e3600 0x0bebc200>;
+		clocks = <&cru &lvds_in_vp1 &cru &edp_in_vp1 &cru &dsi1_in_vp1 &cru &hdmi_in_vp1 &cru &lvds_in_vp2>;
+		clock-names = "core", "bus", "axi", "block", "timer";
+		status = "okay";
+		bus-width = <&mbist_vmin>;
+		supports-emmc;
+		non-removable;
+		phandle = <0x0000016f>;
+	};
+	nandc0: nandc@fe330000 {
+		compatible = "rockchip,rk-nandc-v9";
+		reg = <0x00000000 0xfe330000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &qos_vpu &CPU_SLEEP>;
+		nandc_id = <0x00000000>;
+		clocks = <&cru &dsi1_in_vp0 &cru &dsi0_in_vp0>;
+		clock-names = "clk_nandc", "hclk_nandc";
+		status = "disabled";
+		phandle = <0x00000170>;
+	};
+	crypto: crypto@fe380000 {
+		compatible = "rockchip,rk3568-crypto";
+		reg = <0x00000000 0xfe380000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &CPU_SLEEP &CPU_SLEEP>;
+		clocks = <&cru &gmac1_mtl_rx_setup &cru &gmac1_mtl_tx_setup &cru &gpio4 &cru &gmac1m1_miim>;
+		clock-names = "aclk", "hclk", "sclk", "apb_pclk";
+		assigned-clocks = <&cru &gpio4>;
+		assigned-clock-rates = <0x0bebc200>;
+		resets = <&cru &gmac1_stmmac_axi_setup>;
+		reset-names = "crypto-rst";
+		status = "disabled";
+		phandle = <0x00000171>;
+	};
+	rng: rng@fe388000 {
+		compatible = "rockchip,cryptov2-rng";
+		reg = <0x00000000 0xfe388000 0x00000000 0x00002000>;
+		clocks = <&cru &gmac1m1_rgmii_clk &cru &gmac1m1_rx_bus2>;
+		clock-names = "clk_trng", "hclk_trng";
+		resets = <&cru &gmac1m1_miim>;
+		reset-names = "reset";
+		status = "okay";
+		phandle = <0x00000172>;
+	};
+	otp: otp@fe38c000 {
+		compatible = "rockchip,rk3568-otp";
+		reg = <0x00000000 0xfe38c000 0x00000000 0x00004000>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000001>;
+		clocks = <&cru &vop_mmu &cru &rgmii_phy1 &cru &gmac1m1_rgmii_bus &cru &gc4c33>;
+		clock-names = "usr", "sbpi", "apb", "phy";
+		resets = <&cru 0x000001cf>;
+		reset-names = "otp_phy";
+		phandle = <0x00000173>;
+		cpu_code: cpu-code@2 {
+			reg = <&scmi_clk &scmi_clk>;
+			phandle = <0x0000000f>;
+		};
+		otp_cpu_version: cpu-version@8 {
+			reg = <&mbist_vmin &gic>;
+			bits = <&cpu0_opp_table &cpu0_opp_table>;
+			phandle = <0x0000000e>;
+		};
+		mbist_vmin: mbist-vmin@9 {
+			reg = <&cpu0 &gic>;
+			bits = <0x00000000 &CPU_SLEEP>;
+			phandle = <0x00000008>;
+		};
+		otp_id: id@a {
+			reg = <&cpu1 &drm_logo>;
+			phandle = <0x0000000d>;
+		};
+		cpu_leakage: cpu-leakage@1a {
+			reg = <&scmi_shmem &gic>;
+			phandle = <0x00000006>;
+		};
+		log_leakage: log-leakage@1b {
+			reg = <&tsadc &gic>;
+			phandle = <0x00000090>;
+		};
+		npu_leakage: npu-leakage@1c {
+			reg = <&target &gic>;
+			phandle = <0x00000053>;
+		};
+		gpu_leakage: gpu-leakage@1d {
+			reg = <&gpu &gic>;
+			phandle = <0x00000057>;
+		};
+		core_pvtm: core-pvtm@2a {
+			reg = <&vcc_1v8 &scmi_clk>;
+			phandle = <0x00000007>;
+		};
+	};
+	i2s0_8ch: i2s@fe400000 {
+		compatible = "rockchip,rk3568-i2s-tdm";
+		reg = <0x00000000 0xfe400000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &pwm0m0_pins &CPU_SLEEP>;
+		clocks = <&cru &qos_vop_m1 &cru &qos_jpeg_enc &cru &qos_gpu>;
+		clock-names = "mclk_tx", "mclk_rx", "hclk";
+		dmas = <&dmac1 0x00000000>;
+		dma-names = "tx";
+		resets = <&cru &npu_opp_table &cru &rknpu_mmu>;
+		reset-names = "tx-m", "rx-m";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,playback-only;
+		#sound-dai-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x000000fc>;
+	};
+	i2s1_8ch: i2s@fe410000 {
+		compatible = "rockchip,rk3568-i2s-tdm";
+		reg = <0x00000000 0xfe410000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &pwm1m0_pins &CPU_SLEEP>;
+		clocks = <&cru &qos_rkvdec &cru &qos_pcie2x1 &cru &qos_isp>;
+		clock-names = "mclk_tx", "mclk_rx", "hclk";
+		dmas = <&dmac1 &scmi_clk &dmac1 &cpu0_opp_table>;
+		dma-names = "tx", "rx";
+		resets = <&cru &vdd_fixed &cru &npu_leakage>;
+		reset-names = "tx-m", "rx-m";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		#sound-dai-cells = <0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2s1m0_sclktx &i2s1m0_lrcktx &i2s1m0_sdi0 &i2s1m0_sdo0>;
+		status = "okay";
+		rockchip,clk-trcm = <&gic>;
+		phandle = <0x00000111>;
+	};
+	i2s2_2ch: i2s@fe420000 {
+		compatible = "rockchip,rk3568-i2s-tdm";
+		reg = <0x00000000 0xfe420000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &pwm2m0_pins &CPU_SLEEP>;
+		clocks = <&cru &qos_usb3_1 &cru &qos_usb3_1 &cru &qos_vicap0>;
+		clock-names = "mclk_tx", "mclk_rx", "hclk";
+		dmas = <&dmac1 &CPU_SLEEP &dmac1 &vdd_cpu>;
+		dma-names = "tx", "rx";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,clk-trcm = <&gic>;
+		#sound-dai-cells = <0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2s2m0_sclktx &i2s2m0_lrcktx &i2s2m0_sdi &i2s2m0_sdo>;
+		status = "disabled";
+		phandle = <0x00000174>;
+	};
+	i2s3_2ch: i2s@fe430000 {
+		compatible = "rockchip,rk3568-i2s-tdm";
+		reg = <0x00000000 0xfe430000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &pwm3_pins &CPU_SLEEP>;
+		clocks = <&cru &npu_leakage &cru &gpu_leakage &cru &qos_vicap1>;
+		clock-names = "mclk_tx", "mclk_rx", "hclk";
+		dmas = <&dmac1 &cpu_leakage &dmac1 &core_pvtm>;
+		dma-names = "tx", "rx";
+		resets = <&cru &vdd_logic &cru &gpu_opp_table>;
+		reset-names = "tx-m", "rx-m";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,clk-trcm = <&gic>;
+		#sound-dai-cells = <0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2s3m0_sclk &i2s3m0_lrck &i2s3m0_sdi &i2s3m0_sdo>;
+		status = "disabled";
+		phandle = <0x00000175>;
+	};
+	pdm: pdm@fe440000 {
+		compatible = "rockchip,rk3568-pdm";
+		reg = <0x00000000 0xfe440000 0x00000000 0x00001000>;
+		clocks = <&cru &ebc_pins &cru &mpp_srv>;
+		clock-names = "pdm_clk", "pdm_hclk";
+		dmas = <&dmac1 &cpu0>;
+		dma-names = "rx";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pdmm0_clk &pdmm0_clk1 &pdmm0_sdi0 &pdmm0_sdi1 &pdmm0_sdi2 &pdmm0_sdi3>;
+		#sound-dai-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x00000176>;
+	};
+	vad: vad@fe450000 {
+		compatible = "rockchip,rk3568-vad";
+		reg = <0x00000000 0xfe450000 0x00000000 0x00010000>;
+		reg-names = "vad";
+		clocks = <&cru &jpegd_mmu>;
+		clock-names = "hclk";
+		interrupts = <0x00000000 &nocp_cpu &CPU_SLEEP>;
+		rockchip,audio-src = <0x00000000>;
+		rockchip,det-channel = <0x00000000>;
+		rockchip,mode = <0x00000000>;
+		#sound-dai-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x00000177>;
+	};
+	spdif_8ch: spdif@fe460000 {
+		compatible = "rockchip,rk3568-spdif";
+		reg = <0x00000000 0xfe460000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &rkisp_mmu &CPU_SLEEP>;
+		dmas = <&dmac1 &gic>;
+		dma-names = "tx";
+		clock-names = "mclk", "hclk";
+		clocks = <&cru &rkvenc_opp_table &cru &vepu_mmu>;
+		#sound-dai-cells = <0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&spdifm0_tx>;
+		status = "okay";
+		phandle = <0x000000fe>;
+	};
+	audpwm: audpwm@fe470000 {
+		compatible = "rockchip,rk3568-audio-pwm", "rockchip,audio-pwm-v1";
+		reg = <0x00000000 0xfe470000 0x00000000 0x00001000>;
+		clocks = <&cru &rkcif &cru &rkvdec_mmu>;
+		clock-names = "clk", "hclk";
+		dmas = <&dmac1 &mbist_vmin>;
+		dma-names = "tx";
+		#sound-dai-cells = <0x00000000>;
+		rockchip,sample-width-bits = <&cpu2>;
+		rockchip,interpolat-points = <&gic>;
+		status = "disabled";
+		phandle = <0x00000178>;
+	};
+	dig_acodec: codec-digital@fe478000 {
+		compatible = "rockchip,rk3568-codec-digital", "rockchip,codec-digital-v1";
+		reg = <0x00000000 0xfe478000 0x00000000 0x00001000>;
+		clocks = <&cru &rkisp &cru &rkisp_mmu &cru &rkcif_mipi_lvds &cru &rkcif_dvp>;
+		clock-names = "adc", "dac", "i2c", "pclk";
+		pinctrl-names = "default";
+		pinctrl-0 = <&acodec_pins>;
+		resets = <&cru &rkvenc_opp_table>;
+		reset-names = "reset";
+		rockchip,grf = <&grf>;
+		#sound-dai-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x00000179>;
+	};
+	dmac0: dmac@fe530000 {
+		compatible = "arm,pl330", "arm,primecell";
+		reg = <0x00000000 0xfe530000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &otp_cpu_version &CPU_SLEEP 0x00000000 &otp_id &CPU_SLEEP>;
+		clocks = <&cru &camera_pwr>;
+		clock-names = "apb_pclk";
+		#dma-cells = <0x00000001>;
+		arm,pl330-periph-burst;
+		phandle = <0x00000032>;
+	};
+	dmac1: dmac@fe550000 {
+		compatible = "arm,pl330", "arm,primecell";
+		reg = <0x00000000 0xfe550000 0x00000000 0x00004000>;
+		interrupts = <0x00000000 &drm_logo &CPU_SLEEP 0x00000000 &cpu_code &CPU_SLEEP>;
+		clocks = <&cru &camera_pwr>;
+		clock-names = "apb_pclk";
+		#dma-cells = <0x00000001>;
+		arm,pl330-periph-burst;
+		phandle = <0x0000009d>;
+	};
+	scr: rkscr@fe560000 {
+		compatible = "rockchip-scr";
+		reg = <0x00000000 0xfe560000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &rkvdec_sram &CPU_SLEEP>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&scr_pins>;
+		clocks = <&cru &route_dsi0>;
+		clock-names = "g_pclk_sim_card";
+		status = "disabled";
+		phandle = <0x0000017a>;
+	};
+	can0: can@fe570000 {
+		compatible = "rockchip,canfd-1.0";
+		reg = <0x00000000 0xfe570000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &gic &CPU_SLEEP>;
+		clocks = <&cru &i2c0 &cru &sram>;
+		clock-names = "baudclk", "apb_pclk";
+		resets = <&cru &rkisp_vir0 &cru &rkcif_mipi_lvds_sditf>;
+		reset-names = "can", "can-apb";
+		tx-fifo-depth = <&gic>;
+		rx-fifo-depth = <&cpu_leakage>;
+		status = "disabled";
+		phandle = <0x0000017b>;
+	};
+	can1: can@fe580000 {
+		compatible = "rockchip,canfd-1.0";
+		reg = <0x00000000 0xfe580000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &scmi_clk &CPU_SLEEP>;
+		clocks = <&cru &pwm2 &cru &uart0>;
+		clock-names = "baudclk", "apb_pclk";
+		resets = <&cru &gmac1 &cru &rkisp_vir1>;
+		reset-names = "can", "can-apb";
+		tx-fifo-depth = <&gic>;
+		rx-fifo-depth = <&cpu_leakage>;
+		status = "disabled";
+		phandle = <0x0000017c>;
+	};
+	can2: can@fe590000 {
+		compatible = "rockchip,canfd-1.0";
+		reg = <0x00000000 0xfe590000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &cpu0_opp_table &CPU_SLEEP>;
+		clocks = <&cru &pmu &cru &pwm3>;
+		clock-names = "baudclk", "apb_pclk";
+		resets = <&cru &vop &cru &mdio1>;
+		reset-names = "can", "can-apb";
+		tx-fifo-depth = <&gic>;
+		rx-fifo-depth = <&cpu_leakage>;
+		status = "disabled";
+		phandle = <0x0000017d>;
+	};
+	i2c1: i2c@fe5a0000 {
+		compatible = "rockchip,rk3399-i2c";
+		reg = <0x00000000 0xfe5a0000 0x00000000 0x00001000>;
+		clocks = <&cru &gpu_power_model &cru &bus_npu>;
+		clock-names = "i2c", "pclk";
+		interrupts = <0x00000000 &grf &CPU_SLEEP>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2c1_xfer>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x0000017e>;
+	};
+	i2c2: i2c@fe5b0000 {
+		compatible = "rockchip,rk3399-i2c";
+		reg = <0x00000000 0xfe5b0000 0x00000000 0x00001000>;
+		clocks = <&cru &rk_rga &cru &vdpu>;
+		clock-names = "i2c", "pclk";
+		interrupts = <0x00000000 &pmugrf &CPU_SLEEP>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2c2m1_xfer>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x0000017f>;
+		gc8034: gc8034@37 {
+			status = "okay";
+			compatible = "galaxycore,gc8034";
+			reg = <&pwm3_pins>;
+			clocks = <&cru &uart8m0_xfer>;
+			clock-names = "xvclk";
+			power-domains = <&power &mbist_vmin>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&cif_clk>;
+			reset-gpios = <&gpio3 &gpu &gic>;
+			pwdn-gpios = <&gpio4 &cpu1 &gic>;
+			rockchip,camera-module-index = <0x00000000>;
+			rockchip,camera-module-facing = "back";
+			rockchip,camera-module-name = "RK-CMK-8M-2-v1";
+			rockchip,camera-module-lens-name = "CK8401";
+			phandle = <0x00000180>;
+			port {
+				gc8034_out: endpoint {
+					remote-endpoint = <&mipi_in_ucam1>;
+					data-lanes = <&gic &scmi_clk &cpu0_opp_table &CPU_SLEEP>;
+					phandle = <0x000000eb>;
+				};
+			};
+		};
+		gc4c33: gc4c33@29 {
+			status = "okay";
+			compatible = "galaxycore,gc4c33";
+			reg = <&vcc_3v3>;
+			clocks = <&cru &uart8m0_xfer>;
+			clock-names = "xvclk";
+			power-domains = <&power &mbist_vmin>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&cif_clk>;
+			reset-gpios = <&gpio3 &gpu 0x00000000>;
+			pwdn-gpios = <&gpio4 &cpu1 0x00000000>;
+			rockchip,camera-module-index = <0x00000000>;
+			rockchip,camera-module-facing = "back";
+			rockchip,camera-module-name = "PCORW0009A";
+			rockchip,camera-module-lens-name = "40IRC-4M";
+			phandle = <0x00000181>;
+			port {
+				gc4c33_out: endpoint {
+					remote-endpoint = <&mipi_in_ucam0>;
+					data-lanes = <&gic &scmi_clk>;
+					phandle = <0x000000ea>;
+				};
+			};
+		};
+	};
+	i2c3: i2c@fe5c0000 {
+		compatible = "rockchip,rk3399-i2c";
+		reg = <0x00000000 0xfe5c0000 0x00000000 0x00001000>;
+		clocks = <&cru &jpegd &cru &ebc>;
+		clock-names = "i2c", "pclk";
+		interrupts = <0x00000000 &i2c0_xfer &CPU_SLEEP>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2c3m0_xfer>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x00000182>;
+		es8316: es8316@10 {
+			#sound-dai-cells = <0x00000000>;
+			compatible = "everest,es8316";
+			reg = <&drm_logo>;
+			clocks = <&cru &csi2_dphy2>;
+			clock-names = "mclk";
+			assigned-clocks = <&cru &csi2_dphy2 &cru &vcc2v5_sys>;
+			assigned-clock-rates = <0x00bb8000>;
+			assigned-clock-parents = <&cru &qos_rkvenc_rd_m0 &cru &qos_rkvenc_rd_m0>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&i2s1m0_mclk>;
+			spk-con-gpio = <&gpio1 &cpu0 0x00000000>;
+			phandle = <0x00000112>;
+		};
+	};
+	i2c4: i2c@fe5d0000 {
+		compatible = "rockchip,rk3399-i2c";
+		reg = <0x00000000 0xfe5d0000 0x00000000 0x00001000>;
+		clocks = <&cru &iep &cru &vepu>;
+		clock-names = "i2c", "pclk";
+		interrupts = <0x00000000 &dmac0 &CPU_SLEEP>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2c4m0_xfer>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x00000183>;
+	};
+	i2c5: i2c@fe5e0000 {
+		compatible = "rockchip,rk3399-i2c";
+		reg = <0x00000000 0xfe5e0000 0x00000000 0x00001000>;
+		clocks = <&cru &rkvenc &cru &eink>;
+		clock-names = "i2c", "pclk";
+		interrupts = <0x00000000 &uart0_xfer &CPU_SLEEP>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2c5m0_xfer>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		status = "disabled";
+		phandle = <0x00000184>;
+	};
+	rktimer: timer@fe5f0000 {
+		compatible = "rockchip,rk3568-timer", "rockchip,rk3288-timer";
+		reg = <0x00000000 0xfe5f0000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &gmac1m1_miim &CPU_SLEEP>;
+		clocks = <&cru &sdmmc0 &cru &sdmmc1>;
+		clock-names = "pclk", "timer";
+		phandle = <0x00000185>;
+	};
+	wdt: watchdog@fe600000 {
+		compatible = "snps,dw-wdt";
+		reg = <0x00000000 0xfe600000 0x00000000 &dc_12v>;
+		clocks = <&cru &route_edp &cru &route_dsi1>;
+		clock-names = "tclk", "pclk";
+		interrupts = <0x00000000 &sdmmc0_bus4 &CPU_SLEEP>;
+		status = "okay";
+		phandle = <0x00000186>;
+	};
+	spi0: spi@fe610000 {
+		compatible = "rockchip,rk3066-spi";
+		reg = <0x00000000 0xfe610000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &rkisp &CPU_SLEEP>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		clocks = <&cru &mipi_csi2 &cru &rkvdec>;
+		clock-names = "spiclk", "apb_pclk";
+		dmas = <&dmac0 &vp0_out_dsi0 &dmac0 &vp0_out_dsi1>;
+		dma-names = "tx", "rx";
+		pinctrl-names = "default", "high_speed";
+		pinctrl-0 = <&spi0m0_cs0 &spi0m0_cs1 &spi0m0_pins>;
+		pinctrl-1 = <&spi0m0_cs0 &spi0m0_cs1 &spi0m0_pins_hs>;
+		status = "disabled";
+		phandle = <0x00000187>;
+	};
+	spi1: spi@fe620000 {
+		compatible = "rockchip,rk3066-spi";
+		reg = <0x00000000 0xfe620000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &csidphy_out &CPU_SLEEP>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		clocks = <&cru &rkcif_mipi_lvds_sditf &cru &rkcif_dvp_sditf>;
+		clock-names = "spiclk", "apb_pclk";
+		dmas = <&dmac0 &vp0_out_edp &dmac0 &vp0_out_hdmi>;
+		dma-names = "tx", "rx";
+		pinctrl-names = "default", "high_speed";
+		pinctrl-0 = <&spi1m0_cs0 &spi1m0_cs1 &spi1m0_pins>;
+		pinctrl-1 = <&spi1m0_cs0 &spi1m0_cs1 &spi1m0_pins_hs>;
+		status = "disabled";
+		phandle = <0x00000188>;
+	};
+	spi2: spi@fe630000 {
+		compatible = "rockchip,rk3066-spi";
+		reg = <0x00000000 0xfe630000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &gmac1_stmmac_axi_setup &CPU_SLEEP>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		clocks = <&cru &rkisp_vir1 &cru &rkisp_vir0>;
+		clock-names = "spiclk", "apb_pclk";
+		dmas = <&dmac0 &vp1_out_lvds &dmac0 &vp2_out_rgb>;
+		dma-names = "tx", "rx";
+		pinctrl-names = "default", "high_speed";
+		pinctrl-0 = <&spi2m0_cs0 &spi2m0_cs1 &spi2m0_pins>;
+		pinctrl-1 = <&spi2m0_cs0 &spi2m0_cs1 &spi2m0_pins_hs>;
+		status = "disabled";
+		phandle = <0x00000189>;
+	};
+	spi3: spi@fe640000 {
+		compatible = "rockchip,rk3066-spi";
+		reg = <0x00000000 0xfe640000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &gmac1_mtl_rx_setup &CPU_SLEEP>;
+		#address-cells = <0x00000001>;
+		#size-cells = <0x00000000>;
+		clocks = <&cru &mdio1 &cru &gmac1>;
+		clock-names = "spiclk", "apb_pclk";
+		dmas = <&dmac0 &scmi_shmem &dmac0 &tsadc>;
+		dma-names = "tx", "rx";
+		pinctrl-names = "default", "high_speed";
+		pinctrl-0 = <&spi3m0_cs0 &spi3m0_cs1 &spi3m0_pins>;
+		pinctrl-1 = <&spi3m0_cs0 &spi3m0_cs1 &spi3m0_pins_hs>;
+		status = "disabled";
+		phandle = <0x0000018a>;
+	};
+	uart1: serial@fe650000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe650000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &dsi1_in_vp0 &CPU_SLEEP>;
+		clocks = <&cru &rockchip_suspend &cru &sdei>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &scmi_clk &dmac0 &cpu0_opp_table>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart1m0_xfer &uart1m0_ctsn>;
+		status = "okay";
+		phandle = <0x0000018b>;
+	};
+	uart2: serial@fe660000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe660000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &edp_in_vp0 &CPU_SLEEP>;
+		clocks = <&cru &threshold &cru &rockchip_system_monitor>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &CPU_SLEEP &dmac0 &vdd_cpu>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart2m0_xfer>;
+		status = "disabled";
+		phandle = <0x0000018c>;
+	};
+	uart3: serial@fe670000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe670000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &hdmi_in_vp0 &CPU_SLEEP>;
+		clocks = <&cru &gmac1_xpcsclk &cru &soc_crit>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &cpu_leakage &dmac0 &core_pvtm>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart3m0_xfer>;
+		status = "disabled";
+		phandle = <0x0000018d>;
+	};
+	uart4: serial@fe680000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe680000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &dsi0_in_vp1 &CPU_SLEEP>;
+		clocks = <&cru &i2s3_mclkin &cru &i2s1_mclkin_rx>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &mbist_vmin &dmac0 &cpu0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart4m0_xfer>;
+		status = "disabled";
+		phandle = <0x0000018e>;
+	};
+	uart5: serial@fe690000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe690000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &dsi1_in_vp1 &CPU_SLEEP>;
+		clocks = <&cru &sata1 &cru &mpll>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &cpu1 &dmac0 &cpu2>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart5m0_xfer>;
+		status = "disabled";
+		phandle = <0x0000018f>;
+	};
+	uart6: serial@fe6a0000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe6a0000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &edp_in_vp1 &CPU_SLEEP>;
+		clocks = <&cru &usbhost30 &cru &sata2>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &cpu3 &dmac0 &otp_id>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart6m0_xfer>;
+		status = "disabled";
+		phandle = <0x00000190>;
+	};
+	uart7: serial@fe6b0000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe6b0000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &hdmi_in_vp1 &CPU_SLEEP>;
+		clocks = <&cru &usb_host1_ehci &cru &usbhost_dwc3>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &otp_cpu_version &dmac0 &cpu_code>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart7m0_xfer>;
+		status = "disabled";
+		phandle = <0x00000191>;
+	};
+	uart8: serial@fe6c0000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe6c0000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &lvds_in_vp1 &CPU_SLEEP>;
+		clocks = <&cru &reboot_mode &cru &usb_host1_ohci>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &drm_logo &dmac0 &drm_cubic_lut>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart8m0_xfer>;
+		status = "disabled";
+		phandle = <0x00000192>;
+	};
+	uart9: serial@fe6d0000 {
+		compatible = "rockchip,rk3568-uart", "snps,dw-apb-uart";
+		reg = <0x00000000 0xfe6d0000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &lvds_in_vp2 &CPU_SLEEP>;
+		clocks = <&cru &pipe_phy_grf0 &cru &io_domains>;
+		clock-names = "baudclk", "apb_pclk";
+		reg-shift = <&scmi_clk>;
+		reg-io-width = <&CPU_SLEEP>;
+		dmas = <&dmac0 &vop_out &dmac0 &dmc>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart9m0_xfer>;
+		status = "disabled";
+		phandle = <0x00000193>;
+	};
+	pwm4: pwm@fe6e0000 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe6e0000 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm4_pins>;
+		clocks = <&cru &vp0 &cru &vop>;
+		clock-names = "pwm", "pclk";
+		status = "okay";
+		phandle = <0x00000194>;
+	};
+	pwm5: pwm@fe6e0010 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe6e0010 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm5_pins>;
+		clocks = <&cru &vp0 &cru &vop>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x00000195>;
+	};
+	pwm6: pwm@fe6e0020 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe6e0020 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm6_pins>;
+		clocks = <&cru &vp0 &cru &vop>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x00000196>;
+	};
+	pwm7: pwm@fe6e0030 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe6e0030 0x00000000 &drm_logo>;
+		interrupts = <0x00000000 &npu_leakage &CPU_SLEEP 0x00000000 &gpu_leakage &CPU_SLEEP>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm7_pins>;
+		clocks = <&cru &vp0 &cru &vop>;
+		clock-names = "pwm", "pclk";
+		status = "okay";
+		phandle = <0x00000197>;
+	};
+	pwm8: pwm@fe6f0000 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe6f0000 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm8m0_pins>;
+		clocks = <&cru &dsi0 &cru &vp2>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x00000198>;
+	};
+	pwm9: pwm@fe6f0010 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe6f0010 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm9m0_pins>;
+		clocks = <&cru &dsi0 &cru &vp2>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x00000199>;
+	};
+	pwm10: pwm@fe6f0020 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe6f0020 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm10m0_pins>;
+		clocks = <&cru &dsi0 &cru &vp2>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x0000019a>;
+	};
+	pwm11: pwm@fe6f0030 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe6f0030 0x00000000 &drm_logo>;
+		interrupts = <0x00000000 &bus_npu_opp_table &CPU_SLEEP 0x00000000 &vdpu_mmu &CPU_SLEEP>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm11m0_pins>;
+		clocks = <&cru &dsi0 &cru &vp2>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x0000019b>;
+	};
+	pwm12: pwm@fe700000 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe700000 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm12m0_pins>;
+		clocks = <&cru &dsi1_in &cru &dsi1>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x0000019c>;
+	};
+	pwm13: pwm@fe700010 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe700010 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm13m0_pins>;
+		clocks = <&cru &dsi1_in &cru &dsi1>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x0000019d>;
+	};
+	pwm14: pwm@fe700020 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe700020 0x00000000 &drm_logo>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm14m0_pins>;
+		clocks = <&cru &dsi1_in &cru &dsi1>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x0000019e>;
+	};
+	pwm15: pwm@fe700030 {
+		compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+		reg = <0x00000000 0xfe700030 0x00000000 &drm_logo>;
+		interrupts = <0x00000000 &vdd_logic &CPU_SLEEP 0x00000000 &mpp_srv &CPU_SLEEP>;
+		#pwm-cells = <0x00000003>;
+		pinctrl-names = "active";
+		pinctrl-0 = <&pwm15m0_pins>;
+		clocks = <&cru &dsi1_in &cru &dsi1>;
+		clock-names = "pwm", "pclk";
+		status = "disabled";
+		phandle = <0x0000019f>;
+	};
+	tsadc: tsadc@fe710000 {
+		compatible = "rockchip,rk3568-tsadc";
+		reg = <0x00000000 0xfe710000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &vop_mmu &CPU_SLEEP>;
+		rockchip,grf = <&grf>;
+		clocks = <&cru &i2s1_8ch &cru &uart1m0_rtsn>;
+		clock-names = "tsadc", "apb_pclk";
+		assigned-clocks = <&cru &uart1_gpios &cru &i2s1_8ch>;
+		assigned-clock-rates = <0x01036640 0x000aae60>;
+		resets = <&cru &i2c3 &cru &gc4c33 &cru 0x000001d7>;
+		reset-names = "tsadc", "tsadc-apb", "tsadc-phy";
+		#thermal-sensor-cells = <0x00000001>;
+		rockchip,hw-tshut-temp = <0x0001d4c0>;
+		rockchip,hw-tshut-mode = <0x00000000>;
+		rockchip,hw-tshut-polarity = <0x00000000>;
+		pinctrl-names = "gpio", "otpout";
+		pinctrl-0 = <&tsadc_gpio_func>;
+		pinctrl-1 = <&tsadc_shutorg>;
+		status = "okay";
+		phandle = <0x0000001b>;
+	};
+	saradc: saradc@fe720000 {
+		compatible = "rockchip,rk3568-saradc", "rockchip,rk3399-saradc";
+		reg = <0x00000000 0xfe720000 0x00000000 &dc_12v>;
+		interrupts = <0x00000000 &iep_mmu &CPU_SLEEP>;
+		#io-channel-cells = <0x00000001>;
+		clocks = <&cru &display_subsystem &cru &es8316>;
+		clock-names = "saradc", "apb_pclk";
+		resets = <&cru &gc8034>;
+		reset-names = "saradc-apb";
+		status = "okay";
+		vref-supply = <&vcc_1v8>;
+		phandle = <0x000000fb>;
+	};
+	mailbox: mailbox@fe780000 {
+		compatible = "rockchip,rk3568-mailbox", "rockchip,rk3368-mailbox";
+		reg = <0x00000000 0xfe780000 0x00000000 0x00001000>;
+		interrupts = <0x00000000 &mipi_in_ucam1 &CPU_SLEEP 0x00000000 &mipi_in_ucam0 &CPU_SLEEP 0x00000000 &i2c3m0_xfer &CPU_SLEEP 0x00000000 &i2s1m0_mclk &CPU_SLEEP>;
+		clocks = <&cru &scmi>;
+		clock-names = "pclk_mailbox";
+		#mbox-cells = <0x00000001>;
+		status = "disabled";
+		phandle = <0x000001a0>;
+	};
+	combphy1_usq: phy@fe830000 {
+		compatible = "rockchip,rk3568-naneng-combphy";
+		reg = <0x00000000 0xfe830000 0x00000000 &dc_12v>;
+		#phy-cells = <0x00000001>;
+		clocks = <&pmucru &combphy2_psq &cru &can2 &cru &vp1_out_dsi0>;
+		clock-names = "refclk", "apbclk", "pipe_clk";
+		assigned-clocks = <&pmucru &combphy2_psq>;
+		assigned-clock-rates = <0x05f5e100>;
+		resets = <&cru 0x000001c6 &cru 0x000001c7>;
+		reset-names = "combphy-apb", "combphy";
+		rockchip,pipe-grf = <&pipegrf>;
+		rockchip,pipe-phy-grf = <&pipe_phy_grf1>;
+		status = "okay";
+		phandle = <0x00000020>;
+	};
+	combphy2_psq: phy@fe840000 {
+		compatible = "rockchip,rk3568-naneng-combphy";
+		reg = <0x00000000 0xfe840000 0x00000000 &dc_12v>;
+		#phy-cells = <0x00000001>;
+		clocks = <&pmucru &u2phy0_host &cru &i2c1 &cru &vp1_out_dsi0>;
+		clock-names = "refclk", "apbclk", "pipe_clk";
+		assigned-clocks = <&pmucru &u2phy0_host>;
+		assigned-clock-rates = <0x05f5e100>;
+		resets = <&cru 0x000001c8 &cru 0x000001c9>;
+		reset-names = "combphy-apb", "combphy";
+		rockchip,pipe-grf = <&pipegrf>;
+		rockchip,pipe-phy-grf = <&pipe_phy_grf2>;
+		status = "okay";
+		phandle = <0x00000022>;
+	};
+	video_phy0: video-phy@fe850000 {
+		compatible = "rockchip,rk3568-video-phy";
+		reg = <0x00000000 0xfe850000 0x00000000 0x00010000 0x00000000 0xfe060000 0x00000000 0x00010000>;
+		clocks = <&pmucru &vp0_out_hdmi &cru &scr &cru &pipe_phy_grf2>;
+		clock-names = "ref", "pclk_phy", "pclk_host";
+		#clock-cells = <0x00000000>;
+		resets = <&cru 0x000001bb>;
+		reset-names = "rst";
+		power-domains = <&power &cpu0>;
+		#phy-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x0000002b>;
+	};
+	video_phy1: video-phy@fe860000 {
+		compatible = "rockchip,rk3568-video-phy";
+		reg = <0x00000000 0xfe860000 0x00000000 0x00010000 0x00000000 0xfe070000 0x00000000 0x00010000>;
+		clocks = <&pmucru &vp2_out_rgb &cru &can0 &cru &csi2_dphy_hw>;
+		clock-names = "ref", "pclk_phy", "pclk_host";
+		#clock-cells = <0x00000000>;
+		resets = <&cru 0x000001bc>;
+		reset-names = "rst";
+		power-domains = <&power &cpu0>;
+		#phy-cells = <0x00000000>;
+		status = "okay";
+		phandle = <0x00000080>;
+	};
+	csi2_dphy_hw: csi2-dphy-hw@fe870000 {
+		compatible = "rockchip,rk3568-csi2-dphy-hw";
+		reg = <0x00000000 0xfe870000 0x00000000 0x00001000>;
+		clocks = <&cru &dig_acodec>;
+		clock-names = "pclk";
+		rockchip,grf = <&grf>;
+		status = "okay";
+		phandle = <0x000000e9>;
+	};
+	csi2_dphy0: csi2-dphy0 {
+		compatible = "rockchip,rk3568-csi2-dphy";
+		rockchip,hw = <&csi2_dphy_hw>;
+		status = "okay";
+		phandle = <0x000001a1>;
+		ports {
+			#address-cells = <0x00000001>;
+			#size-cells = <0x00000000>;
+			port@0 {
+				reg = <0x00000000>;
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				mipi_in_ucam0: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&gc4c33_out>;
+					data-lanes = <&gic &scmi_clk>;
+					phandle = <0x000000b8>;
+				};
+				mipi_in_ucam1: endpoint@2 {
+					reg = <&scmi_clk>;
+					remote-endpoint = <&gc8034_out>;
+					data-lanes = <&gic &scmi_clk &cpu0_opp_table &CPU_SLEEP>;
+					phandle = <0x000000b7>;
+				};
+			};
+			port@1 {
+				reg = <&gic>;
+				#address-cells = <0x00000001>;
+				#size-cells = <0x00000000>;
+				csidphy_out: endpoint@1 {
+					reg = <&gic>;
+					remote-endpoint = <&isp0_in>;
+					phandle = <0x00000068>;
+				};
+			};
+		};
+	};
+	csi2_dphy1: csi2-dphy1 {
+		compatible = "rockchip,rk3568-csi2-dphy";
+		rockchip,hw = <&csi2_dphy_hw>;
+		status = "disabled";
+		phandle = <0x000001a2>;
+	};
+	csi2_dphy2: csi2-dphy2 {
+		compatible = "rockchip,rk3568-csi2-dphy";
+		rockchip,hw = <&csi2_dphy_hw>;
+		status = "disabled";
+		phandle = <0x000001a3>;
+	};
+	usb2phy0: usb2-phy@fe8a0000 {
+		compatible = "rockchip,rk3568-usb2phy";
+		reg = <0x00000000 0xfe8a0000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &vp1_out_edp &CPU_SLEEP>;
+		clocks = <&pmucru &dmc>;
+		clock-names = "phyclk";
+		#clock-cells = <0x00000000>;
+		assigned-clocks = <&cru &cpu2>;
+		assigned-clock-parents = <&usb2phy0>;
+		clock-output-names = "usb480m_phy";
+		rockchip,usbgrf = <&usb2phy0_grf>;
+		status = "okay";
+		phandle = <0x00000024>;
+		u2phy0_host: host-port {
+			#phy-cells = <0x00000000>;
+			status = "okay";
+			phy-supply = <&vcc5v0_host>;
+			phandle = <0x00000025>;
+		};
+		u2phy0_otg: otg-port {
+			#phy-cells = <0x00000000>;
+			status = "okay";
+			vbus-supply = <&vcc5v0_otg>;
+			phandle = <0x00000023>;
+		};
+	};
+	usb2phy1: usb2-phy@fe8b0000 {
+		compatible = "rockchip,rk3568-usb2phy";
+		reg = <0x00000000 0xfe8b0000 0x00000000 0x00010000>;
+		interrupts = <0x00000000 &dfi &CPU_SLEEP>;
+		clocks = <&pmucru &vp0_out_dsi1>;
+		clock-names = "phyclk";
+		#clock-cells = <0x00000000>;
+		rockchip,usbgrf = <&usb2phy1_grf>;
+		status = "okay";
+		phandle = <0x00000026>;
+		u2phy1_host: host-port {
+			#phy-cells = <0x00000000>;
+			status = "okay";
+			phy-supply = <&vcc5v0_host>;
+			phandle = <0x00000028>;
+		};
+		u2phy1_otg: otg-port {
+			#phy-cells = <0x00000000>;
+			status = "okay";
+			phy-supply = <&vcc5v0_host>;
+			phandle = <0x00000027>;
+		};
+	};
+	pinctrl: pinctrl {
+		compatible = "rockchip,rk3568-pinctrl";
+		rockchip,grf = <&grf>;
+		rockchip,pmu = <&pmugrf>;
+		#address-cells = <0x00000002>;
+		#size-cells = <0x00000002>;
+		ranges;
+		phandle = <0x000000f1>;
+		gpio0: gpio@fdd60000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00000000 0xfdd60000 0x00000000 &dc_12v>;
+			interrupts = <0x00000000 &power &CPU_SLEEP>;
+			clocks = <&pmucru &pmucru &pmucru &cpu3>;
+			gpio-controller;
+			#gpio-cells = <0x00000002>;
+			gpio-ranges = <&pinctrl 0x00000000 0x00000000 &combphy1_usq>;
+			interrupt-controller;
+			#interrupt-cells = <0x00000002>;
+			phandle = <0x00000104>;
+		};
+		gpio1: gpio@fe740000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00000000 0xfe740000 0x00000000 &dc_12v>;
+			interrupts = <0x00000000 &combphy2_psq &CPU_SLEEP>;
+			clocks = <&cru &edp_in &cru &nocp_gpu_vpu_rga_venc>;
+			gpio-controller;
+			#gpio-cells = <0x00000002>;
+			gpio-ranges = <&pinctrl 0x00000000 &combphy1_usq &combphy1_usq>;
+			interrupt-controller;
+			#interrupt-cells = <0x00000002>;
+			phandle = <0x000000bb>;
+		};
+		gpio2: gpio@fe750000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00000000 0xfe750000 0x00000000 &dc_12v>;
+			interrupts = <0x00000000 &u2phy0_otg &CPU_SLEEP>;
+			clocks = <&cru &nocp_npu_vdec &cru &nocp_vi_usb_peri_pipe>;
+			gpio-controller;
+			#gpio-cells = <0x00000002>;
+			gpio-ranges = <&pinctrl 0x00000000 &qos_ebc &combphy1_usq>;
+			interrupt-controller;
+			#interrupt-cells = <0x00000002>;
+			phandle = <0x0000010a>;
+		};
+		gpio3: gpio@fe760000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00000000 0xfe760000 0x00000000 &dc_12v>;
+			interrupts = <0x00000000 &usb2phy0 &CPU_SLEEP>;
+			clocks = <&cru &nocp_vo &cru &sdmmc2>;
+			gpio-controller;
+			#gpio-cells = <0x00000002>;
+			gpio-ranges = <&pinctrl 0x00000000 &rkvdec_mmu &combphy1_usq>;
+			interrupt-controller;
+			#interrupt-cells = <0x00000002>;
+			phandle = <0x000000b6>;
+		};
+		gpio4: gpio@fe770000 {
+			compatible = "rockchip,gpio-bank";
+			reg = <0x00000000 0xfe770000 0x00000000 &dc_12v>;
+			interrupts = <0x00000000 &u2phy0_host &CPU_SLEEP>;
+			clocks = <&cru &dmc_fsp &cru &dmcdbg>;
+			gpio-controller;
+			#gpio-cells = <0x00000002>;
+			gpio-ranges = <&pinctrl 0x00000000 &video_phy1 &combphy1_usq>;
+			interrupt-controller;
+			#interrupt-cells = <0x00000002>;
+			phandle = <0x0000006c>;
+		};
+		pcfg_pull_up: pcfg-pull-up {
+			bias-pull-up;
+			phandle = <0x000000f4>;
+		};
+		pcfg_pull_down: pcfg-pull-down {
+			bias-pull-down;
+			phandle = <0x000000fa>;
+		};
+		pcfg_pull_none: pcfg-pull-none {
+			bias-disable;
+			phandle = <0x000000f2>;
+		};
+		pcfg_pull_none_drv_level_1: pcfg-pull-none-drv-level-1 {
+			bias-disable;
+			drive-strength = <&gic>;
+			phandle = <0x000000f6>;
+		};
+		pcfg_pull_none_drv_level_2: pcfg-pull-none-drv-level-2 {
+			bias-disable;
+			drive-strength = <&scmi_clk>;
+			phandle = <0x000000f5>;
+		};
+		pcfg_pull_none_drv_level_3: pcfg-pull-none-drv-level-3 {
+			bias-disable;
+			drive-strength = <&cpu0_opp_table>;
+			phandle = <0x000000f9>;
+		};
+		pcfg_pull_up_drv_level_1: pcfg-pull-up-drv-level-1 {
+			bias-pull-up;
+			drive-strength = <&gic>;
+			phandle = <0x000000f8>;
+		};
+		pcfg_pull_up_drv_level_2: pcfg-pull-up-drv-level-2 {
+			bias-pull-up;
+			drive-strength = <&scmi_clk>;
+			phandle = <0x000000f3>;
+		};
+		pcfg_pull_none_smt: pcfg-pull-none-smt {
+			bias-disable;
+			input-schmitt-enable;
+			phandle = <0x000000f7>;
+		};
+		acodec {
+			acodec_pins: acodec-pins {
+				rockchip,pins = <&gic &cpu0 &vdd_cpu &pcfg_pull_none &gic &gic &vdd_cpu &pcfg_pull_none &gic 0x00000000 &vdd_cpu &pcfg_pull_none &gic &core_pvtm &vdd_cpu &pcfg_pull_none &gic &mbist_vmin &vdd_cpu &pcfg_pull_none &gic &cpu0_opp_table &vdd_cpu &pcfg_pull_none &gic &vdd_cpu &vdd_cpu &pcfg_pull_none>;
+				phandle = <0x000000b1>;
+			};
+		};
+		cam {
+			camera_pwr: camera-pwr {
+				rockchip,pins = <0x00000000 &vp0_out_dsi1 0x00000000 &pcfg_pull_none>;
+				phandle = <0x0000010d>;
+			};
+		};
+		cif {
+			cif_clk: cif-clk {
+				rockchip,pins = <&CPU_SLEEP &drm_logo &gic &pcfg_pull_none>;
+				phandle = <0x000000b5>;
+			};
+		};
+		clk32k {
+			clk32k_out0: clk32k-out0 {
+				rockchip,pins = <0x00000000 &mbist_vmin &scmi_clk &pcfg_pull_none>;
+				phandle = <0x0000001e>;
+			};
+		};
+		ebc {
+			ebc_pins: ebc-pins {
+				rockchip,pins = <&CPU_SLEEP &drm_logo &scmi_clk &pcfg_pull_none &CPU_SLEEP &cpu2 &scmi_clk &pcfg_pull_none &CPU_SLEEP &cpu3 &scmi_clk &pcfg_pull_none &CPU_SLEEP &cpu_leakage &scmi_clk &pcfg_pull_none &CPU_SLEEP &drm_cubic_lut &scmi_clk &pcfg_pull_none &cpu0_opp_table &vp0_out_edp &scmi_clk &pcfg_pull_none &cpu0_opp_table &vp0_out_hdmi &scmi_clk &pcfg_pull_none &cpu0_opp_table &vp1_out_lvds &scmi_clk &pcfg_pull_none &cpu0_opp_table &vp2_out_rgb &scmi_clk &pcfg_pull_none &cpu0_opp_table &scmi_shmem &scmi_clk &pcfg_pull_none &cpu0_opp_table &tsadc &scmi_clk &pcfg_pull_none &cpu0_opp_table &target &scmi_clk &pcfg_pull_none &cpu0_opp_table &gpu &scmi_clk &pcfg_pull_none &cpu0_opp_table &clk32k_out0 &scmi_clk &pcfg_pull_none &cpu0_opp_table &cru &scmi_clk &pcfg_pull_none &CPU_SLEEP 0x00000000 &scmi_clk &pcfg_pull_none &CPU_SLEEP &gic &scmi_clk &pcfg_pull_none &CPU_SLEEP &scmi_clk &scmi_clk &pcfg_pull_none &CPU_SLEEP &cpu0_opp_table &scmi_clk &pcfg_pull_none &CPU_SLEEP &CPU_SLEEP &scmi_clk &pcfg_pull_none &CPU_SLEEP &vdd_cpu &scmi_clk &pcfg_pull_none &CPU_SLEEP &otp_cpu_version &scmi_clk &pcfg_pull_none &CPU_SLEEP &cpu_code &scmi_clk &pcfg_pull_none>;
+				phandle = <0x0000005a>;
+			};
+		};
+		gmac1 {
+			gmac1m1_miim: gmac1m1-miim {
+				rockchip,pins = <&CPU_SLEEP &otp_cpu_version &cpu0_opp_table &pcfg_pull_none &CPU_SLEEP &cpu_code &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x0000006d>;
+			};
+			gmac1m1_rx_bus2: gmac1m1-rx-bus2 {
+				rockchip,pins = <&CPU_SLEEP &core_pvtm &cpu0_opp_table &pcfg_pull_none &CPU_SLEEP &mbist_vmin &cpu0_opp_table &pcfg_pull_none &CPU_SLEEP &cpu0 &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x0000006f>;
+			};
+			gmac1m1_tx_bus2: gmac1m1-tx-bus2 {
+				rockchip,pins = <&CPU_SLEEP &CPU_SLEEP &cpu0_opp_table &pcfg_pull_none_drv_level_2 &CPU_SLEEP &vdd_cpu &cpu0_opp_table &pcfg_pull_none_drv_level_2 &CPU_SLEEP &cpu_leakage &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x0000006e>;
+			};
+			gmac1m1_rgmii_clk: gmac1m1-rgmii-clk {
+				rockchip,pins = <&CPU_SLEEP &cpu0_opp_table &cpu0_opp_table &pcfg_pull_none &CPU_SLEEP 0x00000000 &cpu0_opp_table &pcfg_pull_none_drv_level_1>;
+				phandle = <0x00000070>;
+			};
+			gmac1m1_rgmii_bus: gmac1m1-rgmii-bus {
+				rockchip,pins = <&CPU_SLEEP &gic &cpu0_opp_table &pcfg_pull_none &CPU_SLEEP &scmi_clk &cpu0_opp_table &pcfg_pull_none &cpu0_opp_table &clk32k_out0 &cpu0_opp_table &pcfg_pull_none_drv_level_2 &cpu0_opp_table &cru &cpu0_opp_table &pcfg_pull_none_drv_level_2>;
+				phandle = <0x00000071>;
+			};
+		};
+		hdmitx {
+			hdmitxm0_cec: hdmitxm0-cec {
+				rockchip,pins = <&CPU_SLEEP &vp2_out_rgb &gic &pcfg_pull_none>;
+				phandle = <0x00000084>;
+			};
+			hdmitx_scl: hdmitx-scl {
+				rockchip,pins = <&CPU_SLEEP &vp0_out_hdmi &gic &pcfg_pull_none>;
+				phandle = <0x00000082>;
+			};
+			hdmitx_sda: hdmitx-sda {
+				rockchip,pins = <&CPU_SLEEP &vp1_out_lvds &gic &pcfg_pull_none>;
+				phandle = <0x00000083>;
+			};
+		};
+		i2c0 {
+			i2c0_xfer: i2c0-xfer {
+				rockchip,pins = <0x00000000 &cpu0 &gic &pcfg_pull_none_smt 0x00000000 &cpu1 &gic &pcfg_pull_none_smt>;
+				phandle = <0x00000031>;
+			};
+		};
+		i2c1 {
+			i2c1_xfer: i2c1-xfer {
+				rockchip,pins = <0x00000000 &cpu2 &gic &pcfg_pull_none_smt 0x00000000 &cpu3 &gic &pcfg_pull_none_smt>;
+				phandle = <0x000000b3>;
+			};
+		};
+		i2c2 {
+			i2c2m1_xfer: i2c2m1-xfer {
+				rockchip,pins = <&CPU_SLEEP &otp_id &gic &pcfg_pull_none_smt &CPU_SLEEP &cpu3 &gic &pcfg_pull_none_smt>;
+				phandle = <0x000000b4>;
+			};
+		};
+		i2c3 {
+			i2c3m0_xfer: i2c3m0-xfer {
+				rockchip,pins = <&gic &gic &gic &pcfg_pull_none_smt &gic 0x00000000 &gic &pcfg_pull_none_smt>;
+				phandle = <0x000000b9>;
+			};
+		};
+		i2c4 {
+			i2c4m0_xfer: i2c4m0-xfer {
+				rockchip,pins = <&CPU_SLEEP &cpu2 &gic &pcfg_pull_none_smt &CPU_SLEEP &cpu1 &gic &pcfg_pull_none_smt>;
+				phandle = <0x000000bc>;
+			};
+		};
+		i2c5 {
+			i2c5m0_xfer: i2c5m0-xfer {
+				rockchip,pins = <&cpu0_opp_table &cpu2 &CPU_SLEEP &pcfg_pull_none_smt &cpu0_opp_table &cpu3 &CPU_SLEEP &pcfg_pull_none_smt>;
+				phandle = <0x000000bd>;
+			};
+		};
+		i2s1 {
+			i2s1m0_lrcktx: i2s1m0-lrcktx {
+				rockchip,pins = <&gic &vdd_cpu &gic &pcfg_pull_none>;
+				phandle = <0x0000009f>;
+			};
+			i2s1m0_mclk: i2s1m0-mclk {
+				rockchip,pins = <&gic &scmi_clk &gic &pcfg_pull_none>;
+				phandle = <0x000000ba>;
+			};
+			i2s1m0_sclktx: i2s1m0-sclktx {
+				rockchip,pins = <&gic &cpu0_opp_table &gic &pcfg_pull_none>;
+				phandle = <0x0000009e>;
+			};
+			i2s1m0_sdi0: i2s1m0-sdi0 {
+				rockchip,pins = <&gic &cpu2 &gic &pcfg_pull_none>;
+				phandle = <0x000000a0>;
+			};
+			i2s1m0_sdo0: i2s1m0-sdo0 {
+				rockchip,pins = <&gic &core_pvtm &gic &pcfg_pull_none>;
+				phandle = <0x000000a1>;
+			};
+		};
+		i2s2 {
+			i2s2m0_lrcktx: i2s2m0-lrcktx {
+				rockchip,pins = <&scmi_clk &dmc &gic &pcfg_pull_none>;
+				phandle = <0x000000a3>;
+			};
+			i2s2m0_sclktx: i2s2m0-sclktx {
+				rockchip,pins = <&scmi_clk &vop_out &gic &pcfg_pull_none>;
+				phandle = <0x000000a2>;
+			};
+			i2s2m0_sdi: i2s2m0-sdi {
+				rockchip,pins = <&scmi_clk &vp0_out_dsi1 &gic &pcfg_pull_none>;
+				phandle = <0x000000a4>;
+			};
+			i2s2m0_sdo: i2s2m0-sdo {
+				rockchip,pins = <&scmi_clk &vp0_out_dsi0 &gic &pcfg_pull_none>;
+				phandle = <0x000000a5>;
+			};
+		};
+		i2s3 {
+			i2s3m0_lrck: i2s3m0-lrck {
+				rockchip,pins = <&cpu0_opp_table &CPU_SLEEP &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000a7>;
+			};
+			i2s3m0_sclk: i2s3m0-sclk {
+				rockchip,pins = <&cpu0_opp_table &cpu0_opp_table &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000a6>;
+			};
+			i2s3m0_sdi: i2s3m0-sdi {
+				rockchip,pins = <&cpu0_opp_table &cpu_leakage &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000a8>;
+			};
+			i2s3m0_sdo: i2s3m0-sdo {
+				rockchip,pins = <&cpu0_opp_table &vdd_cpu &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000a9>;
+			};
+		};
+		lcdc {
+			lcdc_ctl: lcdc-ctl {
+				rockchip,pins = <&cpu0_opp_table 0x00000000 &gic &pcfg_pull_none &scmi_clk &vp1_out_lvds &gic &pcfg_pull_none &scmi_clk &vp2_out_rgb &gic &pcfg_pull_none &scmi_clk &scmi_shmem &gic &pcfg_pull_none &scmi_clk &tsadc &gic &pcfg_pull_none &scmi_clk &target &gic &pcfg_pull_none &scmi_clk &gpu &gic &pcfg_pull_none &scmi_clk &clk32k_out0 &gic &pcfg_pull_none &scmi_clk &cru &gic &pcfg_pull_none &cpu0_opp_table &gic &gic &pcfg_pull_none &cpu0_opp_table &scmi_clk &gic &pcfg_pull_none &cpu0_opp_table &cpu0_opp_table &gic &pcfg_pull_none &cpu0_opp_table &CPU_SLEEP &gic &pcfg_pull_none &cpu0_opp_table &vdd_cpu &gic &pcfg_pull_none &cpu0_opp_table &cpu_leakage &gic &pcfg_pull_none &cpu0_opp_table &core_pvtm &gic &pcfg_pull_none &cpu0_opp_table &mbist_vmin &gic &pcfg_pull_none &cpu0_opp_table &cpu0 &gic &pcfg_pull_none &cpu0_opp_table &cpu1 &gic &pcfg_pull_none &cpu0_opp_table &cpu2 &gic &pcfg_pull_none &cpu0_opp_table &cpu3 &gic &pcfg_pull_none &cpu0_opp_table &otp_id &gic &pcfg_pull_none &cpu0_opp_table &otp_cpu_version &gic &pcfg_pull_none &cpu0_opp_table &cpu_code &gic &pcfg_pull_none &cpu0_opp_table &drm_logo &gic &pcfg_pull_none &cpu0_opp_table &dmc &gic &pcfg_pull_none &cpu0_opp_table &drm_cubic_lut &gic &pcfg_pull_none &cpu0_opp_table &vop_out &gic &pcfg_pull_none>;
+				phandle = <0x0000002d>;
+			};
+		};
+		pdm {
+			pdmm0_clk: pdmm0-clk {
+				rockchip,pins = <&gic &cpu_leakage &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x000000aa>;
+			};
+			pdmm0_clk1: pdmm0-clk1 {
+				rockchip,pins = <&gic &CPU_SLEEP &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x000000ab>;
+			};
+			pdmm0_sdi0: pdmm0-sdi0 {
+				rockchip,pins = <&gic &cpu2 &scmi_clk &pcfg_pull_none>;
+				phandle = <0x000000ac>;
+			};
+			pdmm0_sdi1: pdmm0-sdi1 {
+				rockchip,pins = <&gic &cpu1 &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x000000ad>;
+			};
+			pdmm0_sdi2: pdmm0-sdi2 {
+				rockchip,pins = <&gic &cpu0 &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x000000ae>;
+			};
+			pdmm0_sdi3: pdmm0-sdi3 {
+				rockchip,pins = <&gic &mbist_vmin &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x000000af>;
+			};
+		};
+		pwm0 {
+			pwm0m0_pins: pwm0m0-pins {
+				rockchip,pins = <0x00000000 &cpu_code &gic &pcfg_pull_none>;
+				phandle = <0x00000034>;
+			};
+		};
+		pwm1 {
+			pwm1m0_pins: pwm1m0-pins {
+				rockchip,pins = <0x00000000 &drm_logo &gic &pcfg_pull_none>;
+				phandle = <0x00000035>;
+			};
+		};
+		pwm2 {
+			pwm2m0_pins: pwm2m0-pins {
+				rockchip,pins = <0x00000000 &drm_cubic_lut &gic &pcfg_pull_none>;
+				phandle = <0x00000036>;
+			};
+		};
+		pwm3 {
+			pwm3_pins: pwm3-pins {
+				rockchip,pins = <0x00000000 &vop_out &gic &pcfg_pull_none>;
+				phandle = <0x00000037>;
+			};
+		};
+		pwm4 {
+			pwm4_pins: pwm4-pins {
+				rockchip,pins = <0x00000000 &dmc &gic &pcfg_pull_none>;
+				phandle = <0x000000d8>;
+			};
+		};
+		pwm5 {
+			pwm5_pins: pwm5-pins {
+				rockchip,pins = <0x00000000 &vp0_out_dsi0 &gic &pcfg_pull_none>;
+				phandle = <0x000000d9>;
+			};
+		};
+		pwm6 {
+			pwm6_pins: pwm6-pins {
+				rockchip,pins = <0x00000000 &vp0_out_dsi1 &gic &pcfg_pull_none>;
+				phandle = <0x000000da>;
+			};
+		};
+		pwm7 {
+			pwm7_pins: pwm7-pins {
+				rockchip,pins = <0x00000000 &vp0_out_edp &gic &pcfg_pull_none>;
+				phandle = <0x000000db>;
+			};
+		};
+		pwm8 {
+			pwm8m0_pins: pwm8m0-pins {
+				rockchip,pins = <&cpu0_opp_table &cpu0 &vdd_cpu &pcfg_pull_none>;
+				phandle = <0x000000dc>;
+			};
+		};
+		pwm9 {
+			pwm9m0_pins: pwm9m0-pins {
+				rockchip,pins = <&cpu0_opp_table &cpu1 &vdd_cpu &pcfg_pull_none>;
+				phandle = <0x000000dd>;
+			};
+		};
+		pwm10 {
+			pwm10m0_pins: pwm10m0-pins {
+				rockchip,pins = <&cpu0_opp_table &otp_id &vdd_cpu &pcfg_pull_none>;
+				phandle = <0x000000de>;
+			};
+		};
+		pwm11 {
+			pwm11m0_pins: pwm11m0-pins {
+				rockchip,pins = <&cpu0_opp_table &otp_cpu_version &vdd_cpu &pcfg_pull_none>;
+				phandle = <0x000000df>;
+			};
+		};
+		pwm12 {
+			pwm12m0_pins: pwm12m0-pins {
+				rockchip,pins = <&cpu0_opp_table &cpu_code &scmi_clk &pcfg_pull_none>;
+				phandle = <0x000000e0>;
+			};
+		};
+		pwm13 {
+			pwm13m0_pins: pwm13m0-pins {
+				rockchip,pins = <&cpu0_opp_table &drm_logo &scmi_clk &pcfg_pull_none>;
+				phandle = <0x000000e1>;
+			};
+		};
+		pwm14 {
+			pwm14m0_pins: pwm14m0-pins {
+				rockchip,pins = <&cpu0_opp_table &vp0_out_dsi0 &gic &pcfg_pull_none>;
+				phandle = <0x000000e2>;
+			};
+		};
+		pwm15 {
+			pwm15m0_pins: pwm15m0-pins {
+				rockchip,pins = <&cpu0_opp_table &vp0_out_dsi1 &gic &pcfg_pull_none>;
+				phandle = <0x000000e3>;
+			};
+		};
+		scr {
+			scr_pins: scr-pins {
+				rockchip,pins = <&gic &scmi_clk &cpu0_opp_table &pcfg_pull_none &gic &core_pvtm &cpu0_opp_table &pcfg_pull_up &gic &cpu0_opp_table &cpu0_opp_table &pcfg_pull_up &gic &vdd_cpu &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x000000b2>;
+			};
+		};
+		sdmmc0 {
+			sdmmc0_bus4: sdmmc0-bus4 {
+				rockchip,pins = <&gic &gpu &gic &pcfg_pull_up_drv_level_2 &gic &clk32k_out0 &gic &pcfg_pull_up_drv_level_2 &gic &cru &gic &pcfg_pull_up_drv_level_2 &scmi_clk 0x00000000 &gic &pcfg_pull_up_drv_level_2>;
+				phandle = <0x00000095>;
+			};
+			sdmmc0_clk: sdmmc0-clk {
+				rockchip,pins = <&scmi_clk &scmi_clk &gic &pcfg_pull_up_drv_level_2>;
+				phandle = <0x00000096>;
+			};
+			sdmmc0_cmd: sdmmc0-cmd {
+				rockchip,pins = <&scmi_clk &gic &gic &pcfg_pull_up_drv_level_2>;
+				phandle = <0x00000097>;
+			};
+			sdmmc0_det: sdmmc0-det {
+				rockchip,pins = <0x00000000 &CPU_SLEEP &gic &pcfg_pull_up>;
+				phandle = <0x00000098>;
+			};
+		};
+		sdmmc1 {
+			sdmmc1_bus4: sdmmc1-bus4 {
+				rockchip,pins = <&scmi_clk &cpu0_opp_table &gic &pcfg_pull_up_drv_level_2 &scmi_clk &CPU_SLEEP &gic &pcfg_pull_up_drv_level_2 &scmi_clk &vdd_cpu &gic &pcfg_pull_up_drv_level_2 &scmi_clk &cpu_leakage &gic &pcfg_pull_up_drv_level_2>;
+				phandle = <0x0000009a>;
+			};
+			sdmmc1_clk: sdmmc1-clk {
+				rockchip,pins = <&scmi_clk &mbist_vmin &gic &pcfg_pull_up_drv_level_2>;
+				phandle = <0x0000009c>;
+			};
+			sdmmc1_cmd: sdmmc1-cmd {
+				rockchip,pins = <&scmi_clk &core_pvtm &gic &pcfg_pull_up_drv_level_2>;
+				phandle = <0x0000009b>;
+			};
+		};
+		spdif {
+			spdifm0_tx: spdifm0-tx {
+				rockchip,pins = <&gic &CPU_SLEEP &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000b0>;
+			};
+		};
+		spi0 {
+			spi0m0_pins: spi0m0-pins {
+				rockchip,pins = <0x00000000 &otp_id &scmi_clk &pcfg_pull_none 0x00000000 &vp0_out_dsi1 &scmi_clk &pcfg_pull_none 0x00000000 &otp_cpu_version &scmi_clk &pcfg_pull_none>;
+				phandle = <0x000000c0>;
+			};
+			spi0m0_cs0: spi0m0-cs0 {
+				rockchip,pins = <0x00000000 &vp0_out_edp &scmi_clk &pcfg_pull_none>;
+				phandle = <0x000000be>;
+			};
+			spi0m0_cs1: spi0m0-cs1 {
+				rockchip,pins = <0x00000000 &vp0_out_dsi0 &scmi_clk &pcfg_pull_none>;
+				phandle = <0x000000bf>;
+			};
+		};
+		spi1 {
+			spi1m0_pins: spi1m0-pins {
+				rockchip,pins = <&scmi_clk &otp_id &cpu0_opp_table &pcfg_pull_none &scmi_clk &otp_cpu_version &cpu0_opp_table &pcfg_pull_none &scmi_clk &cpu_code &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000c4>;
+			};
+			spi1m0_cs0: spi1m0-cs0 {
+				rockchip,pins = <&scmi_clk &drm_logo &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000c2>;
+			};
+			spi1m0_cs1: spi1m0-cs1 {
+				rockchip,pins = <&scmi_clk &vp0_out_edp &cpu0_opp_table &pcfg_pull_none>;
+				phandle = <0x000000c3>;
+			};
+		};
+		spi2 {
+			spi2m0_pins: spi2m0-pins {
+				rockchip,pins = <&scmi_clk &drm_cubic_lut &CPU_SLEEP &pcfg_pull_none &scmi_clk &vop_out &CPU_SLEEP &pcfg_pull_none &scmi_clk &dmc &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000c8>;
+			};
+			spi2m0_cs0: spi2m0-cs0 {
+				rockchip,pins = <&scmi_clk &vp0_out_dsi0 &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000c6>;
+			};
+			spi2m0_cs1: spi2m0-cs1 {
+				rockchip,pins = <&scmi_clk &vp0_out_dsi1 &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000c7>;
+			};
+		};
+		spi3 {
+			spi3m0_pins: spi3m0-pins {
+				rockchip,pins = <&CPU_SLEEP &cpu2 &CPU_SLEEP &pcfg_pull_none &CPU_SLEEP &mbist_vmin &CPU_SLEEP &pcfg_pull_none &CPU_SLEEP &cpu1 &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000cc>;
+			};
+			spi3m0_cs0: spi3m0-cs0 {
+				rockchip,pins = <&CPU_SLEEP &cpu_leakage &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000ca>;
+			};
+			spi3m0_cs1: spi3m0-cs1 {
+				rockchip,pins = <&CPU_SLEEP &core_pvtm &CPU_SLEEP &pcfg_pull_none>;
+				phandle = <0x000000cb>;
+			};
+		};
+		tsadc {
+			tsadc_shutorg: tsadc-shutorg {
+				rockchip,pins = <0x00000000 &gic &scmi_clk &pcfg_pull_none>;
+				phandle = <0x000000e5>;
+			};
+		};
+		uart0 {
+			uart0_xfer: uart0-xfer {
+				rockchip,pins = <0x00000000 &drm_logo &cpu0_opp_table &pcfg_pull_up 0x00000000 &drm_cubic_lut &cpu0_opp_table &pcfg_pull_up>;
+				phandle = <0x00000033>;
+			};
+		};
+		uart1 {
+			uart1m0_xfer: uart1m0-xfer {
+				rockchip,pins = <&scmi_clk &cpu2 &scmi_clk &pcfg_pull_up &scmi_clk &cpu3 &scmi_clk &pcfg_pull_up>;
+				phandle = <0x000000ce>;
+			};
+			uart1m0_ctsn: uart1m0-ctsn {
+				rockchip,pins = <&scmi_clk &otp_cpu_version &scmi_clk &pcfg_pull_none>;
+				phandle = <0x000000cf>;
+			};
+			uart1m0_rtsn: uart1m0-rtsn {
+				rockchip,pins = <&scmi_clk &otp_id &scmi_clk &pcfg_pull_none>;
+				phandle = <0x0000010f>;
+			};
+		};
+		uart2 {
+			uart2m0_xfer: uart2m0-xfer {
+				rockchip,pins = <0x00000000 &vp1_out_lvds &gic &pcfg_pull_up 0x00000000 &vp2_out_rgb &gic &pcfg_pull_up>;
+				phandle = <0x000000d0>;
+			};
+		};
+		uart3 {
+			uart3m0_xfer: uart3m0-xfer {
+				rockchip,pins = <&gic 0x00000000 &scmi_clk &pcfg_pull_up &gic &gic &scmi_clk &pcfg_pull_up>;
+				phandle = <0x000000d1>;
+			};
+		};
+		uart4 {
+			uart4m0_xfer: uart4m0-xfer {
+				rockchip,pins = <&gic &CPU_SLEEP &scmi_clk &pcfg_pull_up &gic &cpu_leakage &scmi_clk &pcfg_pull_up>;
+				phandle = <0x000000d2>;
+			};
+		};
+		uart5 {
+			uart5m0_xfer: uart5m0-xfer {
+				rockchip,pins = <&scmi_clk &gic &cpu0_opp_table &pcfg_pull_up &scmi_clk &scmi_clk &cpu0_opp_table &pcfg_pull_up>;
+				phandle = <0x000000d3>;
+			};
+		};
+		uart6 {
+			uart6m0_xfer: uart6m0-xfer {
+				rockchip,pins = <&scmi_clk &cpu0_opp_table &cpu0_opp_table &pcfg_pull_up &scmi_clk &CPU_SLEEP &cpu0_opp_table &pcfg_pull_up>;
+				phandle = <0x000000d4>;
+			};
+		};
+		uart7 {
+			uart7m0_xfer: uart7m0-xfer {
+				rockchip,pins = <&scmi_clk &vdd_cpu &cpu0_opp_table &pcfg_pull_up &scmi_clk &cpu_leakage &cpu0_opp_table &pcfg_pull_up>;
+				phandle = <0x000000d5>;
+			};
+		};
+		uart8 {
+			uart8m0_xfer: uart8m0-xfer {
+				rockchip,pins = <&scmi_clk &vp0_out_edp &scmi_clk &pcfg_pull_up &scmi_clk &vp0_out_dsi1 &cpu0_opp_table &pcfg_pull_up>;
+				phandle = <0x000000d6>;
+			};
+		};
+		uart9 {
+			uart9m0_xfer: uart9m0-xfer {
+				rockchip,pins = <&scmi_clk &core_pvtm &cpu0_opp_table &pcfg_pull_up &scmi_clk &mbist_vmin &cpu0_opp_table &pcfg_pull_up>;
+				phandle = <0x000000d7>;
+			};
+		};
+		spi0-hs {
+			spi0m0_pins_hs: spi0m0-pins {
+				rockchip,pins = <0x00000000 &otp_id &scmi_clk &pcfg_pull_up_drv_level_1 0x00000000 &vp0_out_dsi1 &scmi_clk &pcfg_pull_up_drv_level_1 0x00000000 &otp_cpu_version &scmi_clk &pcfg_pull_up_drv_level_1>;
+				phandle = <0x000000c1>;
+			};
+		};
+		spi1-hs {
+			spi1m0_pins_hs: spi1m0-pins {
+				rockchip,pins = <&scmi_clk &otp_id &cpu0_opp_table &pcfg_pull_up_drv_level_1 &scmi_clk &otp_cpu_version &cpu0_opp_table &pcfg_pull_up_drv_level_1 &scmi_clk &cpu_code &CPU_SLEEP &pcfg_pull_up_drv_level_1>;
+				phandle = <0x000000c5>;
+			};
+		};
+		spi2-hs {
+			spi2m0_pins_hs: spi2m0-pins {
+				rockchip,pins = <&scmi_clk &drm_cubic_lut &CPU_SLEEP &pcfg_pull_up_drv_level_1 &scmi_clk &vop_out &CPU_SLEEP &pcfg_pull_up_drv_level_1 &scmi_clk &dmc &CPU_SLEEP &pcfg_pull_up_drv_level_1>;
+				phandle = <0x000000c9>;
+			};
+		};
+		spi3-hs {
+			spi3m0_pins_hs: spi3m0-pins {
+				rockchip,pins = <&CPU_SLEEP &cpu2 &CPU_SLEEP &pcfg_pull_up_drv_level_1 &CPU_SLEEP &mbist_vmin &CPU_SLEEP &pcfg_pull_up_drv_level_1 &CPU_SLEEP &cpu1 &CPU_SLEEP &pcfg_pull_up_drv_level_1>;
+				phandle = <0x000000cd>;
+			};
+		};
+		gpio-func {
+			tsadc_gpio_func: tsadc-gpio-func {
+				rockchip,pins = <0x00000000 &gic 0x00000000 &pcfg_pull_none>;
+				phandle = <0x000000e4>;
+			};
+		};
+		sdio-pwrseq {
+			wifi_enable_h: wifi-enable-h {
+				rockchip,pins = <&scmi_clk &cpu0 0x00000000 &pcfg_pull_none>;
+				phandle = <0x00000108>;
+			};
+			wifi_32k: wifi-32k {
+				rockchip,pins = <&scmi_clk &vp0_out_edp &gic &pcfg_pull_none>;
+				phandle = <0x00000109>;
+			};
+		};
+		usb {
+			vcc5v0_host_en: vcc5v0-host-en {
+				rockchip,pins = <0x00000000 &cpu_leakage 0x00000000 &pcfg_pull_none>;
+				phandle = <0x0000010b>;
+			};
+			vcc5v0_otg_en: vcc5v0-otg-en {
+				rockchip,pins = <0x00000000 &vp0_out_edp 0x00000000 &pcfg_pull_none>;
+				phandle = <0x0000010c>;
+			};
+		};
+		wireless-wlan {
+			wifi_host_wake_irq: wifi-host-wake-irq {
+				rockchip,pins = <&scmi_clk &cpu1 0x00000000 &pcfg_pull_down>;
+				phandle = <0x0000010e>;
+			};
+		};
+		wireless-bluetooth {
+			uart1_gpios: uart1-gpios {
+				rockchip,pins = <&scmi_clk &otp_id 0x00000000 &pcfg_pull_none>;
+				phandle = <0x00000110>;
+			};
+		};
+		fd655_dev {
+			fd655_clk_pin: fd655-clk_pin {
+				rockchip,pins = <0x00000000 &cpu0 0x00000000 &pcfg_pull_none>;
+				phandle = <0x00000105>;
+			};
+			fd655_dat_pin: fd655-dat_pin {
+				rockchip,pins = <0x00000000 &cpu1 0x00000000 &pcfg_pull_none>;
+				phandle = <0x00000106>;
+			};
+		};
+	};
+	adc_keys: adc-keys {
+		compatible = "adc-keys";
+		io-channels = <&saradc 0x00000000>;
+		io-channel-names = "buttons";
+		keyup-threshold-microvolt = <0x001b7740>;
+		poll-interval = <&rkcif_dvp>;
+		phandle = <0x000001a4>;
+		vol-up-key {
+			label = "volume up";
+			linux,code = <&vop_mmu>;
+			press-threshold-microvolt = <0x000006d6>;
+		};
+		vol-down-key {
+			label = "volume down";
+			linux,code = <&rgmii_phy1>;
+			press-threshold-microvolt = <0x00048a1c>;
+		};
+	};
+	dc_12v: dc-12v {
+		compatible = "regulator-fixed";
+		regulator-name = "dc_12v";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x00b71b00>;
+		regulator-max-microvolt = <0x00b71b00>;
+		phandle = <0x00000100>;
+	};
+	hdmi_sound: hdmi-sound {
+		compatible = "simple-audio-card";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,mclk-fs = <&video_phy1>;
+		simple-audio-card,name = "hdmi-sound";
+		status = "okay";
+		phandle = <0x000001a5>;
+		simple-audio-card,cpu {
+			sound-dai = <&i2s0_8ch>;
+		};
+		simple-audio-card,codec {
+			sound-dai = <&hdmi>;
+		};
+	};
+	spdif-sound {
+		status = "okay";
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "ROCKCHIP,SPDIF";
+		simple-audio-card,cpu {
+			sound-dai = <&spdif_8ch>;
+		};
+		simple-audio-card,codec {
+			sound-dai = <&spdif_out>;
+		};
+	};
+	spdif_out: spdif-out {
+		status = "okay";
+		compatible = "linux,spdif-dit";
+		#sound-dai-cells = <0x00000000>;
+		phandle = <0x000000ff>;
+	};
+	vcc3v3_sys: vcc3v3-sys {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v3_sys";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x00325aa0>;
+		regulator-max-microvolt = <0x00325aa0>;
+		vin-supply = <&dc_12v>;
+		phandle = <0x00000107>;
+	};
+	vcc5v0_sys: vcc5v0-sys {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_sys";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x004c4b40>;
+		regulator-max-microvolt = <0x004c4b40>;
+		vin-supply = <&dc_12v>;
+		phandle = <0x00000101>;
+	};
+	vcc_1v8: vcc_1v8 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_1v8";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x001b7740>;
+		regulator-max-microvolt = <0x001b7740>;
+		vin-supply = <&vcc5v0_sys>;
+		phandle = <0x0000002a>;
+	};
+	vcc_3v3: vcc_3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_3v3";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x00325aa0>;
+		regulator-max-microvolt = <0x00325aa0>;
+		vin-supply = <&vcc5v0_sys>;
+		phandle = <0x00000029>;
+	};
+	vdd_fixed: vdd-fixed {
+		compatible = "regulator-fixed";
+		regulator-name = "vdd_fixed";
+		regulator-min-microvolt = <0x000e7ef0>;
+		regulator-max-microvolt = <0x000e7ef0>;
+		regulator-always-on;
+		regulator-boot-on;
+		vin-supply = <&vcc5v0_sys>;
+		phandle = <0x00000052>;
+	};
+	vdd_cpu: vdd-cpu {
+		compatible = "pwm-regulator";
+		pwms = <&pwm0 0x00000000 0x00001388 &gic>;
+		regulator-name = "vdd_cpu";
+		regulator-min-microvolt = <0x000c3500>;
+		regulator-max-microvolt = <0x00124f80>;
+		regulator-init-microvolt = <0x000e7ef0>;
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-settling-time-up-us = <&pcfg_pull_down>;
+		pwm-supply = <&vcc5v0_sys>;
+		status = "okay";
+		phandle = <0x00000005>;
+	};
+	vdd_logic: vdd-logic {
+		compatible = "pwm-regulator";
+		pwms = <&pwm1 0x00000000 0x00001388 &gic>;
+		regulator-name = "vdd_logic";
+		regulator-min-microvolt = <0x000c3500>;
+		regulator-max-microvolt = <0x0010c8e0>;
+		regulator-init-microvolt = <0x000e7ef0>;
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-settling-time-up-us = <&pcfg_pull_down>;
+		pwm-supply = <&vcc5v0_sys>;
+		status = "okay";
+		phandle = <0x00000055>;
+	};
+	gpio-leds {
+		compatible = "gpio-leds";
+		ir-led {
+			gpios = <&gpio4 &vp0_out_dsi1 0x00000000>;
+			default-state = "off";
+		};
+		work-led {
+			gpios = <&gpio0 &dmc 0x00000000>;
+			linux,default-trigger = "timer";
+		};
+	};
+	fd655_dev {
+		compatible = "rockchip,fd655_dev";
+		clk_pin = <&gpio0 &cpu0 0x00000000>;
+		dat_pin = <&gpio0 &cpu1 0x00000000>;
+		usb4g_power_pin = <&gpio0 &scmi_clk 0x00000000>;
+		usb4g_pwrkey_pin = <&gpio0 &gpu 0x00000000>;
+		sata_pwr_en = <&gpio4 &dmc 0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&fd655_clk_pin &fd655_dat_pin>;
+		status = "okay";
+	};
+	vcc2v5_sys: vcc2v5-ddr {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc2v5-sys";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <0x002625a0>;
+		regulator-max-microvolt = <0x002625a0>;
+		vin-supply = <&vcc3v3_sys>;
+		phandle = <0x000001a6>;
+	};
+	sdio_pwrseq: sdio-pwrseq {
+		compatible = "mmc-pwrseq-simple";
+		clocks = <&pmucru &vdd_cpu>;
+		clock-names = "ext_clock";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wifi_enable_h &wifi_32k>;
+		reset-gpios = <&gpio2 &cpu0 &gic>;
+		phandle = <0x00000099>;
+	};
+	vcc3v3_sd: vcc3v3-sd-regulator {
+		compatible = "regulator-gpio";
+		regulator-name = "vcc3v3_sd";
+		regulator-min-microvolt = <0x000186a0>;
+		regulator-max-microvolt = <0x00325aa0>;
+		gpios = <&gpio0 &vdd_cpu 0x00000000>;
+		gpios-states = <&gic>;
+		states = <0x000186a0 &gic 0x00325aa0 0x00000000>;
+		phandle = <0x00000093>;
+	};
+	vccio_sd: vccio-sd-regulator {
+		compatible = "regulator-gpio";
+		regulator-name = "vccio_sd";
+		regulator-min-microvolt = <0x001b7740>;
+		regulator-max-microvolt = <0x00325aa0>;
+		gpios = <&gpio0 &otp_cpu_version 0x00000000>;
+		gpios-states = <&gic>;
+		states = <0x001b7740 0x00000000 0x00325aa0 &gic>;
+		phandle = <0x00000094>;
+	};
+	vcc5v0_host: vcc5v0-host-regulator {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio0 &cpu_leakage 0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&vcc5v0_host_en>;
+		regulator-name = "vcc5v0_host";
+		regulator-always-on;
+		phandle = <0x000000ee>;
+	};
+	vcc5v0_otg: vcc5v0-otg-regulator {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio0 &vp0_out_edp 0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&vcc5v0_otg_en>;
+		regulator-name = "vcc5v0_otg";
+		phandle = <0x000000ef>;
+	};
+	vcc_camera: vcc-camera-regulator {
+		compatible = "regulator-fixed";
+		gpio = <&gpio0 &vp0_out_dsi1 0x00000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pwr>;
+		regulator-name = "vcc_camera";
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+		phandle = <0x000001a7>;
+	};
+	wireless_wlan: wireless-wlan {
+		compatible = "wlan-platdata";
+		rockchip,grf = <&grf>;
+		wifi_chip_type = "ap6398s";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wifi_host_wake_irq>;
+		WIFI,host_wake_irq = <&gpio2 &cpu1 0x00000000>;
+		status = "okay";
+		phandle = <0x000001a8>;
+	};
+	wireless_bluetooth: wireless-bluetooth {
+		compatible = "bluetooth-platdata";
+		clocks = <&pmucru &vdd_cpu>;
+		clock-names = "ext_clock";
+		uart_rts_gpios = <&gpio2 &otp_id &gic>;
+		pinctrl-names = "default", "rts_gpio";
+		pinctrl-0 = <&uart1m0_rtsn>;
+		pinctrl-1 = <&uart1_gpios>;
+		BT,reset_gpio = <&gpio2 &cpu_code 0x00000000>;
+		BT,wake_gpio = <&gpio2 &drm_cubic_lut 0x00000000>;
+		BT,wake_host_irq = <&gpio2 &drm_logo 0x00000000>;
+		status = "okay";
+		phandle = <0x000001a9>;
+	};
+	es8316_sound: es8316-sound {
+		status = "okay";
+		compatible = "simple-audio-card";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,name = "rockchip,es8316-codec";
+		simple-audio-card,mclk-fs = <&dc_12v>;
+		simple-audio-card,widgets = "Microphone", "Mic Jack", "Headphone", "Headphone Jack";
+		simple-audio-card,routing = "Mic Jack", "MICBIAS1", "IN1P", "Mic Jack", "Headphone Jack", "HPOL", "Headphone Jack", "HPOR";
+		phandle = <0x000001aa>;
+		simple-audio-card,cpu {
+			system-clock-frequency = <0x00ac4400>;
+			sound-dai = <&i2s1_8ch>;
+		};
+		simple-audio-card,codec {
+			system-clock-frequency = <0x00ac4400>;
+			sound-dai = <&es8316>;
+		};
+	};
+	chosen: chosen {
+		bootargs = "earlycon=uart8250,mmio32,0xfe660000 console=ttyFIQ0";
+		phandle = <0x000001ab>;
+	};
+	fiq-debugger {
+		compatible = "rockchip,fiq-debugger";
+		rockchip,serial-id = <&scmi_clk>;
+		rockchip,wake-irq = <0x00000000>;
+		rockchip,irq-mode-enable = <&gic>;
+		rockchip,baudrate = <0x0016e360>;
+		interrupts = <0x00000000 &i2s0_8ch &mbist_vmin>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&uart2m0_xfer>;
+		status = "okay";
+	};
+	debug: debug@fd904000 {
+		compatible = "rockchip,debug";
+		reg = <0x00000000 0xfd904000 0x00000000 0x00001000 0x00000000 0xfd905000 0x00000000 0x00001000 0x00000000 0xfd906000 0x00000000 0x00001000 0x00000000 0xfd907000 0x00000000 0x00001000>;
+		phandle = <0x000001ac>;
+	};
+	cspmu: cspmu@fd90c000 {
+		compatible = "rockchip,cspmu";
+		reg = <0x00000000 0xfd90c000 0x00000000 0x00001000 0x00000000 0xfd90d000 0x00000000 0x00001000 0x00000000 0xfd90e000 0x00000000 0x00001000 0x00000000 0xfd90f000 0x00000000 0x00001000>;
+		phandle = <0x000001ad>;
+	};
+	__symbols__ {
+		ddr3_params = "/ddr3-params";
+		ddr4_params = "/ddr4-params";
+		lpddr3_params = "/lpddr3-params";
+		lpddr4_params = "/lpddr4-params";
+		lpddr4x_params = "/lpddr4x-params";
+		cpu0 = "/cpus/cpu@0";
+		cpu1 = "/cpus/cpu@100";
+		cpu2 = "/cpus/cpu@200";
+		cpu3 = "/cpus/cpu@300";
+		CPU_SLEEP = "/cpus/idle-states/cpu-sleep";
+		cpu0_opp_table = "/cpu0-opp-table";
+		display_subsystem = "/display-subsystem";
+		route_dsi0 = "/display-subsystem/route/route-dsi0";
+		route_dsi1 = "/display-subsystem/route/route-dsi1";
+		route_edp = "/display-subsystem/route/route-edp";
+		route_hdmi = "/display-subsystem/route/route-hdmi";
+		route_lvds = "/display-subsystem/route/route-lvds";
+		route_rgb = "/display-subsystem/route/route-rgb";
+		optee = "/firmware/optee";
+		scmi = "/firmware/scmi";
+		scmi_clk = "/firmware/scmi/protocol@14";
+		sdei = "/firmware/sdei";
+		mpp_srv = "/mpp-srv";
+		reserved_memory = "/reserved-memory";
+		drm_logo = "/reserved-memory/drm-logo@00000000";
+		drm_cubic_lut = "/reserved-memory/drm-cubic-lut@00000000";
+		ramoops = "/reserved-memory/ramoops@110000";
+		rockchip_suspend = "/rockchip-suspend";
+		rockchip_system_monitor = "/rockchip-system-monitor";
+		thermal_zones = "/thermal-zones";
+		soc_thermal = "/thermal-zones/soc-thermal";
+		threshold = "/thermal-zones/soc-thermal/trips/trip-point-0";
+		target = "/thermal-zones/soc-thermal/trips/trip-point-1";
+		soc_crit = "/thermal-zones/soc-thermal/trips/soc-crit";
+		gpu_thermal = "/thermal-zones/gpu-thermal";
+		gmac1_clkin = "/external-gmac1-clock";
+		gmac1_xpcsclk = "/xpcs-gmac1-clock";
+		i2s1_mclkin_rx = "/i2s1-mclkin-rx";
+		i2s1_mclkin_tx = "/i2s1-mclkin-tx";
+		i2s2_mclkin = "/i2s2-mclkin";
+		i2s3_mclkin = "/i2s3-mclkin";
+		mpll = "/mpll";
+		xin24m = "/xin24m";
+		xin32k = "/xin32k";
+		scmi_shmem = "/scmi-shmem@10f000";
+		sata1 = "/sata@fc400000";
+		sata2 = "/sata@fc800000";
+		usbdrd30 = "/usbdrd";
+		usbdrd_dwc3 = "/usbdrd/dwc3@fcc00000";
+		usbhost30 = "/usbhost";
+		usbhost_dwc3 = "/usbhost/dwc3@fd000000";
+		gic = "/interrupt-controller@fd400000";
+		its = "/interrupt-controller@fd400000/interrupt-controller@fd440000";
+		usb_host0_ehci = "/usb@fd800000";
+		usb_host0_ohci = "/usb@fd840000";
+		usb_host1_ehci = "/usb@fd880000";
+		usb_host1_ohci = "/usb@fd8c0000";
+		xpcs = "/syscon@fda00000";
+		pmugrf = "/syscon@fdc20000";
+		pmu_io_domains = "/syscon@fdc20000/io-domains";
+		reboot_mode = "/syscon@fdc20000/reboot-mode";
+		pipegrf = "/syscon@fdc50000";
+		grf = "/syscon@fdc60000";
+		io_domains = "/syscon@fdc60000/io-domains";
+		lvds = "/syscon@fdc60000/lvds";
+		lvds_in_vp1 = "/syscon@fdc60000/lvds/ports/port@0/endpoint@1";
+		lvds_in_vp2 = "/syscon@fdc60000/lvds/ports/port@0/endpoint@2";
+		rgb = "/syscon@fdc60000/rgb";
+		rgb_in_vp2 = "/syscon@fdc60000/rgb/ports/port@0/endpoint@2";
+		pipe_phy_grf0 = "/syscon@fdc70000";
+		pipe_phy_grf1 = "/syscon@fdc80000";
+		pipe_phy_grf2 = "/syscon@fdc90000";
+		usb2phy0_grf = "/syscon@fdca0000";
+		usb2phy1_grf = "/syscon@fdca8000";
+		edp_phy = "/edp-phy@fdcb0000";
+		sram = "/sram@fdcc0000";
+		rkvdec_sram = "/sram@fdcc0000/rkvdec-sram@0";
+		pmucru = "/clock-controller@fdd00000";
+		cru = "/clock-controller@fdd20000";
+		i2c0 = "/i2c@fdd40000";
+		uart0 = "/serial@fdd50000";
+		pwm0 = "/pwm@fdd70000";
+		pwm1 = "/pwm@fdd70010";
+		pwm2 = "/pwm@fdd70020";
+		pwm3 = "/pwm@fdd70030";
+		pmu = "/power-management@fdd90000";
+		power = "/power-management@fdd90000/power-controller";
+		rknpu = "/npu@fde40000";
+		npu_opp_table = "/npu-opp-table";
+		bus_npu = "/bus-npu";
+		bus_npu_opp_table = "/bus-npu-opp-table";
+		rknpu_mmu = "/iommu@fde4b000";
+		gpu = "/gpu@fde60000";
+		gpu_power_model = "/gpu@fde60000/power-model";
+		gpu_opp_table = "/opp-table2";
+		vdpu = "/vdpu@fdea0400";
+		vdpu_mmu = "/iommu@fdea0800";
+		rk_rga = "/rk_rga@fdeb0000";
+		ebc = "/ebc@fdec0000";
+		jpegd = "/jpegd@fded0000";
+		jpegd_mmu = "/iommu@fded0480";
+		vepu = "/vepu@fdee0000";
+		vepu_mmu = "/iommu@fdee0800";
+		iep = "/iep@fdef0000";
+		iep_mmu = "/iommu@fdef0800";
+		eink = "/eink@fdf00000";
+		rkvenc = "/rkvenc@fdf40000";
+		rkvenc_opp_table = "/rkvenc-opp-table";
+		rkvenc_mmu = "/iommu@fdf40f00";
+		rkvdec = "/rkvdec@fdf80200";
+		rkvdec_mmu = "/iommu@fdf80800";
+		mipi_csi2 = "/mipi-csi2@fdfb0000";
+		rkcif = "/rkcif@fdfe0000";
+		rkcif_mmu = "/iommu@fdfe0800";
+		rkcif_dvp = "/rkcif_dvp";
+		rkcif_dvp_sditf = "/rkcif_dvp_sditf";
+		rkcif_mipi_lvds = "/rkcif_mipi_lvds";
+		rkcif_mipi_lvds_sditf = "/rkcif_mipi_lvds_sditf";
+		rkisp = "/rkisp@fdff0000";
+		rkisp_mmu = "/iommu@fdff1a00";
+		rkisp_vir0 = "/rkisp-vir0";
+		isp0_in = "/rkisp-vir0/port/endpoint@0";
+		rkisp_vir1 = "/rkisp-vir1";
+		gmac1 = "/ethernet@fe010000";
+		mdio1 = "/ethernet@fe010000/mdio";
+		rgmii_phy1 = "/ethernet@fe010000/mdio/phy@0";
+		gmac1_stmmac_axi_setup = "/ethernet@fe010000/stmmac-axi-config";
+		gmac1_mtl_rx_setup = "/ethernet@fe010000/rx-queues-config";
+		gmac1_mtl_tx_setup = "/ethernet@fe010000/tx-queues-config";
+		vop = "/vop@fe040000";
+		vop_out = "/vop@fe040000/ports";
+		vp0 = "/vop@fe040000/ports/port@0";
+		vp0_out_dsi0 = "/vop@fe040000/ports/port@0/endpoint@0";
+		vp0_out_dsi1 = "/vop@fe040000/ports/port@0/endpoint@1";
+		vp0_out_edp = "/vop@fe040000/ports/port@0/endpoint@2";
+		vp0_out_hdmi = "/vop@fe040000/ports/port@0/endpoint@3";
+		vp1 = "/vop@fe040000/ports/port@1";
+		vp1_out_dsi0 = "/vop@fe040000/ports/port@1/endpoint@0";
+		vp1_out_dsi1 = "/vop@fe040000/ports/port@1/endpoint@1";
+		vp1_out_edp = "/vop@fe040000/ports/port@1/endpoint@2";
+		vp1_out_hdmi = "/vop@fe040000/ports/port@1/endpoint@3";
+		vp1_out_lvds = "/vop@fe040000/ports/port@1/endpoint@4";
+		vp2 = "/vop@fe040000/ports/port@2";
+		vp2_out_lvds = "/vop@fe040000/ports/port@2/endpoint@0";
+		vp2_out_rgb = "/vop@fe040000/ports/port@2/endpoint@1";
+		vop_mmu = "/iommu@fe043e00";
+		dsi0 = "/dsi@fe060000";
+		dsi0_in = "/dsi@fe060000/ports/port@0";
+		dsi0_in_vp0 = "/dsi@fe060000/ports/port@0/endpoint@0";
+		dsi0_in_vp1 = "/dsi@fe060000/ports/port@0/endpoint@1";
+		dsi1 = "/dsi@fe070000";
+		dsi1_in = "/dsi@fe070000/ports/port@0";
+		dsi1_in_vp0 = "/dsi@fe070000/ports/port@0/endpoint@0";
+		dsi1_in_vp1 = "/dsi@fe070000/ports/port@0/endpoint@1";
+		hdmi = "/hdmi@fe0a0000";
+		hdmi_in = "/hdmi@fe0a0000/ports/port";
+		hdmi_in_vp0 = "/hdmi@fe0a0000/ports/port/endpoint@0";
+		hdmi_in_vp1 = "/hdmi@fe0a0000/ports/port/endpoint@1";
+		edp = "/edp@fe0c0000";
+		edp_in = "/edp@fe0c0000/ports/port@0";
+		edp_in_vp0 = "/edp@fe0c0000/ports/port@0/endpoint@0";
+		edp_in_vp1 = "/edp@fe0c0000/ports/port@0/endpoint@1";
+		nocp_cpu = "/nocp-cpu@fe102000";
+		nocp_gpu_vpu_rga_venc = "/nocp-gpu-vpu-rga-venc@fe102400";
+		nocp_npu_vdec = "/nocp-vdec@fe102800";
+		nocp_vi_usb_peri_pipe = "/nocp-vi-usb-peri-pipe@fe102c00";
+		nocp_vo = "/nocp-vo@fe103000";
+		qos_gpu = "/qos@fe128000";
+		qos_rkvenc_rd_m0 = "/qos@fe138080";
+		qos_rkvenc_rd_m1 = "/qos@fe138100";
+		qos_rkvenc_wr_m0 = "/qos@fe138180";
+		qos_isp = "/qos@fe148000";
+		qos_vicap0 = "/qos@fe148080";
+		qos_vicap1 = "/qos@fe148100";
+		qos_vpu = "/qos@fe150000";
+		qos_ebc = "/qos@fe158000";
+		qos_iep = "/qos@fe158100";
+		qos_jpeg_dec = "/qos@fe158180";
+		qos_jpeg_enc = "/qos@fe158200";
+		qos_rga_rd = "/qos@fe158280";
+		qos_rga_wr = "/qos@fe158300";
+		qos_npu = "/qos@fe180000";
+		qos_pcie2x1 = "/qos@fe190000";
+		qos_sata1 = "/qos@fe190280";
+		qos_sata2 = "/qos@fe190300";
+		qos_usb3_0 = "/qos@fe190380";
+		qos_usb3_1 = "/qos@fe190400";
+		qos_rkvdec = "/qos@fe198000";
+		qos_hdcp = "/qos@fe1a8000";
+		qos_vop_m0 = "/qos@fe1a8080";
+		qos_vop_m1 = "/qos@fe1a8100";
+		sdmmc2 = "/dwmmc@fe000000";
+		dfi = "/dfi@fe230000";
+		dmc = "/dmc";
+		dmc_fsp = "/dmc-fsp";
+		dmc_opp_table = "/dmc-opp-table";
+		dmcdbg = "/dmcdbg";
+		pcie2x1 = "/pcie@fe260000";
+		pcie2x1_intc = "/pcie@fe260000/legacy-interrupt-controller";
+		sdmmc0 = "/dwmmc@fe2b0000";
+		sdmmc1 = "/dwmmc@fe2c0000";
+		sfc = "/sfc@fe300000";
+		sdhci = "/sdhci@fe310000";
+		nandc0 = "/nandc@fe330000";
+		crypto = "/crypto@fe380000";
+		rng = "/rng@fe388000";
+		otp = "/otp@fe38c000";
+		cpu_code = "/otp@fe38c000/cpu-code@2";
+		otp_cpu_version = "/otp@fe38c000/cpu-version@8";
+		mbist_vmin = "/otp@fe38c000/mbist-vmin@9";
+		otp_id = "/otp@fe38c000/id@a";
+		cpu_leakage = "/otp@fe38c000/cpu-leakage@1a";
+		log_leakage = "/otp@fe38c000/log-leakage@1b";
+		npu_leakage = "/otp@fe38c000/npu-leakage@1c";
+		gpu_leakage = "/otp@fe38c000/gpu-leakage@1d";
+		core_pvtm = "/otp@fe38c000/core-pvtm@2a";
+		i2s0_8ch = "/i2s@fe400000";
+		i2s1_8ch = "/i2s@fe410000";
+		i2s2_2ch = "/i2s@fe420000";
+		i2s3_2ch = "/i2s@fe430000";
+		pdm = "/pdm@fe440000";
+		vad = "/vad@fe450000";
+		spdif_8ch = "/spdif@fe460000";
+		audpwm = "/audpwm@fe470000";
+		dig_acodec = "/codec-digital@fe478000";
+		dmac0 = "/dmac@fe530000";
+		dmac1 = "/dmac@fe550000";
+		scr = "/rkscr@fe560000";
+		can0 = "/can@fe570000";
+		can1 = "/can@fe580000";
+		can2 = "/can@fe590000";
+		i2c1 = "/i2c@fe5a0000";
+		i2c2 = "/i2c@fe5b0000";
+		gc8034 = "/i2c@fe5b0000/gc8034@37";
+		gc8034_out = "/i2c@fe5b0000/gc8034@37/port/endpoint";
+		gc4c33 = "/i2c@fe5b0000/gc4c33@29";
+		gc4c33_out = "/i2c@fe5b0000/gc4c33@29/port/endpoint";
+		i2c3 = "/i2c@fe5c0000";
+		es8316 = "/i2c@fe5c0000/es8316@10";
+		i2c4 = "/i2c@fe5d0000";
+		i2c5 = "/i2c@fe5e0000";
+		rktimer = "/timer@fe5f0000";
+		wdt = "/watchdog@fe600000";
+		spi0 = "/spi@fe610000";
+		spi1 = "/spi@fe620000";
+		spi2 = "/spi@fe630000";
+		spi3 = "/spi@fe640000";
+		uart1 = "/serial@fe650000";
+		uart2 = "/serial@fe660000";
+		uart3 = "/serial@fe670000";
+		uart4 = "/serial@fe680000";
+		uart5 = "/serial@fe690000";
+		uart6 = "/serial@fe6a0000";
+		uart7 = "/serial@fe6b0000";
+		uart8 = "/serial@fe6c0000";
+		uart9 = "/serial@fe6d0000";
+		pwm4 = "/pwm@fe6e0000";
+		pwm5 = "/pwm@fe6e0010";
+		pwm6 = "/pwm@fe6e0020";
+		pwm7 = "/pwm@fe6e0030";
+		pwm8 = "/pwm@fe6f0000";
+		pwm9 = "/pwm@fe6f0010";
+		pwm10 = "/pwm@fe6f0020";
+		pwm11 = "/pwm@fe6f0030";
+		pwm12 = "/pwm@fe700000";
+		pwm13 = "/pwm@fe700010";
+		pwm14 = "/pwm@fe700020";
+		pwm15 = "/pwm@fe700030";
+		tsadc = "/tsadc@fe710000";
+		saradc = "/saradc@fe720000";
+		mailbox = "/mailbox@fe780000";
+		combphy1_usq = "/phy@fe830000";
+		combphy2_psq = "/phy@fe840000";
+		video_phy0 = "/video-phy@fe850000";
+		video_phy1 = "/video-phy@fe860000";
+		csi2_dphy_hw = "/csi2-dphy-hw@fe870000";
+		csi2_dphy0 = "/csi2-dphy0";
+		mipi_in_ucam0 = "/csi2-dphy0/ports/port@0/endpoint@1";
+		mipi_in_ucam1 = "/csi2-dphy0/ports/port@0/endpoint@2";
+		csidphy_out = "/csi2-dphy0/ports/port@1/endpoint@1";
+		csi2_dphy1 = "/csi2-dphy1";
+		csi2_dphy2 = "/csi2-dphy2";
+		usb2phy0 = "/usb2-phy@fe8a0000";
+		u2phy0_host = "/usb2-phy@fe8a0000/host-port";
+		u2phy0_otg = "/usb2-phy@fe8a0000/otg-port";
+		usb2phy1 = "/usb2-phy@fe8b0000";
+		u2phy1_host = "/usb2-phy@fe8b0000/host-port";
+		u2phy1_otg = "/usb2-phy@fe8b0000/otg-port";
+		pinctrl = "/pinctrl";
+		gpio0 = "/pinctrl/gpio@fdd60000";
+		gpio1 = "/pinctrl/gpio@fe740000";
+		gpio2 = "/pinctrl/gpio@fe750000";
+		gpio3 = "/pinctrl/gpio@fe760000";
+		gpio4 = "/pinctrl/gpio@fe770000";
+		pcfg_pull_up = "/pinctrl/pcfg-pull-up";
+		pcfg_pull_down = "/pinctrl/pcfg-pull-down";
+		pcfg_pull_none = "/pinctrl/pcfg-pull-none";
+		pcfg_pull_none_drv_level_1 = "/pinctrl/pcfg-pull-none-drv-level-1";
+		pcfg_pull_none_drv_level_2 = "/pinctrl/pcfg-pull-none-drv-level-2";
+		pcfg_pull_none_drv_level_3 = "/pinctrl/pcfg-pull-none-drv-level-3";
+		pcfg_pull_up_drv_level_1 = "/pinctrl/pcfg-pull-up-drv-level-1";
+		pcfg_pull_up_drv_level_2 = "/pinctrl/pcfg-pull-up-drv-level-2";
+		pcfg_pull_none_smt = "/pinctrl/pcfg-pull-none-smt";
+		acodec_pins = "/pinctrl/acodec/acodec-pins";
+		camera_pwr = "/pinctrl/cam/camera-pwr";
+		cif_clk = "/pinctrl/cif/cif-clk";
+		clk32k_out0 = "/pinctrl/clk32k/clk32k-out0";
+		ebc_pins = "/pinctrl/ebc/ebc-pins";
+		gmac1m1_miim = "/pinctrl/gmac1/gmac1m1-miim";
+		gmac1m1_rx_bus2 = "/pinctrl/gmac1/gmac1m1-rx-bus2";
+		gmac1m1_tx_bus2 = "/pinctrl/gmac1/gmac1m1-tx-bus2";
+		gmac1m1_rgmii_clk = "/pinctrl/gmac1/gmac1m1-rgmii-clk";
+		gmac1m1_rgmii_bus = "/pinctrl/gmac1/gmac1m1-rgmii-bus";
+		hdmitxm0_cec = "/pinctrl/hdmitx/hdmitxm0-cec";
+		hdmitx_scl = "/pinctrl/hdmitx/hdmitx-scl";
+		hdmitx_sda = "/pinctrl/hdmitx/hdmitx-sda";
+		i2c0_xfer = "/pinctrl/i2c0/i2c0-xfer";
+		i2c1_xfer = "/pinctrl/i2c1/i2c1-xfer";
+		i2c2m1_xfer = "/pinctrl/i2c2/i2c2m1-xfer";
+		i2c3m0_xfer = "/pinctrl/i2c3/i2c3m0-xfer";
+		i2c4m0_xfer = "/pinctrl/i2c4/i2c4m0-xfer";
+		i2c5m0_xfer = "/pinctrl/i2c5/i2c5m0-xfer";
+		i2s1m0_lrcktx = "/pinctrl/i2s1/i2s1m0-lrcktx";
+		i2s1m0_mclk = "/pinctrl/i2s1/i2s1m0-mclk";
+		i2s1m0_sclktx = "/pinctrl/i2s1/i2s1m0-sclktx";
+		i2s1m0_sdi0 = "/pinctrl/i2s1/i2s1m0-sdi0";
+		i2s1m0_sdo0 = "/pinctrl/i2s1/i2s1m0-sdo0";
+		i2s2m0_lrcktx = "/pinctrl/i2s2/i2s2m0-lrcktx";
+		i2s2m0_sclktx = "/pinctrl/i2s2/i2s2m0-sclktx";
+		i2s2m0_sdi = "/pinctrl/i2s2/i2s2m0-sdi";
+		i2s2m0_sdo = "/pinctrl/i2s2/i2s2m0-sdo";
+		i2s3m0_lrck = "/pinctrl/i2s3/i2s3m0-lrck";
+		i2s3m0_sclk = "/pinctrl/i2s3/i2s3m0-sclk";
+		i2s3m0_sdi = "/pinctrl/i2s3/i2s3m0-sdi";
+		i2s3m0_sdo = "/pinctrl/i2s3/i2s3m0-sdo";
+		lcdc_ctl = "/pinctrl/lcdc/lcdc-ctl";
+		pdmm0_clk = "/pinctrl/pdm/pdmm0-clk";
+		pdmm0_clk1 = "/pinctrl/pdm/pdmm0-clk1";
+		pdmm0_sdi0 = "/pinctrl/pdm/pdmm0-sdi0";
+		pdmm0_sdi1 = "/pinctrl/pdm/pdmm0-sdi1";
+		pdmm0_sdi2 = "/pinctrl/pdm/pdmm0-sdi2";
+		pdmm0_sdi3 = "/pinctrl/pdm/pdmm0-sdi3";
+		pwm0m0_pins = "/pinctrl/pwm0/pwm0m0-pins";
+		pwm1m0_pins = "/pinctrl/pwm1/pwm1m0-pins";
+		pwm2m0_pins = "/pinctrl/pwm2/pwm2m0-pins";
+		pwm3_pins = "/pinctrl/pwm3/pwm3-pins";
+		pwm4_pins = "/pinctrl/pwm4/pwm4-pins";
+		pwm5_pins = "/pinctrl/pwm5/pwm5-pins";
+		pwm6_pins = "/pinctrl/pwm6/pwm6-pins";
+		pwm7_pins = "/pinctrl/pwm7/pwm7-pins";
+		pwm8m0_pins = "/pinctrl/pwm8/pwm8m0-pins";
+		pwm9m0_pins = "/pinctrl/pwm9/pwm9m0-pins";
+		pwm10m0_pins = "/pinctrl/pwm10/pwm10m0-pins";
+		pwm11m0_pins = "/pinctrl/pwm11/pwm11m0-pins";
+		pwm12m0_pins = "/pinctrl/pwm12/pwm12m0-pins";
+		pwm13m0_pins = "/pinctrl/pwm13/pwm13m0-pins";
+		pwm14m0_pins = "/pinctrl/pwm14/pwm14m0-pins";
+		pwm15m0_pins = "/pinctrl/pwm15/pwm15m0-pins";
+		scr_pins = "/pinctrl/scr/scr-pins";
+		sdmmc0_bus4 = "/pinctrl/sdmmc0/sdmmc0-bus4";
+		sdmmc0_clk = "/pinctrl/sdmmc0/sdmmc0-clk";
+		sdmmc0_cmd = "/pinctrl/sdmmc0/sdmmc0-cmd";
+		sdmmc0_det = "/pinctrl/sdmmc0/sdmmc0-det";
+		sdmmc1_bus4 = "/pinctrl/sdmmc1/sdmmc1-bus4";
+		sdmmc1_clk = "/pinctrl/sdmmc1/sdmmc1-clk";
+		sdmmc1_cmd = "/pinctrl/sdmmc1/sdmmc1-cmd";
+		spdifm0_tx = "/pinctrl/spdif/spdifm0-tx";
+		spi0m0_pins = "/pinctrl/spi0/spi0m0-pins";
+		spi0m0_cs0 = "/pinctrl/spi0/spi0m0-cs0";
+		spi0m0_cs1 = "/pinctrl/spi0/spi0m0-cs1";
+		spi1m0_pins = "/pinctrl/spi1/spi1m0-pins";
+		spi1m0_cs0 = "/pinctrl/spi1/spi1m0-cs0";
+		spi1m0_cs1 = "/pinctrl/spi1/spi1m0-cs1";
+		spi2m0_pins = "/pinctrl/spi2/spi2m0-pins";
+		spi2m0_cs0 = "/pinctrl/spi2/spi2m0-cs0";
+		spi2m0_cs1 = "/pinctrl/spi2/spi2m0-cs1";
+		spi3m0_pins = "/pinctrl/spi3/spi3m0-pins";
+		spi3m0_cs0 = "/pinctrl/spi3/spi3m0-cs0";
+		spi3m0_cs1 = "/pinctrl/spi3/spi3m0-cs1";
+		tsadc_shutorg = "/pinctrl/tsadc/tsadc-shutorg";
+		uart0_xfer = "/pinctrl/uart0/uart0-xfer";
+		uart1m0_xfer = "/pinctrl/uart1/uart1m0-xfer";
+		uart1m0_ctsn = "/pinctrl/uart1/uart1m0-ctsn";
+		uart1m0_rtsn = "/pinctrl/uart1/uart1m0-rtsn";
+		uart2m0_xfer = "/pinctrl/uart2/uart2m0-xfer";
+		uart3m0_xfer = "/pinctrl/uart3/uart3m0-xfer";
+		uart4m0_xfer = "/pinctrl/uart4/uart4m0-xfer";
+		uart5m0_xfer = "/pinctrl/uart5/uart5m0-xfer";
+		uart6m0_xfer = "/pinctrl/uart6/uart6m0-xfer";
+		uart7m0_xfer = "/pinctrl/uart7/uart7m0-xfer";
+		uart8m0_xfer = "/pinctrl/uart8/uart8m0-xfer";
+		uart9m0_xfer = "/pinctrl/uart9/uart9m0-xfer";
+		spi0m0_pins_hs = "/pinctrl/spi0-hs/spi0m0-pins";
+		spi1m0_pins_hs = "/pinctrl/spi1-hs/spi1m0-pins";
+		spi2m0_pins_hs = "/pinctrl/spi2-hs/spi2m0-pins";
+		spi3m0_pins_hs = "/pinctrl/spi3-hs/spi3m0-pins";
+		tsadc_gpio_func = "/pinctrl/gpio-func/tsadc-gpio-func";
+		wifi_enable_h = "/pinctrl/sdio-pwrseq/wifi-enable-h";
+		wifi_32k = "/pinctrl/sdio-pwrseq/wifi-32k";
+		vcc5v0_host_en = "/pinctrl/usb/vcc5v0-host-en";
+		vcc5v0_otg_en = "/pinctrl/usb/vcc5v0-otg-en";
+		wifi_host_wake_irq = "/pinctrl/wireless-wlan/wifi-host-wake-irq";
+		uart1_gpios = "/pinctrl/wireless-bluetooth/uart1-gpios";
+		fd655_clk_pin = "/pinctrl/fd655_dev/fd655-clk_pin";
+		fd655_dat_pin = "/pinctrl/fd655_dev/fd655-dat_pin";
+		adc_keys = "/adc-keys";
+		dc_12v = "/dc-12v";
+		hdmi_sound = "/hdmi-sound";
+		spdif_out = "/spdif-out";
+		vcc3v3_sys = "/vcc3v3-sys";
+		vcc5v0_sys = "/vcc5v0-sys";
+		vcc_1v8 = "/vcc_1v8";
+		vcc_3v3 = "/vcc_3v3";
+		vdd_fixed = "/vdd-fixed";
+		vdd_cpu = "/vdd-cpu";
+		vdd_logic = "/vdd-logic";
+		vcc2v5_sys = "/vcc2v5-ddr";
+		sdio_pwrseq = "/sdio-pwrseq";
+		vcc3v3_sd = "/vcc3v3-sd-regulator";
+		vccio_sd = "/vccio-sd-regulator";
+		vcc5v0_host = "/vcc5v0-host-regulator";
+		vcc5v0_otg = "/vcc5v0-otg-regulator";
+		vcc_camera = "/vcc-camera-regulator";
+		wireless_wlan = "/wireless-wlan";
+		wireless_bluetooth = "/wireless-bluetooth";
+		es8316_sound = "/es8316-sound";
+		chosen = "/chosen";
+		debug = "/debug@fd904000";
+		cspmu = "/cspmu@fd90c000";
+	};
+};
