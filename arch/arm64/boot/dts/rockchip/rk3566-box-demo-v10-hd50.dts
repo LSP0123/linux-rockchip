@@ -67,14 +67,16 @@
 		};
 		scmi: scmi {
 			compatible = "arm,scmi-smc";
-			shmem = <&scmi_shmem>;
 			arm,smc-id = <0x82000010>;
-			#address-cells = <&gic>;
-			#size-cells = <0x0>;
+			shmem = <&scmi_shmem>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
 			scmi_clk: protocol@14 {
-				reg = <&vp0_out_dsi0>;
-				#clock-cells = <&gic>;
-				rockchip,clk-init = "Tfr";
+				reg = <0x14>;
+				#clock-cells = <1>;
+
+				rockchip,clk-init = <1104000000>;
 			};
 		};
 		sdei: sdei {
