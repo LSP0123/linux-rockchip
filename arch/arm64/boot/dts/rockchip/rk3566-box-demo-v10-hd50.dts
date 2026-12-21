@@ -193,3 +193,17 @@
 	status = "disabled";
 };
 
+/* audio: es8316 mclk clock provider (disabled in upstream chain,
+ * enabled on vendor) - clock provider must be visible for the codec
+ * mclk to resolve, otherwise set_sysclk fails with -EINVAL. */
+&csi2_dphy2 {
+	status = "okay";
+};
+
+/* DDR DVFS: dmc OPPs need 875mV-1050mV; vdd_fixed (950mV fixed)
+ * cannot express them, which rejects every OPP and pins DDR at
+ * 780MHz. vdd_logic (pwm 800-1100mV) covers the OPP voltage range. */
+&dmc {
+	center-supply = <&vdd_logic>;
+};
+
