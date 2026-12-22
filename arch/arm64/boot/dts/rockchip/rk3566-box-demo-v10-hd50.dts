@@ -102,8 +102,25 @@
 	
 
 
-	fd655_dev: fd655_dev {
+	/* SATA power enable. The vendor 5.10 DTB drives it from the fd655_dev
+	 * node (sata_pwr_en = GPIO4_C3, active high; that node also carries the
+	 * FD655 segment-display pins clk=GPIO0_B1/dat=GPIO0_B2 and the 4G modem
+	 * power=GPIO0_A2/pwrkey=GPIO0_D5, which a NAS does not need). The 6.1
+	 * kernel has no fd655 driver, so the display/4g parts are not migrated
+	 * (vendor values recorded in the handover doc ch.11); the SATA power is
+	 * modeled as an always-on fixed regulator that brings the disks up with
+	 * the system. Pin verified against a second unit's live 5.10 runtime
+	 * dump (same GPIO4_C3). */
+	vcc_sata: vcc-sata-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_sata";
+		regulator-always-on;
+		regulator-boot-on;
+		enable-active-high;
+		gpio = <&gpio4 RK_PC3 GPIO_ACTIVE_HIGH>;
+		startup-delay-us = <50000>;
 	};
+
 
 	es8316_sound: es8316-sound {
 		status = "okay";
@@ -217,3 +234,15 @@
 	center-supply = <&vdd_logic>;
 };
 
+/* PWM4 (muxed on GPIO0_C3): bare "okay" in the vendor DTB with no child
+ * node and no known consumer. Re-enable for vendor parity; the board's
+ * remote-control IR is on PWM3 (ir_key1~4 tables already migrated). */
+&pwm4 {
+	status = "okay";
+};
+
+/* gmac1 clkin: the vendor DTB pins the assigned clock rate at 125MHz;
+ * the 6.1 chain carries assigned-clocks but drops the rate. */
+&gmac1 {
+	assigned-clock-rates = <125000000>;
+};
