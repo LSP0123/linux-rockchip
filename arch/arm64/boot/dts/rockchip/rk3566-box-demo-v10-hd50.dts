@@ -87,7 +87,9 @@
 	hdmi_sound: hdmi-sound {
 		compatible = "simple-audio-card";
 		simple-audio-card,format = "i2s";
-		simple-audio-card,mclk-fs = <&video_phy1>;
+		/* vendor raw: mclk-fs = <0x80> = 128 (decompile turned the
+		 * numeric cell into <&video_phy1>) */
+		simple-audio-card,mclk-fs = <128>;
 		simple-audio-card,name = "hdmi-sound";
 		status = "okay";
 		simple-audio-card,cpu {
@@ -143,17 +145,25 @@
 &i2c3 {
 	status = "okay";
 	es8316: es8316@10 {
-		#sound-dai-cells = <0x0>;
+		#sound-dai-cells = <0>;
 		compatible = "everest,es8316";
 		reg = <0x10>;
-		clocks = <&cru &csi2_dphy2>;
+		/* mclk from the cru I2S1 clock chain (decoded from vendor DTB:
+		 * clocks = <&cru 419>, assigned <&cru 419>/<&cru 422>, parents
+		 * <&cru 72>; rk3568-cru.h: 419=I2S1_MCLKOUT, 422=I2S1_MCLK_TX_IOE,
+		 * 72=I2S1_MCLKOUT_TX). The decompile converted these clock IDs
+		 * to bogus label references (<&csi2_dphy2> etc.), which made the
+		 * mclk lookup fail with -EINVAL. */
+		clocks = <&cru I2S1_MCLKOUT>;
 		clock-names = "mclk";
-		assigned-clocks = <&cru &csi2_dphy2 &cru &vcc2v5_sys>;
-		assigned-clock-rates = <0xbb8000>;
-		assigned-clock-parents = <&cru &qos_rkvenc_rd_m0 &cru &qos_rkvenc_rd_m0>;
+		assigned-clocks = <&cru I2S1_MCLKOUT>, <&cru I2S1_MCLK_TX_IOE>;
+		assigned-clock-rates = <12288000>;
+		assigned-clock-parents = <&cru I2S1_MCLKOUT_TX>, <&cru I2S1_MCLKOUT_TX>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&i2s1m0_mclk>;
-		spk-con-gpio = <&gpio1 &cpu0 0x0>;
+		/* vendor raw: <&gpio1 9 0> -> GPIO1_B1 (decompile turned the pin
+		 * cell into <&cpu0>) */
+		spk-con-gpio = <&gpio1 RK_PB1 GPIO_ACTIVE_HIGH>;
 	};
 };
 
