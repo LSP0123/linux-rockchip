@@ -3,7 +3,10 @@
 //       (Armbian rk35xx-vendor-6.1 builds use this kernel branch)
 // Vendor hd50 board customizations overlaid on the 6.1 official baseline.
 // Values recovered from vendor DTB (2.boot.img @ 0x2821e00); phandle cells
-// converted to &label refs via vendor __symbols__.
+// converted to &label refs via vendor __symbols__;
+// v3 fix batch (local, pending review): io-domain vccio4/6 -> vcc_1v8,
+// retarget remotectl IR from &pwm15(box-demo default) to &pwm3 per vendor
+// wiring, vendor-parity enable PWM2/PWM7.
 
 // The 6.1 chain defines aliases/firmware/hdmi-sound/reserved-memory in
 // both rk356x.dtsi (SoC) and box/android dtsi (board) - modern dtc
@@ -184,7 +187,20 @@
 	};
 };
 
+/* IR receiver input is on the PMU PWM3 mux pin (GPIO0_C2, pwm3-pins), per
+ * the vendor 5.10 DTB where fdd70030 carries compatible
+ * "rockchip,remotectl-pwm" with these four key tables. Promote this node so
+ * the remotectl driver binds here; the official box-demo baseline parks the
+ * remotectl on &pwm15 (fe700030) with the demo keymap on pwm15m1_pins,
+ * which this board does not wire (dmesg: "input: fe700030.pwm").
+ * Undo of the &pwm15 default is at the bottom of this file. */
 &pwm3 {
+	compatible = "rockchip,remotectl-pwm";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm3_pins>;
+	remote_pwm_id = <3>;
+	handle_cpu_id = <1>;
+	remote_support_psci = <0>;
 	status = "okay";
 	ir_key1 {
 		rockchip,usercode = /bits/ 8 <0x00 0x00 0x40 0x40>;
@@ -236,7 +252,9 @@
 
 /* PWM4 (muxed on GPIO0_C3): bare "okay" in the vendor DTB with no child
  * node and no known consumer. Re-enable for vendor parity; the board's
- * remote-control IR is on PWM3 (ir_key1~4 tables already migrated). */
+ * remote-control IR is handled on &pwm3 above (not here - that note in
+ * earlier revisions was incomplete: binding the driver is what makes it
+ * actually work, see the &pwm3 block). */
 &pwm4 {
 	status = "okay";
 };
@@ -245,4 +263,40 @@
  * the 6.1 chain carries assigned-clocks but drops the rate. */
 &gmac1 {
 	assigned-clock-rates = <125000000>;
+};
+
+/* Undo the official box-demo IR default on &pwm15: restore it to a plain,
+ * disabled PWM and drop the demo key tables (this board's IR input is the
+ * PWM3 pin - see &pwm3 above). */
+&pwm15 {
+	compatible = "rockchip,rk3568-pwm", "rockchip,rk3328-pwm";
+	status = "disabled";
+	/delete-property/ remote_pwm_id;
+	/delete-property/ handle_cpu_id;
+	/delete-property/ remote_support_psci;
+	/delete-node/ ir_key1;
+	/delete-node/ ir_key2;
+	/delete-node/ ir_key3;
+};
+
+/* PWM2/PWM7: bare "okay" in the vendor 5.10 DTB (their pinctrl groups are
+ * enabled there); the official box-demo baseline disables them.
+ * Vendor-parity restore, same treatment as PWM4 above. */
+&pwm2 {
+	status = "okay";
+};
+
+&pwm7 {
+	status = "okay";
+};
+
+/* io-domain: the vendor 5.10 DTB (and another unit's live runtime dump)
+ * drives vccio4/vccio6 from vcc_1v8 - the GMAC1 RGMII pads sit in the vccio6
+ * domain and the box-demo baseline's vcc_3v3 breaks 1000M TX (link up but
+ * DHCPv4 never completes). Verified on-device: fdtput both to vcc_1v8
+ * restores 1G traffic (see armbian-rk3566-wired-eth-fix.md). vccio1/3/5/7
+ * and pmuio2 are 3.3V. */
+&pmu_io_domains {
+	vccio4-supply = <&vcc_1v8>;
+	vccio6-supply = <&vcc_1v8>;
 };
